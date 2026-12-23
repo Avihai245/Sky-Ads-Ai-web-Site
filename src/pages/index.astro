@@ -48,7 +48,7 @@ const FOR = [
 ] as const
 ---
 <Base title="מערכת AI לניהול שיווק מקצה לקצה | Sky Ads Ai" description="Sky Ads Ai בונה, מפעילה ומשפרת קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO לפי נתונים, עד התקרה שקבעתם. אוטומטי מלא, או באישור שלכם." schema={[app, faqSchema(faq)]}>
-  <section class="hero dusk"><Field seed={3} /><div class="wrap">
+  <section class="hero"><Field seed={3} /><div class="wrap">
     <div class="hero-in">
       <h1><span>מערכת AI שמנהלת</span> <span>את השיווק</span> <span>מקצה לקצה</span></h1>
       <div><p class="lede">Sky Ads Ai בונה, מפעילה ומשפרת קמפיינים, דפי נחיתה, תוכן, <span class="nb">SEO ו-GEO</span>. כל החלטה מבוססת על הנתונים שלכם, מתועדת עם הסיבה שלה, ונשארת בתוך התקציב שקבעתם.</p>
@@ -75,7 +75,7 @@ const FOR = [
     <ul class="caps c2">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={19} /></span><h3>{f.nav}</h3><p>{f.short}</p><Icon name="arrowLeft" /></a></li>)}</ul>
   </section>
 
-  <section class="band dusk"><div class="wrap band-in">
+  <section class="band"><div class="wrap band-in">
     <div><h2>איך מתקבלת כל החלטה</h2><p class="lede">ארבעה שלבים קבועים, בכל יום, לכל קמפיין ולכל לקוח.</p>
       <ol class="flow">{FLOW.map(([h, p]) => <li><b>{h}</b><span>{p}</span></li>)}</ol>
       <p style="margin-top:20px"><a class="go" href="/how-it-works/">התהליך המלא <Icon name="arrowLeft" /></a></p></div>

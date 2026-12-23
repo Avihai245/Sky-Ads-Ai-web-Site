@@ -12,8 +12,8 @@ const CITY = [
   .globe { position: relative; }
   .globe canvas { display: block; width: min(100%, max(66svh, 400px)); margin-inline: auto; aspect-ratio: 1; }
   .globe ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 26px; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--border); }
-  .globe button { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; width: 100%; height: 100%; padding: 12px 16px; border: 0; background: #0E121A; color: var(--text); text-align: start; cursor: pointer; transition: background-color .2s; }
-  @media (hover: hover) and (pointer: fine) { .globe button:hover { background: #171C26; } } .globe button[aria-pressed="true"] { background: #14203A; } .globe button:focus-visible { outline-offset: -4px; }
+  .globe button { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; width: 100%; height: 100%; padding: 12px 16px; border: 0; background: var(--panel); color: var(--text); text-align: start; cursor: pointer; transition: background-color .2s; }
+  @media (hover: hover) and (pointer: fine) { .globe button:hover { background: var(--surface-2); } } .globe button[aria-pressed="true"] { background: var(--tint); } .globe button:focus-visible { outline-offset: -4px; }
   .globe b { font-weight: 600; } .globe time { font-variant-numeric: tabular-nums; font-weight: 500; } .globe small { grid-column: 1 / -1; font-size: 14px; color: var(--text-3); }
   @media (max-width: 640px) { .globe ul { grid-template-columns: 1fr 1fr; } .globe button { padding: 10px 12px; } }
 </style>

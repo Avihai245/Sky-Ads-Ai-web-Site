@@ -25,7 +25,7 @@ const rel = (await posts()).filter(x => d.related.includes(x.id))
 ---
 <Base title={d.seoTitle} description={d.description} crumbs={crumbs} type="article" image={image} published={d.date.toISOString()} modified={d.updated.toISOString()} schema={[art, faqSchema(d.faq)]}>
   <article>
-    <header class="page-hero dusk"><Field seed={seed} /><div class="wrap"><Crumbs items={crumbs} /><h1>{d.title}</h1>
+    <header class="page-hero"><Field seed={seed} /><div class="wrap"><Crumbs items={crumbs} /><h1>{d.title}</h1>
       <p class="byline">מאת <a class="link" href="/about/#editorial">צוות Sky Ads Ai</a>. עודכן ב-<time datetime={d.updated.toISOString().slice(0, 10)}>{heDate(d.updated)}</time>. {minutes(p.body)} דקות קריאה.</p></div></header>
     <div class="wrap art">
       <aside class="toc" aria-label="תוכן העניינים"><p>במאמר</p>{toc.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}<a href="#faq">שאלות ותשובות</a><a href="#sources">מקורות</a></aside>

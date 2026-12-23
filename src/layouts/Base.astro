@@ -34,7 +34,7 @@ graph.push(...schema)
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
 ---
 <!doctype html>
-<html lang="he-IL" dir="rtl" data-theme="light">
+<html lang="he-IL" dir="rtl" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -65,7 +65,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}, מאמרים`} href="/rss.xml" />
     <link rel="preload" href={plex} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={heebo} as="font" type="font/woff2" crossorigin />
-    <script is:inline>try{if(localStorage.getItem('sky-site-theme')==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+    <script is:inline>try{if(localStorage.getItem('sky-site-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#F3F6FB'}}catch(e){}</script>
     <noscript><style is:inline>.top.clear::before{opacity:1}</style></noscript>
     <script is:inline type="application/ld+json" set:html={ld} />
   </head>

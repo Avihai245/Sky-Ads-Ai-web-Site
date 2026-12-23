@@ -17,7 +17,7 @@ const read = (await posts()).filter(p => ['ai-in-advertising', 'geo-ai-search', 
 const SCREEN = `${SITE.app}/agency?tab=ai`
 ---
 <Base title="חיבור MCP: לנהל את השיווק מתוך Claude ו-ChatGPT" description="מחברים את Claude, ChatGPT או כלי AI אחר ל-Sky Ads Ai דרך MCP, ומנהלים קמפיינים, פוסטים, לידים ולקוחות מתוך השיחה. שלושה צעדים, בלי תכנות." crumbs={crumbs} schema={[faqSchema(MCP_FAQ)]}>
-  <section class="hero mcp-hero dusk"><Field seed={14} /><div class="wrap"><Crumbs items={crumbs} /><div class="hero-in">
+  <section class="hero mcp-hero"><Field seed={14} /><div class="wrap"><Crumbs items={crumbs} /><div class="hero-in">
     <div>
       <h1>השיווק שלכם, מתוך Claude ו-ChatGPT</h1>
       <p class="lede">מחברים פעם אחת, ומבקשים במילים שלכם. המערכת מבצעת, ומה שחשוב מחכה לאישור שלכם.</p>
@@ -60,7 +60,7 @@ const SCREEN = `${SITE.app}/agency?tab=ai`
     </section>
 
     <section class="sec">
-      <div class="lanes dusk"><h2>מה קורה לבד, ומה מחכה לכם</h2><div class="three">{LANES.map(l => <div class={`lane-${l.k}`}><h3>{l.t}</h3><ul>{l.items.map(x => <li>{x}</li>)}</ul></div>)}</div></div>
+      <div class="lanes"><h2>מה קורה לבד, ומה מחכה לכם</h2><div class="three">{LANES.map(l => <div class={`lane-${l.k}`}><h3>{l.t}</h3><ul>{l.items.map(x => <li>{x}</li>)}</ul></div>)}</div></div>
     </section>
 
     <section class="sec" id="safe">

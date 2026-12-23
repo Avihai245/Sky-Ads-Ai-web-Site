@@ -8,4 +8,4 @@ const seed = ([...Astro.url.pathname].reduce((a, c) => a + c.charCodeAt(0), 0) %
 // "ו-GEO" stays on one line
 const say = lede?.replace(/([\u05D0-\u05EA]{1,2}-[A-Za-z]+)/g, '<span class="nb">$1</span>')
 ---
-<div class="page-hero dusk"><Field seed={seed} /><div class="wrap"><Crumbs items={crumbs} /><div class="page-hero-in"><h1>{h1}</h1>{(lede || Astro.slots.has('default')) && <div>{lede && <p class="lede" set:html={say} />}<slot /></div>}</div></div></div>
+<div class="page-hero"><Field seed={seed} /><div class="wrap"><Crumbs items={crumbs} /><div class="page-hero-in"><h1>{h1}</h1>{(lede || Astro.slots.has('default')) && <div>{lede && <p class="lede" set:html={say} />}<slot /></div>}</div></div></div>

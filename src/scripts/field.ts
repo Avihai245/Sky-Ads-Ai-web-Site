@@ -2,7 +2,7 @@
 // density there. One shader on one quad, about 24 frames a second, only while it is on the screen. With reduced motion
 // it is one still frame; without WebGL the dark ground under it stays as it is.
 const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
-const FS = `precision highp float;uniform vec2 r;uniform float t,c,seed;
+const FS = `precision highp float;uniform vec2 r;uniform float t,c,seed,l;
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
@@ -12,8 +12,9 @@ d=smoothstep(.4,.82,d);
 vec2 v=q/r;d*=smoothstep(1.02,.12,v.x)*smoothstep(-.05,.45,v.y);
 float s=length(gl_FragCoord.xy-q),R=c*(.07+.36*d);
 float a=smoothstep(R+.7,R-.7,s)*(.1+.9*d);
-vec3 k=mix(vec3(.22,.32,.5),vec3(.36,.6,1.),d);
-gl_FragColor=vec4(k*a,a)*.58;}`
+vec3 k=mix(mix(vec3(.22,.32,.5),vec3(.36,.6,1.),d),mix(vec3(.6,.7,.86),vec3(.24,.47,.95),d),l);
+gl_FragColor=vec4(k*a,a)*mix(.58,.42,l);}`
+import { isDark, onTheme } from './theme'
 export function field(cv: HTMLCanvasElement) {
   const gl = cv.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' })
   if (!gl) return
@@ -27,7 +28,7 @@ export function field(cv: HTMLCanvasElement) {
   gl.uniform1f(at('seed'), seed)
   let seen = false, raf = 0, last = 0, clock = 40, lost = false, slow = 0, prev = 0
   const size = () => { const k = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.max(1, Math.round(cv.clientWidth * k)); cv.height = Math.max(1, Math.round(cv.clientHeight * k)); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(r, cv.width, cv.height); gl.uniform1f(c, Math.round(9 * k)) }
-  const paint = () => { gl.uniform1f(t, clock); gl.drawArrays(gl.TRIANGLES, 0, 3) }
+  const lit = at('l'), paint = () => { gl.uniform1f(lit, isDark(cv) ? 0 : 1); gl.uniform1f(t, clock); gl.drawArrays(gl.TRIANGLES, 0, 3) }
   const loop = (now: number) => {
     raf = 0; if (!seen || document.hidden || lost) { last = prev = 0; return }
     // a machine that cannot hold about 22 frames a second gets the still picture (30, a phone saving power, is fine)
@@ -39,6 +40,7 @@ export function field(cv: HTMLCanvasElement) {
   const go = () => { if (seen && !raf && !still && slow <= 20) raf = requestAnimationFrame(loop) }
   new ResizeObserver(() => { size(); paint(); cv.classList.add('up') }).observe(cv)
   new IntersectionObserver(e => { seen = e[0].isIntersecting; go() }).observe(cv)
+  onTheme(() => { if (!lost) paint() })
   document.addEventListener('visibilitychange', go)
   cv.addEventListener('webglcontextlost', () => { lost = true; cv.classList.remove('up') })
 }

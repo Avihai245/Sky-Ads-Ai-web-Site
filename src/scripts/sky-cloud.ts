@@ -1,5 +1,6 @@
 // The app's glass cloud (src/components/SkyCloud.tsx), without React. Decoration only: it stops while hidden
 // and is one still frame with reduced motion.
+import { isDark, onTheme } from './theme'
 const SPHERES: [number, number, number, number][] = [
   [-.72, .1, 0, .46], [-.1, -.24, 0, .72], [.62, 0, 0, .54], [.08, .16, .34, .46], [-.06, .16, -.34, .46],
   [.34, -.1, 0, .5], [-.84, .34, 0, .31], [-.56, .37, 0, .31], [-.28, .38, 0, .31], [0, .38, 0, .31], [.28, .38, 0, .31], [.56, .37, 0, .31], [.82, .34, 0, .31],
@@ -22,6 +23,7 @@ export function skyCloud(cv: HTMLCanvasElement) {
     let wake = 0
     const onMove = (e: PointerEvent) => { mx = e.clientX / window.innerWidth - .5; my = e.clientY / window.innerHeight - .5; wake = performance.now() + 1200 }
 
+    let day = !isDark(cv)
     const draw = (ts: number) => {
       if (!alive) return
       // full rate while it forms and while the pointer moves; a slow drift otherwise, so it never competes with the app
@@ -70,11 +72,11 @@ export function skyCloud(cv: HTMLCanvasElement) {
             const l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l
             const dif = Math.max(0, nx * lx + ny * ly + nz * lz), up = .5 - .5 * ny, fres = Math.pow(1 - Math.max(0, nz), 2.6)
             const sh = Math.max(0, nx * hx + ny * hy + nz * hz), spec = Math.pow(sh, 64) * .9, soft = Math.pow(sh, 12) * .22
-            if (inner) { d[o] = 190; d[o + 1] = 216; d[o + 2] = 255; d[o + 3] = 255 * Math.min(1, .03 + .34 * fres + spec * .55) * CV[k]; continue }
+            if (inner) { d[o] = day ? 74 : 190; d[o + 1] = day ? 126 : 216; d[o + 2] = day ? 226 : 255; d[o + 3] = 255 * Math.min(1, .03 + .34 * fres + (day ? 0 : spec * .55)) * CV[k]; continue }
             const cau = Math.pow(Math.max(0, -(nx * lx + ny * ly)) * (1 - nz * .4), 5) * .5, edge = Math.exp(-(nz - .3) * (nz - .3) / .014) * .18
             let lt = .3 + .34 * up + .45 * dif + soft; lt = lt < 0 ? 0 : lt > 1 ? 1 : lt; lt = lt * lt * (3 - 2 * lt)
             const hi = Math.min(1, spec + cau + fres * up * .45), m = (1 - edge) * (1 - hi), a = Math.min(1, .06 + .52 * fres + hi * .82 + edge * .42) * CV[k]
-            const R = (118 + 96 * lt) * m + 255 * hi, G = (164 + 66 * lt) * m + 255 * hi, B = (246 + 9 * lt) * m + 255 * hi
+            const R = ((day ? 44 : 118) + 96 * lt) * m + 255 * hi, G = ((day ? 98 : 164) + 66 * lt) * m + 255 * hi, B = ((day ? 214 : 246) + 9 * lt) * m + 255 * hi
             const da = d[o + 3] / 255, oa = a + da * (1 - a)
             if (oa > 0) { d[o] = (R * a + d[o] * da * (1 - a)) / oa; d[o + 1] = (G * a + d[o + 1] * da * (1 - a)) / oa; d[o + 2] = (B * a + d[o + 2] * da * (1 - a)) / oa }
             d[o + 3] = 255 * oa
@@ -87,6 +89,7 @@ export function skyCloud(cv: HTMLCanvasElement) {
 
     const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(es => { seen = es[0]?.isIntersecting ?? true; if (seen && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw) } }) : null
     io?.observe(cv)
+    onTheme(() => { day = !isDark(cv); last = -1000; if (reduce) draw(40) })
     if (!reduce) window.addEventListener('pointermove', onMove, { passive: true })
     draw(40)
     if (!reduce) raf = requestAnimationFrame(draw)
