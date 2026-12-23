@@ -8,12 +8,12 @@ import { FEATURES } from '../data/features'
     <div class="foot-grid">
       <div class="foot-about">
         <Brand size={28} />
-        <p>{SITE.tagline}. לסוכנויות פרסום ולבעלי עסקים בישראל.</p>
+        <p>{SITE.tagline}. לבעלי עסקים, לסוכנויות ולחברות.</p>
         <a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>
       </div>
       <nav aria-label="יכולות"><p class="foot-h">יכולות</p><ul>{FEATURES.map(f => <li><a href={`/features/${f.slug}/`}>{f.nav}</a></li>)}</ul></nav>
       <nav aria-label="המערכת"><p class="foot-h">המערכת</p><ul>
-        <li><a href="/agencies/">לסוכנויות פרסום</a></li><li><a href="/business/">לבעלי עסקים</a></li><li><a href="/how-it-works/">איך זה עובד</a></li><li><a href="/integrations/">חיבורים</a></li><li><a href="/pricing/">מחירים</a></li><li><a href="/security/">אבטחה</a></li><li><a href={SIGNUP}>פתיחת חשבון</a></li><li><a href={LOGIN}>התחברות</a></li>
+        <li><a href="/agencies/">לסוכנויות פרסום</a></li><li><a href="/companies/">לחברות</a></li><li><a href="/business/">לבעלי עסקים</a></li><li><a href="/how-it-works/">איך זה עובד</a></li><li><a href="/integrations/">חיבורים</a></li><li><a href="/pricing/">מחירים</a></li><li><a href="/security/">אבטחה</a></li><li><a href={SIGNUP}>פתיחת חשבון</a></li><li><a href={LOGIN}>התחברות</a></li>
       </ul></nav>
       <nav aria-label="ידע ועזרה"><p class="foot-h">ידע ועזרה</p><ul>
         <li><a href="/blog/">מאמרים</a></li><li><a href="/glossary/">מילון מושגים</a></li><li><a href="/faq/">שאלות נפוצות</a></li><li><a href="/about/">אודות</a></li><li><a href="/contact/">יצירת קשר</a></li>

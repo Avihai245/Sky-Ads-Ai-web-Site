@@ -4,10 +4,12 @@ import PageHero from '../components/PageHero.astro'
 import Shot from '../components/Shot.astro'
 import Faq from '../components/Faq.astro'
 import Cta from '../components/Cta.astro'
+import { SOCIAL_LIVE } from '../data/site'
 import { faqSchema } from '../data/schema'
 const crumbs = [{ name: 'חיבורים', href: '/integrations/' }]
 const G = [
-  { t: 'פרסום', r: [['Meta: Facebook ו-Instagram', 'יצירה וניהול של קמפיינים, נתונים, וטפסי לידים', 1], ['Google Ads', 'קמפיינים בחיפוש, נתונים, וטפסי לידים. Performance Max עם תמונות', 1], ['TikTok, LinkedIn, YouTube', 'עדיין לא זמינים', 0]] },
+  { t: 'פרסום', r: [['Meta: Facebook ו-Instagram', 'יצירה וניהול של קמפיינים, נתונים, וטפסי לידים', 1], ['פוסטים ב-Facebook וב-Instagram', SOCIAL_LIVE ? 'תכנון, הכנה והעלאה אוטומטית' : 'תכנון והכנה אוטומטיים. ההעלאה נפתחת בהדרגה', 1],
+    ['Google Ads', 'קמפיינים בחיפוש, נתונים, וטפסי לידים. Performance Max עם תמונות', 1], ['TikTok, LinkedIn, YouTube', 'עדיין לא זמינים', 0]] },
   { t: 'אתר וקידום אורגני', r: [['WordPress', 'תוסף שמעלה תיקונים ומאמרים אחרי אישור', 1], ['אתר אחר', 'קוד קצר שמוסיפים לאתר', 1], ['Google Search Console', 'ביטויי חיפוש, קליקים והופעות', 1], ['Google Analytics', 'כניסות והתנהגות באתר', 1], ['Bing Webmaster Tools', 'נתוני החיפוש של Bing', 1]] },
   { t: 'לידים', r: [['Webhook ו-API', 'שליחת לידים מכל טופס או מערכת', 1], ['קובץ CSV', 'העלאה של רשימה קיימת', 1], ['WhatsApp', 'פתיחת שיחה עם הליד בלחיצה', 1]] },
   { t: 'כלי AI', r: [['Claude', 'שאלות והכנת טיוטות דרך MCP', 1], ['ChatGPT', 'שאלות והכנת טיוטות דרך MCP', 1], ['כלים אחרים שתומכים ב-MCP', 'אותה כתובת חיבור', 1]] },

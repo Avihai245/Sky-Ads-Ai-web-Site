@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro'
 import Shot from '../components/Shot.astro'
 import Ticks from '../components/Ticks.astro'
 import Steps from '../components/Steps.astro'
+import Modes from '../components/Modes.astro'
 import Faq from '../components/Faq.astro'
 import Cta from '../components/Cta.astro'
 import PostCard from '../components/PostCard.astro'
@@ -12,25 +13,26 @@ import { faqSchema } from '../data/schema'
 import { posts } from '../data/posts'
 const crumbs = [{ name: 'לבעלי עסקים', href: '/business/' }]
 const faq = [
-  { q: 'אף פעם לא פרסמתי. זה מתאים לי?', a: 'כן. עונים על שלוש שאלות, המערכת מכינה הצעה בעברית פשוטה, ואתם מאשרים או משנים. אפשר להתחיל בתקציב קטן ולעצור בכל רגע.' },
-  { q: 'צריך אתר כדי לפרסם?', a: 'לא חובה. אפשר לבנות במערכת דף נחיתה עם טופס וכפתור WhatsApp, ולשלוח אליו את המודעה.' },
+  { q: 'אף פעם לא פרסמתי. זה מתאים לי?', a: 'כן. המערכת נבנתה בדיוק בשביל זה. עונים על שלוש שאלות והיא עושה את השאר, לבד או באישור שלכם. אפשר להתחיל בתקציב קטן ולעצור בכל רגע.' },
+  { q: 'צריך אתר כדי לפרסם?', a: 'לא חובה. המערכת בונה בשבילכם דף נחיתה עם טופס וכפתור WhatsApp, ואפשר לשלוח אליו את המודעה.' },
   { q: 'צריך חשבון מודעות?', a: 'כן, חשבון ב-Meta או ב-Google שבו מוגדר אמצעי תשלום. המערכת מובילה אתכם בחיבור, ואין צורך למסור סיסמה.' },
   { q: 'כמה תקציב צריך?', a: 'זה תלוי בתחום, באזור ובמחיר שליד שווה לכם. במאמר על עלות הפרסום יש דרך לחשב תקציב התחלתי לפי המספרים של העסק.' },
   { q: 'אפשר לעבוד עם מנהל קמפיינים ועדיין לראות הכול?', a: 'כן. אתם רואים את ההוצאה, הפניות והאישורים, גם אם מישהו אחר מנהל את הקמפיין.' },
 ]
 const read = (await posts()).filter(p => ['facebook-instagram-ads-cost', 'meta-or-google-ads', 'lead-response-time'].includes(p.id))
 ---
-<Base title="פרסום לעסקים קטנים בפייסבוק ובגוגל, לבד ובפשטות" description="בעלי עסקים בונים קמפיין משלוש שאלות, מאשרים תקציב ורואים כמה פניות הגיעו וכמה עלתה כל אחת. בעברית פשוטה, בלי ללמוד את Ads Manager." crumbs={crumbs} schema={[faqSchema(faq)]}>
-  <PageHero h1="לפרסם את העסק בלי ללמוד פרסום" lede="שלוש שאלות, הצעה בעברית פשוטה, ואישור. אחר כך רואים מספר אחד שמעניין אתכם: כמה פניות הגיעו וכמה עלתה כל אחת." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP_BUSINESS}>פתיחת חשבון לעסק</a><a class="btn btn-lg" href="/blog/facebook-instagram-ads-cost/">כמה עולה לפרסם</a></div></PageHero>
+<Base title="שיווק אוטומטי לעסקים, בלי להבין בשיווק" description="נותנים כתובת אתר ותקציב, והמערכת עושה את כל השיווק: קמפיינים, דף נחיתה, מודעות, פוסטים ו-SEO. לא צריך להבין בפרסום." crumbs={crumbs} schema={[faqSchema(faq)]}>
+  <PageHero h1="יש לכם עסק. השיווק עלינו." lede="לא צריך להבין בקמפיינים, בגוגל או ב-SEO. עונים על שלוש שאלות, קובעים תקציב ולוחצים. המערכת בונה, מפעילה ומשפרת, ואתם עונים לפניות." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP_BUSINESS}>פתיחת חשבון לעסק</a><a class="btn btn-lg" href="/blog/facebook-instagram-ads-cost/">כמה עולה לפרסם</a></div></PageHero>
   <div class="wrap">
     <Shot name="business-campaigns" alt="מסך הקמפיינים של בעל עסק ב-Sky Ads Ai" eager sizes="(max-width: 640px) 150vw, (max-width: 1220px) 94vw, 1160px" />
-    <section class="sec"><div class="sec-head"><h2>הקמפיין הראשון שלכם</h2></div>
-      <Steps items={[{ h: 'שלוש שאלות', p: 'מה מוכרים, למי, וכמה רוצים להוציא.' }, { h: 'הצעה', p: 'קהל, מודעה ותקציב, מוסברים במילים פשוטות.' }, { h: 'אישור', p: 'רואים את המודעה כמו שתופיע, ומחליטים.' }, { h: 'פניות', p: 'שם, טלפון ומאיפה הגיעו. מתקשרים בלחיצה.' }]} /></section>
+    <section class="sec"><div class="sec-head"><h2>שלוש שאלות, ואז זה עובד</h2></div>
+      <Steps items={[{ h: 'שלוש שאלות', p: 'מה מוכרים, למי, וכמה רוצים להוציא.' }, { h: 'המערכת בונה', p: 'דף נחיתה, מודעות, קמפיינים ופוסטים.' }, { h: 'לחיצה אחת', p: 'אוטומטי מלא, או אישור שלכם לפני שעולים.' }, { h: 'פניות', p: 'שם, טלפון ומאיפה הגיעו. מתקשרים בלחיצה.' }]} /></section>
     <section class="sec">
       <div class="duo"><div><h2>אף פנייה לא מתפספסת</h2><p class="muted">מי שהשאיר פרטים מופיע בלוח מיד עם שלב הטיפול. רואים למי חזרתם ומי עוד מחכה.</p><Ticks items={['פניות מפייסבוק, מגוגל ומהאתר', 'שיחה או WhatsApp בלחיצה', 'רואים איזו מודעה הביאה כל פנייה']} /></div><Shot name="business-leads" alt="לוח הפניות של עסק קטן לפי שלבי טיפול" /></div>
       <div class="duo flip"><div><h2>מודעות מהצילומים שלכם</h2><p class="muted">מעלים תמונה מהטלפון, או מתארים מה רוצים. הסטודיו מוסיף לוגו, צבעים וטקסט בעברית.</p><Ticks items={['כמה גרסאות להשוואה', 'מידות לפיד, לסטורי ולריל', 'מחיר של יצירה מוצג לפני שלוחצים']} /></div><Shot name="studio" alt="יצירת מודעה בסטודיו של Sky Ads Ai" /></div>
     </section>
-    <section class="sec"><div class="panel pad duo"><h2>אתם שולטים בכסף</h2><Ticks items={['<b>קמפיין נוצר מושהה.</b> הכסף מתחיל לצאת אחרי שהפעלתם.', '<b>תקרה חודשית.</b> קובעים סכום שהמערכת לא עוברת.', '<b>תשלום ישיר.</b> התקציב משולם ל-Meta ול-Google, לא דרכנו.', '<b>עצירה בלחיצה.</b> אפשר להשהות קמפיין בכל רגע.']} /></div></section>
+    <section class="sec"><div class="sec-head"><h2>כמה אתם רוצים להיות מעורבים?</h2></div><Modes /></section>
+    <section class="sec"><div class="panel pad duo"><h2>אתם שולטים בכסף</h2><Ticks items={['<b>אתם בוחרים מצב.</b> אוטומטי מלא, או אישור לפני כל עלייה.', '<b>תקרה חודשית.</b> קובעים סכום שהמערכת לא עוברת.', '<b>תשלום ישיר.</b> התקציב משולם ל-Meta ול-Google, לא דרכנו.', '<b>עצירה בלחיצה.</b> אפשר להשהות קמפיין בכל רגע.']} /></div></section>
     <div class="sec"><div class="narrow"><Faq items={faq} title="שאלות של בעלי עסקים" /></div></div>
     <section class="sec"><div class="sec-head"><h2>לקרוא לפני הקמפיין הראשון</h2></div><div class="posts">{read.map(p => <PostCard post={p} />)}</div></section>
   </div>

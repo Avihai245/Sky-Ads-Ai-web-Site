@@ -290,7 +290,7 @@ h3.big { font-size: clamp(25px, 2.7vw, 34px); font-weight: 500; letter-spacing: 
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 32px); }
-  .top-in { padding-inline-start: 14px; } .top .brand { font-size: 20px; }
+  .top-in { padding-inline-start: 14px; } .top-in { gap: 10px; } .top .brand { font-size: 20px; gap: 8px; } .top .btn { padding-inline: 15px; }
   .hero .btns .btn, .page-hero .btns .btn, .cta .btns .btn { flex: 1 1 100%; }
   .caps a { grid-template-columns: 44px 1fr; padding: 16px 18px; gap: 4px 14px; } .caps p { grid-column: 2; } .caps a > svg { display: none; } .caps .ico { grid-row: span 2; }
   .posts, .three { grid-template-columns: 1fr; }
@@ -308,3 +308,33 @@ h3.big { font-size: clamp(25px, 2.7vw, 34px); font-weight: 500; letter-spacing: 
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
 @media print { .top, .tabs, .foot, .cta, .toc { display: none; } }
+
+/* one click: the hero's working demo */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.run { position: relative; z-index: 1; width: min(100%, 410px); padding: 20px; border-radius: 28px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--glass-edge); box-shadow: 0 40px 80px -40px rgba(30,60,110,.6), 0 1px 2px rgba(10,15,28,.06); }
+.run-head { display: flex; gap: 11px; align-items: center; line-height: 1.35; } .run-head small { display: block; color: var(--text-3); font-size: 14px; }
+.run-seg { display: flex; margin: 16px 0 10px; border: 0; min-width: 0; } .run-seg label { flex: 1; } .run-seg span { justify-content: center; padding: 0 8px; font-size: 15.5px; }
+.jobs li { display: grid; grid-template-columns: 34px 1fr 22px; gap: 12px; align-items: center; padding: 7px 4px; line-height: 1.3; transition: opacity .3s; }
+.jobs b { display: block; font-size: 16px; font-weight: 600; } .jobs small { color: var(--text-3); font-size: 14px; }
+.job-i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--surface-2); transition: background-color .3s, color .3s; }
+.job-s { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--green-bg); color: var(--green); scale: 0; transition: scale .3s var(--ease); }
+.jobs .ok .job-s { scale: 1; }
+.jobs .now .job-i { background: #0F6FD6; color: #fff; }
+.run-go { width: 100%; margin-top: 12px; } .run-go[aria-disabled] { cursor: default; opacity: .75; }
+[data-state="wait"] .run-go { background: #1D7531; border-color: transparent; color: #fff; }
+.run-say { margin-top: 10px; min-height: 1.6em; text-align: center; font-size: 15px; color: var(--text-2); }
+
+/* the experience behind it */
+.proof > * { min-width: 0; }
+.proof { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; padding: clamp(30px, 5vw, 60px); border-radius: 34px; color: #fff; background: radial-gradient(50% 130% at 100% 0, rgba(88,174,245,.42), transparent 70%), linear-gradient(180deg, #1B2233, #0A0F1C); }
+.proof strong { display: block; font-family: var(--display); font-weight: 500; font-size: clamp(60px, 12vw, 158px); line-height: .9; letter-spacing: -.065em; direction: ltr; }
+.proof h2 { font-size: clamp(26px, 3vw, 38px); } .proof p { margin-top: 12px; color: #D5DCE8; max-width: 52ch; }
+
+.day li { display: grid; grid-template-columns: 92px 1fr; gap: 20px; align-items: baseline; padding: 19px 26px; border-bottom: 1px solid var(--border); } .day li:last-child { border: 0; }
+.day time { font-family: var(--display); font-size: 25px; font-weight: 500; letter-spacing: -.03em; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.day h3 { font-size: 19px; } .day p { color: var(--text-2); font-size: 16px; }
+.modes h3 { font-size: 28px; }
+.mode-full { background: linear-gradient(180deg, #1B2233, #0A0F1C); color: #fff; border-color: transparent; } .mode-full p, .mode-full .ticks li { color: #D5DCE8; } .mode-full .ticks svg { color: #7CC4FA; }
+.note { margin-top: 20px; padding: 16px 20px; border-radius: 16px; background: var(--amber-bg); color: var(--amber); font-size: 16px; }
+@media (max-width: 960px) { .stage { min-height: 0; padding: 10px 0; } .proof { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .run { padding: 16px; } .day li { grid-template-columns: 62px 1fr; gap: 12px; padding: 16px 18px; } .day time { font-size: 19px; } }

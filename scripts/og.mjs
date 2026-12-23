@@ -12,7 +12,7 @@ const page = (t, c, a, b) => `<html dir="rtl"><style>
 .b{display:flex;gap:16px;align-items:center;font-size:40px;font-weight:600;letter-spacing:-.045em;direction:ltr;align-self:flex-start}.b i{font-style:normal;font-size:20px;letter-spacing:0;background:#0F6FD6;color:#fff;border-radius:99px;padding:3px 11px;margin:-14px 0 0 -8px}
 h1{margin:0;font-size:${t.length > 58 ? 64 : 74}px;font-weight:500;letter-spacing:-.035em;line-height:1.12;max-width:1000px;text-wrap:balance}p{margin:0;font-size:28px;color:#374151}</style>
 <div class="b"><svg width="66" height="48" viewBox="0 0 64 46"><path d="${mark}" fill="#fff" stroke="#0A0F1C" stroke-width="5.5" stroke-linejoin="round" style="paint-order:stroke"/></svg>Sky Ads<i>Ai</i></div><h1>${t}</h1><p>${c}</p></html>`
-const jobs = [['default', 'כל הפרסום שלכם במקום אחד. שום שקל לא יוצא בלי אישור.', 'קמפיינים, מודעות, לידים ודוחות. בעברית.', '#8CC6F8', '#3F97E8']]
+const jobs = [['default', 'לוחצים פעם אחת. כל השיווק רץ לבד.', 'קמפיינים, דפי נחיתה, סושיאל, SEO ו-GEO', '#8CC6F8', '#3F97E8']]
 for (const f of readdirSync('src/content/blog')) {
   const s = readFileSync(`src/content/blog/${f}`, 'utf8'), g = k => s.match(new RegExp(`^${k}: '(.*)'$`, 'm'))[1]
   const [a, b] = JSON.parse(s.match(/^tint: (.*)$/m)[1].replace(/'/g, '"'))

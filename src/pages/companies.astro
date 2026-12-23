@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Shot from '../components/Shot.astro'
+import Steps from '../components/Steps.astro'
+import Ticks from '../components/Ticks.astro'
+import Modes from '../components/Modes.astro'
+import Faq from '../components/Faq.astro'
+import Cta from '../components/Cta.astro'
+import { SIGNUP_AGENCY } from '../data/site'
+import { faqSchema } from '../data/schema'
+const crumbs = [{ name: 'לחברות', href: '/companies/' }]
+const WHO = [
+  ['בוני אתרים וסטודיו לעיצוב', 'הלקוח קיבל אתר יפה ושואל איך מביאים אליו אנשים. עכשיו יש לכם תשובה.'],
+  ['חברות תוכנה ושירות לעסקים', 'ללקוחות שלכם חסר שיווק. הוסיפו אותו להצעה הקיימת.'],
+  ['רשתות וזכיינים', 'לכל סניף קמפיין, דף ותקציב משלו. למטה, מסך אחד על כולם.'],
+  ['יועצים עסקיים', 'אתם נותנים את הכיוון. המערכת מבצעת אותו בכל יום.'],
+]
+const faq = [
+  { q: 'צריך אנשי שיווק בצוות?', a: 'לא כדי להתחיל. המערכת בונה ומנהלת את העבודה היומית. כדאי שיהיה אדם אחד שמכיר את הלקוחות, עונה על שאלות ומטפל במה שמחכה להחלטה.' },
+  { q: 'הנתונים של הלקוחות שלנו מופרדים?', a: 'כן. לכל לקוח סביבה משלו, וההפרדה נאכפת בבסיס הנתונים. לקוח רואה רק את עצמו, ואיש צוות רואה רק את מי ששויך אליו.' },
+  { q: 'מי קובע את המחיר ללקוח?', a: 'אתם. ההסכם והמחיר מול הלקוח הם שלכם. את תקציב הפרסום משלמים ישירות ל-Meta ול-Google.' },
+  { q: 'אפשר לחבר את המערכות שלנו?', a: 'לידים אפשר להעביר דרך webhook ו-API, וכלי AI כמו Claude ו-ChatGPT מתחברים דרך MCP. לצורך אחר, דברו איתנו.' },
+  { q: 'כמה זה עולה לחברה?', a: 'המחיר תלוי במספר הלקוחות ובהיקף השימוש. כותבים לנו, ומקבלים הצעה לפני שמתחייבים.' },
+]
+---
+<Base title="להוסיף שיווק מקצה לקצה לחברה שלכם, עם AI" description="חברות מוסיפות ללקוחות שלהן קמפיינים, דפי נחיתה, סושיאל, SEO ו-GEO שרצים אוטומטית. בלי להקים מחלקת שיווק ובלי לגייס." crumbs={crumbs} schema={[faqSchema(faq)]}>
+  <PageHero h1="הוסיפו שיווק למה שאתם מוכרים" lede="ללקוחות שלכם כבר יש אמון בכם. עכשיו אפשר להציע להם גם קמפיינים, דפי נחיתה, סושיאל, SEO ו-GEO, והמערכת היא זו שעושה את העבודה." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href="/contact/">לדבר על שיתוף פעולה</a><a class="btn btn-lg" href={SIGNUP_AGENCY}>לפתוח חשבון ולנסות</a></div></PageHero>
+  <div class="wrap">
+    <Shot name="clients" alt="כל הלקוחות של החברה במסך אחד, עם מצב ותוצאות" eager sizes="(max-width: 640px) 150vw, (max-width: 1220px) 94vw, 1160px" />
+    <section class="sec"><div class="sec-head"><h2>שירות חדש, בלי מחלקה חדשה</h2></div>
+      <Steps items={[{ h: 'פותחים לקוח', p: 'שם, כתובת אתר ותקציב.' }, { h: 'שולחים שאלון', p: 'הלקוח עונה פעם אחת, מהטלפון.' }, { h: 'המערכת בונה', p: 'אסטרטגיה, דף, מודעות וקמפיין.' }, { h: 'זה רץ', p: 'אוטומטי מלא, או באישור הלקוח.' }, { h: 'הלקוח רואה תוצאות', p: 'בלוח חי שמתעדכן לבד.' }]} /></section>
+    <section class="sec"><div class="sec-head"><h2>מי מרוויח מזה הכי הרבה</h2></div><dl class="gloss panel" style="margin:0">{WHO.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>
+    <section class="sec"><div class="proof"><strong>$300M+</strong><div><h2>לא צריך להביא את הניסיון. הוא כבר כאן.</h2><p>המערכת נבנתה אחרי יותר מ-300 מיליון דולר בהוצאות שיווק. אתם מביאים את הלקוחות ואת הקשר איתם.</p></div></div></section>
+    <section class="sec duo"><div><h2>אתם רואים את כל התמונה</h2><p class="muted">כמה לקוחות פעילים, מי צריך תשומת לב, אילו הסכמים מתחדשים וכמה זה מכניס.</p><Ticks items={['הכנסה חודשית לפי ההסכמים', 'הרשאות לכל איש צוות', 'יומן של כל פעולה']} /></div><Shot name="owner" alt="מבט על להנהלה: הכנסות, חידושים ולקוחות" /></section>
+    <section class="sec"><div class="sec-head"><h2>כל לקוח בוחר כמה להיות מעורב</h2></div><Modes /></section>
+    <div class="sec"><div class="narrow"><Faq items={faq} title="שאלות של חברות" /></div></div>
+  </div>
+  <Cta title="לקוח אחד לניסיון, ואז כולם" text="בחרו לקוח שסומך עליכם, הפעילו לו את המערכת ותראו מה קורה." href="/contact/" label="לדבר איתנו" />
+</Base>
