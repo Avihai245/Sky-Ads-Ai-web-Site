@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Sky Ads Ai',
   app: 'https://app.skyadsai.com',
   mcp: 'https://mcp.skyadsai.com/mcp',
-  email: 'office@sabatiers.com',
+  email: 'office@skyadsai.com',
   description: 'Sky Ads Ai היא מערכת AI ישראלית שמנהלת את השיווק של העסק מקצה לקצה: קמפיינים ב-Facebook, ב-Instagram וב-Google, מודעות, דפי נחיתה, פוסטים, SEO ו-GEO, לידים ודוחות. במצב אוטומטי מלא, או באישור בלחיצה. מתאימה לעסקים בישראל ולנותני שירות בארה״ב ובאירופה.',
   tagline: 'שיווק מקצה לקצה, אוטומטי, עם AI',
 }
