@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro'
+interface Props { items: string[] }
+---
+<ul class="ticks">{Astro.props.items.map(t => <li><Icon name="check" /><span set:html={t} /></li>)}</ul>

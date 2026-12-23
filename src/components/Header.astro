@@ -1,0 +1,57 @@
+---
+import Brand from './Brand.astro'
+import Icon from './Icon.astro'
+import { NAV, LOGIN, SIGNUP } from '../data/site'
+import { FEATURES } from '../data/features'
+const path = Astro.url.pathname
+const on = (href: string) => path === href || (href !== '/' && path.startsWith(href))
+const TABS = [
+  { label: 'בית', href: '/', icon: 'dashboard' },
+  { label: 'יכולות', href: '/features/', icon: 'sparkles' },
+  { label: 'מחירים', href: '/pricing/', icon: 'reports' },
+  { label: 'מאמרים', href: '/blog/', icon: 'guide' },
+] as const
+---
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="/" aria-label="Sky Ads Ai, דף הבית"><Brand size={26} /></a>
+    <nav class="top-nav" aria-label="ראשי">
+      {NAV.map(n => <a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="top-end">
+      <button class="icon-btn theme" type="button" aria-label="מעבר בין מצב בהיר לכהה"><Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" /></button>
+      <a class="btn btn-ghost top-login" href={LOGIN}>התחברות</a>
+      <a class="btn btn-primary" href={SIGNUP}>פתיחת חשבון</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="ניווט מהיר">
+  {TABS.map(t => <a href={t.href} aria-current={(t.href === '/' ? path === '/' : on(t.href)) ? 'page' : undefined}><Icon name={t.icon} size={20} />{t.label}</a>)}
+  <button type="button" id="menu-open" aria-haspopup="dialog"><Icon name="menu" size={20} />תפריט</button>
+</nav>
+
+<dialog class="sheet" id="menu" aria-label="תפריט">
+  <div class="sheet-head"><Brand size={24} /><span style="display:flex;gap:8px"><button class="icon-btn theme" type="button" aria-label="מעבר בין מצב בהיר לכהה"><Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" /></button><button class="icon-btn" id="menu-close" type="button" aria-label="סגירת התפריט"><Icon name="x" /></button></span></div>
+  <nav aria-label="תפריט מלא">
+    {NAV.map(n => <a class="sheet-main" href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    <p class="sheet-t">היכולות</p>
+    <div class="sheet-grid">{FEATURES.map(f => <a href={`/features/${f.slug}/`}><Icon name={f.icon} size={16} />{f.nav}</a>)}</div>
+    <p class="sheet-t">עוד</p>
+    <div class="sheet-grid"><a href="/integrations/">חיבורים</a><a href="/security/">אבטחה</a><a href="/faq/">שאלות נפוצות</a><a href="/glossary/">מילון מושגים</a><a href="/about/">אודות</a><a href="/contact/">יצירת קשר</a></div>
+  </nav>
+  <div class="sheet-foot"><a class="btn" href={LOGIN}>התחברות</a><a class="btn btn-primary" href={SIGNUP}>פתיחת חשבון</a></div>
+</dialog>
+<script>
+  const menu = document.getElementById('menu') as HTMLDialogElement
+  document.getElementById('menu-open')?.addEventListener('click', () => menu.showModal())
+  document.getElementById('menu-close')?.addEventListener('click', () => menu.close())
+  menu?.addEventListener('click', e => { if (e.target === menu) menu.close() })
+  document.querySelectorAll('.theme').forEach(b => b.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#000000' : '#ECEFF3')
+    try { localStorage.setItem('sky-site-theme', next) } catch {}
+  }))
+</script>

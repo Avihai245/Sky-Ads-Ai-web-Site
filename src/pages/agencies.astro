@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Shot from '../components/Shot.astro'
+import Ticks from '../components/Ticks.astro'
+import Steps from '../components/Steps.astro'
+import Faq from '../components/Faq.astro'
+import Cta from '../components/Cta.astro'
+import PostCard from '../components/PostCard.astro'
+import { SIGNUP_AGENCY } from '../data/site'
+import { faqSchema } from '../data/schema'
+import { posts } from '../data/posts'
+const crumbs = [{ name: 'לסוכנויות פרסום', href: '/agencies/' }]
+const faq = [
+  { q: 'אפשר לתת לאיש צוות גישה רק לחלק מהלקוחות?', a: 'כן. לכל איש צוות קובעים תפקיד ואילו לקוחות הוא רואה. מי שלא משויך ללקוח לא רואה את הנתונים שלו.' },
+  { q: 'מה הלקוח רואה?', a: 'את המודעות והתקציב שמחכים לאישור שלו, את התוצאות ואת הקבצים שלו. הוא לא רואה לקוחות אחרים ולא את ניהול הסוכנות.' },
+  { q: 'איך מעבירים לקוח קיים למערכת?', a: 'פותחים כרטיס לקוח, מחברים את חשבונות Meta ו-Google שלו, ובונים במערכת את הקמפיין הבא. קמפיינים שכבר רצים ממשיכים כרגיל בחשבון המודעות, ולא עוברים למערכת אוטומטית.' },
+  { q: 'אפשר לסרוק אתר של מי שעוד לא לקוח?', a: 'כן. אפשר לסרוק אתר של לקוח פוטנציאלי, לקבל ציון ורשימת תיקונים, ולשלוח לו קישור לדוח שתקף 30 יום.' },
+  { q: 'המערכת מחליפה את מנהל הקמפיינים?', a: 'לא. היא מורידה ממנו איסוף נתונים, תזכורות והכנת טיוטות. האסטרטגיה, הקשר עם הלקוח וההחלטות נשארים אצל האדם.' },
+]
+const read = (await posts()).filter(p => ['agency-many-clients', 'ai-in-advertising', 'geo-ai-search'].includes(p.id))
+---
+<Base title="מערכת לניהול סוכנות פרסום וקמפיינים של לקוחות" description="כל הלקוחות של הסוכנות במסך אחד: קמפיינים ב-Meta וב-Google, אישורים מהטלפון, הרשאות לצוות, לידים ודוחות. Sky Ads Ai לסוכנויות פרסום בישראל." crumbs={crumbs} schema={[faqSchema(faq)]}>
+  <PageHero h1="לדעת בבוקר איזה לקוח צריך אתכם" lede="כל הלקוחות מסודרים לפי דחיפות: קמפיין שנעצר, אישור שמתעכב, תוצאה שירדה. פותחים את המסך ומתחילים מהדבר הנכון." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP_AGENCY}>פתיחת חשבון לסוכנות</a><a class="btn btn-lg" href="/contact/">שיחה לפני שמתחילים</a></div></PageHero>
+  <div class="wrap">
+    <Shot name="agency-home" alt="מסך הבית של סוכנות פרסום: לקוחות לפי דחיפות ומשימות להיום" eager sizes="(max-width: 640px) 150vw, (max-width: 1220px) 94vw, 1160px" />
+    <section class="sec"><div class="sec-head"><h2>מסלול קבוע לכל לקוח חדש</h2><p class="lede">השאלון נשלח בקישור. מהתשובות נבנות טיוטות של אסטרטגיה, דף נחיתה ומודעות.</p></div>
+      <Steps items={[{ h: 'שאלון', p: 'הלקוח ממלא פעם אחת, מהטלפון.' }, { h: 'טיוטות', p: 'אסטרטגיה, דף ומודעות מוכנים למעבר שלכם.' }, { h: 'אישור לקוח', p: 'קישור אחד, אישור או בקשת שינוי.' }, { h: 'עלייה לאוויר', p: 'הקמפיין נוצר מושהה ומופעל על ידכם.' }, { h: 'ניהול שוטף', p: 'הצעות יומיות, לידים ודוחות.' }]} /></section>
+    <section class="sec">
+      <div class="duo"><div><h2>כל לקוח יודע איפה הוא עומד</h2><p class="muted">ציון בריאות מ-0 עד 100 לכל לקוח, לפי הקמפיינים, האישורים והתוצאות. רואים מי יציב ומי דורש שיחה.</p><Ticks items={['מנהל אחראי לכל לקוח', 'זמני טיפול שאתם מגדירים', 'לוח אחד לכל מה שקשור ללקוח']} /></div><Shot name="clients" alt="רשימת לקוחות הסוכנות עם ציון בריאות ומנהל אחראי" /></div>
+      <div class="duo flip"><div><h2>האישורים לא נעלמים בווטסאפ</h2><p class="muted">רואים מה ממתין, אצל מי וכמה זמן. הלקוח מאשר מהטלפון, והכול נשמר ביומן.</p><Ticks items={['מודעות, תקציב חודשי והסכמים', 'בקשות שינוי ליד המודעה עצמה', 'יומן של כל אישור ושינוי']} /></div><Shot name="approvals" alt="אישורים ממתינים מכל הלקוחות במסך אחד" /></div>
+      <div class="duo"><div><h2>מבט על לבעלים</h2><p class="muted">הכנסות מחוזים, חידושים קרובים ולקוחות בסיכון, בלי לבקש מאף אחד קובץ אקסל.</p><Ticks items={['הכנסה חודשית לפי החוזים שבמערכת', 'חידושים ב-30, 60 ו-90 הימים הקרובים', 'מסך שרק מי שהורשה רואה']} /></div><Shot name="owner" alt="מבט על לבעלי הסוכנות: הכנסות וחידושי חוזים" /></div>
+    </section>
+    <div class="sec"><div class="narrow"><Faq items={faq} title="שאלות של סוכנויות" /></div></div>
+    <section class="sec"><div class="sec-head"><h2>לקריאה לסוכנויות</h2></div><div class="posts">{read.map(p => <PostCard post={p} />)}</div></section>
+  </div>
+  <Cta title="התחילו מלקוח אחד" text="בחרו לקוח, חברו את החשבונות שלו ובדקו שבוע של עבודה אמיתית." href={SIGNUP_AGENCY} label="פתיחת חשבון לסוכנות" />
+</Base>

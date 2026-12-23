@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import Icon from '../../components/Icon.astro'
+import Shot from '../../components/Shot.astro'
+import Ticks from '../../components/Ticks.astro'
+import Steps from '../../components/Steps.astro'
+import Levels from '../../components/Levels.astro'
+import Faq from '../../components/Faq.astro'
+import Cta from '../../components/Cta.astro'
+import PostCard from '../../components/PostCard.astro'
+import { Image } from 'astro:assets'
+import { FEATURES, feature } from '../../data/features'
+import { SIGNUP } from '../../data/site'
+import { faqSchema } from '../../data/schema'
+import { posts } from '../../data/posts'
+export const getStaticPaths = () => FEATURES.map(f => ({ params: { slug: f.slug }, props: { f } }))
+const { f } = Astro.props
+const crumbs = [{ name: 'יכולות', href: '/features/' }, { name: f.nav, href: `/features/${f.slug}/` }]
+const all = await posts()
+const read = f.posts.map(id => all.find(p => p.id === id)).filter(p => !!p)
+const tpl = f.slug === 'landing-pages' ? Object.entries(import.meta.glob<{ default: ImageMetadata }>('../../assets/templates/*.webp', { eager: true })) : []
+const TPL: Record<string, string> = { clinic: 'מרפאה', law: 'משרד עורכי דין', trattoria: 'מסעדה', fitness: 'סטודיו כושר', realestate: 'נדל"ן', salon: 'מספרה', renovation: 'שיפוצים', academy: 'קורסים' }
+---
+<Base title={f.title} description={f.description} crumbs={crumbs} schema={[faqSchema(f.faq)]}>
+  <PageHero h1={f.h1} lede={f.lede} crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="btn btn-lg" href="#how">איך זה עובד</a></div></PageHero>
+  <div class="wrap">
+    {f.shots.map((s, i) => <section class:list={['duo', i % 2 === 1 && 'flip']}>
+      <div><h2>{s.h}</h2><p class="muted">{s.p}</p><Ticks items={s.ticks} /></div>
+      <Shot name={s.name} alt={s.alt} phone={s.phone} eager={i === 0} />
+    </section>)}
+    {tpl.length > 0 && <section class="sec"><div class="sec-head"><h2>תבניות לפי תחום</h2><p class="lede">כמה מהן. הטקסט והתמונות מתחלפים לפי העסק.</p></div><div class="strip" tabindex="0" role="region" aria-label="תבניות לדפי נחיתה">{tpl.map(([k, m]) => { const n = k.split('/').pop()!.replace('.webp', ''); return <Image src={m.default} alt={`תבנית דף נחיתה: ${TPL[n]}`} widths={[400, 720]} sizes="400px" /> })}</div></section>}
+    {f.slug === 'autopilot' && <section class="sec duo flip"><div><h2>שלוש רמות, החלטה שלכם</h2><p class="muted">בחרו רמה וראו מה היה קורה לבד ומה היה מחכה לכם. אפשר גם לכבות לגמרי, ואפשר לקבוע רמה אחרת לכל לקוח.</p></div><Levels /></section>}
+    <section class="sec" id="how"><div class="sec-head"><h2>איך זה עובד</h2></div><Steps items={f.steps} /></section>
+    <section class="sec"><div class="panel pad narrow"><h2 style="font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px">מה חשוב לדעת</h2><p class="muted">{f.limits}</p></div></section>
+    <div class="sec"><div class="narrow"><Faq items={f.faq} /></div></div>
+    <section class="sec"><div class="sec-head"><h2>מתחבר עם</h2></div><ul class="caps panel">{f.related.map(s => feature(s)).map(r => <li><a href={`/features/${r.slug}/`}><span class="ico"><Icon name={r.icon} size={20} /></span><h3>{r.nav}</h3><p>{r.short}</p><Icon name="chevronLeft" /></a></li>)}</ul></section>
+    <section class="sec"><div class="sec-head"><h2>לקריאה בנושא</h2></div><div class="posts">{read.map(p => <PostCard post={p} />)}</div></section>
+  </div>
+  <Cta />
+</Base>

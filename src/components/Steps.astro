@@ -1,0 +1,6 @@
+---
+interface Props { items: { h: string; p: string }[] }
+const { items } = Astro.props
+---
+<ol class="steps panel" style={`--n:${items.length}`}>{items.map((s, i) => <li><span class="n" aria-hidden="true">{i + 1}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
+<style>@media (min-width: 961px) { .steps { grid-template-columns: repeat(var(--n), 1fr); } }</style>

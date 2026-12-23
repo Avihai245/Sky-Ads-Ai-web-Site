@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import { SITE, SIGNUP, LOGIN } from '../data/site'
+const crumbs = [{ name: 'יצירת קשר', href: '/contact/' }]
+// Set PUBLIC_LEAD_ENDPOINT to post the form as JSON. Without it the form opens a ready e-mail.
+const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || ''
+const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).href, about: { '@id': new URL('/#org', Astro.site).href } }
+---
+<Base title="יצירת קשר והצעת מחיר" description="שאלה על Sky Ads Ai, הצעת מחיר לעסק או לסוכנות, או עזרה בחשבון קיים. כתבו לנו ונחזור אליכם." crumbs={crumbs} schema={[page]}>
+  <PageHero h1="דברו איתנו" lede="שאלה לפני שמתחילים, הצעת מחיר או עזרה בחשבון קיים." crumbs={crumbs} />
+  <div class="wrap duo" style="align-items:start">
+    <div>
+      <h2 style="font-size:26px">אפשר גם ישירות</h2>
+      <p class="muted">כתבו אל <a class="link" href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></p>
+      <p class="muted" style="margin-top:14px">כבר יש לכם חשבון? <a class="link" href={LOGIN}>התחברו</a>, ותוכלו לשאול את העוזר שבתוך המערכת.</p>
+      <p class="muted" style="margin-top:14px">רוצים פשוט לנסות? <a class="link" href={SIGNUP}>פתחו חשבון חינם</a>.</p>
+      <p class="muted" style="margin-top:14px">תשובות מהירות נמצאות ב<a class="link" href="/faq/">שאלות הנפוצות</a>.</p>
+    </div>
+    <form class="panel pad form" id="contact" data-endpoint={endpoint} data-mail={SITE.email}>
+      <label>שם<input name="name" autocomplete="name" required maxlength="80" /></label>
+      <label>אימייל<input name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr" /></label>
+      <label>טלפון (לא חובה)<input name="phone" type="tel" autocomplete="tel" maxlength="20" dir="ltr" /></label>
+      <label>מי אתם<select name="kind"><option>בעלי עסק</option><option>סוכנות פרסום</option><option>אחר</option></select></label>
+      <label>במה אפשר לעזור<textarea name="message" required maxlength="2000"></textarea></label>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;min-height:0;height:1px;padding:0;border:0;opacity:0;pointer-events:none" />
+      <p class="small muted">נשתמש בפרטים כדי לענות לפנייה בלבד. אין חובה חוקית למסור אותם, אבל בלי דרך לחזור אליכם לא נוכל לענות. <a class="link" href="/privacy/">מדיניות הפרטיות</a></p>
+      <button class="btn btn-primary btn-lg" type="submit">{endpoint ? 'שליחה' : 'המשך לשליחה במייל'}</button>
+      <p id="contact-state" role="status"></p>
+    </form>
+  </div>
+</Base>
+<script>
+  const form = document.getElementById('contact') as HTMLFormElement, state = document.getElementById('contact-state')!
+  form.addEventListener('submit', async e => {
+    e.preventDefault()
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>
+    if (d.website) return
+    delete d.website
+    const { endpoint, mail } = form.dataset
+    if (!endpoint) {
+      const body = `שם: ${d.name}\nאימייל: ${d.email}\nטלפון: ${d.phone || 'לא נמסר'}\nמי אנחנו: ${d.kind}\n\n${d.message}`
+      location.href = `mailto:${mail}?subject=${encodeURIComponent('פנייה מהאתר: ' + d.kind)}&body=${encodeURIComponent(body)}`
+      state.textContent = `פתחנו הודעה מוכנה בתוכנת המייל שלכם. נשאר ללחוץ על שליחה. לא נפתח? כתבו אל ${mail}`
+      return
+    }
+    const b = form.querySelector('button')!; b.disabled = true; state.textContent = 'שולח...'
+    try {
+      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, source: 'website' }) })
+      if (!r.ok) throw new Error(String(r.status))
+      form.reset(); state.textContent = 'ההודעה נשלחה. נחזור אליכם.'
+    } catch { state.textContent = `ההודעה לא נשלחה. נסו שוב, או כתבו אל ${mail}` } finally { b.disabled = false }
+  })
+</script>

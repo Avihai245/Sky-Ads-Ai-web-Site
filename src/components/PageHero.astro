@@ -1,0 +1,6 @@
+---
+import Crumbs from './Crumbs.astro'
+interface Props { h1: string; lede?: string; crumbs: { name: string; href: string }[] }
+const { h1, lede, crumbs } = Astro.props
+---
+<div class="wrap page-hero"><Crumbs items={crumbs} /><h1>{h1}</h1>{lede && <p class="lede">{lede}</p>}<slot /></div>

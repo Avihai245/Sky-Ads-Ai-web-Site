@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Shot from '../components/Shot.astro'
+import Faq from '../components/Faq.astro'
+import Cta from '../components/Cta.astro'
+import { faqSchema } from '../data/schema'
+const crumbs = [{ name: 'חיבורים', href: '/integrations/' }]
+const G = [
+  { t: 'פרסום', r: [['Meta: Facebook ו-Instagram', 'יצירה וניהול של קמפיינים, נתונים, וטפסי לידים', 1], ['Google Ads', 'קמפיינים בחיפוש, נתונים, וטפסי לידים. Performance Max עם תמונות', 1], ['TikTok, LinkedIn, YouTube', 'עדיין לא זמינים', 0]] },
+  { t: 'אתר וקידום אורגני', r: [['WordPress', 'תוסף שמעלה תיקונים ומאמרים אחרי אישור', 1], ['אתר אחר', 'קוד קצר שמוסיפים לאתר', 1], ['Google Search Console', 'ביטויי חיפוש, קליקים והופעות', 1], ['Google Analytics', 'כניסות והתנהגות באתר', 1], ['Bing Webmaster Tools', 'נתוני החיפוש של Bing', 1]] },
+  { t: 'לידים', r: [['Webhook ו-API', 'שליחת לידים מכל טופס או מערכת', 1], ['קובץ CSV', 'העלאה של רשימה קיימת', 1], ['WhatsApp', 'פתיחת שיחה עם הליד בלחיצה', 1]] },
+  { t: 'כלי AI', r: [['Claude', 'שאלות והכנת טיוטות דרך MCP', 1], ['ChatGPT', 'שאלות והכנת טיוטות דרך MCP', 1], ['כלים אחרים שתומכים ב-MCP', 'אותה כתובת חיבור', 1]] },
+] as const
+const faq = [
+  { q: 'צריך למסור את הסיסמה של פייסבוק או של גוגל?', a: 'לא. ההתחברות נעשית בעמוד הרשמי של Meta או של Google, והן נותנות למערכת הרשאה שאפשר לבטל.' },
+  { q: 'מה קורה כשמנתקים חשבון?', a: 'המערכת מפסיקה לקבל נתונים ולבצע פעולות. הקמפיינים עצמם נשארים בחשבון המודעות שלכם.' },
+  { q: 'אפשר לחבר כמה חשבונות מודעות?', a: 'כן. בסוכנות מחברים לכל לקוח את החשבונות שלו, והנתונים נשארים נפרדים.' },
+  { q: 'המערכת שלי לא ברשימה. מה עושים?', a: 'לידים אפשר להעביר מכל מערכת ששולחת webhook. לשאלה על חיבור אחר אפשר לכתוב לנו.' },
+]
+---
+<Base title="חיבורים: Meta, Google Ads, WordPress וכלי AI" description="כל החיבורים של Sky Ads Ai: Meta, Google Ads, Search Console, Analytics, WordPress, webhook ללידים, Claude ו-ChatGPT. מה כל חיבור עושה ומה עוד לא זמין." crumbs={crumbs} schema={[faqSchema(faq)]}>
+  <PageHero h1="מתחבר למה שכבר יש לכם" lede="החשבונות נשארים שלכם. מחברים בהתחברות הרשמית, ומנתקים בלחיצה." crumbs={crumbs} />
+  <div class="wrap">
+    {G.map(g => <section style="margin-bottom:44px"><h2 style="font-size:26px;margin-bottom:16px">{g.t}</h2><div class="panel table-x"><table class="table"><thead><tr><th scope="col">חיבור</th><th scope="col">מה הוא עושה</th><th scope="col">מצב</th></tr></thead><tbody>{g.r.map(([a, b, on]) => <tr><th scope="row">{a}</th><td>{b}</td><td><span class:list={['tag', on ? 'ok' : '']}>{on ? 'זמין' : 'בהמשך'}</span></td></tr>)}</tbody></table></div></section>)}
+    <div class="sec"><Shot name="integrations" alt="מסך החיבורים ב-Sky Ads Ai" sizes="(max-width: 640px) 150vw, (max-width: 1220px) 94vw, 1160px" /></div>
+    <div class="sec"><div class="narrow"><Faq items={faq} /></div></div>
+  </div>
+  <Cta />
+</Base>

@@ -1,0 +1,7 @@
+<canvas class="sky-cloud" aria-hidden="true"></canvas>
+<script>
+  import { skyCloud } from '../scripts/sky-cloud'
+  const start = () => document.querySelectorAll<HTMLCanvasElement>('canvas.sky-cloud').forEach(skyCloud)
+  // after the page itself is up, so the cloud never delays the text
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 300)
+</script>

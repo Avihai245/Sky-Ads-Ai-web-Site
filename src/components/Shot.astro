@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets'
+interface Props { name: string; alt: string; caption?: string; phone?: boolean; eager?: boolean; sizes?: string }
+const { name, alt, caption = 'צילום מהמערכת, עם נתוני הדגמה', phone, eager, sizes = '(max-width: 640px) 150vw, (max-width: 900px) 94vw, 720px' } = Astro.props
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.webp', { eager: true })
+const src = files[`../assets/screens/${name}.webp`]?.default
+if (!src) throw new Error(`Missing screenshot ${name}`)
+---
+<figure class:list={['shot', phone && 'shot-phone', src.width === 2160 && 'shot-full']}>
+  <div class="shot-frame"><Image src={src} alt={alt} widths={phone ? [390, 640] : [480, 800, 1200, 1700]} sizes={phone ? '(max-width: 900px) 70vw, 300px' : sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} quality={78} /></div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

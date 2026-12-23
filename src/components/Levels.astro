@@ -1,0 +1,24 @@
+---
+const LEVELS = [
+  { id: 'rec', name: 'המלצות בלבד', say: 'המערכת מציעה. כל שינוי מחכה ללחיצה שלכם.', acts: [0, 0, 0, 0] },
+  { id: 'part', name: 'חלקי', say: 'שינויים קטנים ובטוחים מתבצעים לבד. השאר מחכה.', acts: [1, 1, 0, 0] },
+  { id: 'full', name: 'מלא', say: 'המערכת פועלת לבד עד התקרה החודשית שאישרתם. העלאה של מודעות חדשות היא הגדרה נפרדת.', acts: [1, 1, 1, 0] },
+]
+const ACTS = ['השהיית מודעה שמוציאה כסף בלי פניות', 'הורדה קטנה בתקציב של קמפיין יקר', 'העברת תקציב לקמפיין שמביא פניות', 'העלאת מודעה עם מסר חדש']
+---
+<div class="levels" data-levels={JSON.stringify(LEVELS)}>
+  <fieldset class="seg" style="border:0;margin:0"><legend class="vh">רמת הטייס האוטומטי</legend>{LEVELS.map((l, i) => <label><input type="radio" name="level" value={l.id} checked={i === 0} /><span>{l.name}</span></label>)}</fieldset>
+  <p class="muted" style="margin-top:14px;min-height:3.3em" aria-live="polite">{LEVELS[0].say}</p>
+  <ul class="acts panel">{ACTS.map(a => <li><span>{a}</span><span class="tag wait">מחכה לאישור</span></li>)}</ul>
+</div>
+<style>.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.levels').forEach(el => {
+    const levels = JSON.parse(el.dataset.levels!)
+    el.addEventListener('change', e => {
+      const l = levels.find((x: any) => x.id === (e.target as HTMLInputElement).value)
+      el.querySelector('p')!.textContent = l.say
+      el.querySelectorAll('.tag').forEach((t, i) => { t.textContent = l.acts[i] ? 'מתבצע לבד' : 'מחכה לאישור'; t.className = `tag ${l.acts[i] ? 'ok' : 'wait'}` })
+    })
+  })
+</script>

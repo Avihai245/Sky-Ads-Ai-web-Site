@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import ApprovalCard from '../components/ApprovalCard.astro'
+import Steps from '../components/Steps.astro'
+import Shot from '../components/Shot.astro'
+import Ticks from '../components/Ticks.astro'
+import Levels from '../components/Levels.astro'
+import Faq from '../components/Faq.astro'
+import Cta from '../components/Cta.astro'
+import PostCard from '../components/PostCard.astro'
+import { FEATURES } from '../data/features'
+import { SITE, SIGNUP, SIGNUP_AGENCY, SIGNUP_BUSINESS, type QA } from '../data/site'
+import { faqSchema } from '../data/schema'
+import { posts } from '../data/posts'
+const latest = (await posts()).slice(0, 3)
+const faq: QA[] = [
+  { q: 'מה זה Sky Ads Ai?', a: 'Sky Ads Ai היא מערכת בעברית לניהול פרסום עם AI. בונים בה קמפיינים ל-Facebook, ל-Instagram ול-Google, מכינים מודעות ודפי נחיתה, מנהלים לידים ומקבלים דוחות. את התקציב מאשרים לפני שיוצא כסף.' },
+  { q: 'למי המערכת מתאימה?', a: 'לסוכנויות פרסום שמנהלות כמה לקוחות, ולבעלי עסקים שמפרסמים בעצמם או רוצים לראות ולאשר מה עושים בשבילם.' },
+  { q: 'כמה עולה להתחיל?', a: 'פתיחת החשבון חינם. את תקציב הפרסום משלמים ישירות ל-Meta ול-Google. 14 ימי הניסיון נספרים רק מהרגע שהמודעה הראשונה באמת באוויר.' },
+  { q: 'צריך ניסיון בפרסום?', a: 'לא. במסלול הקצר עונים על שלוש שאלות והמערכת מכינה הצעה. מי שמכיר את התחום יכול לשלוט בכל הגדרה.' },
+  { q: 'ה-AI יכול להוציא כסף לבד?', a: 'רק אם הרשיתם. בברירת המחדל כל קמפיין מחכה לאישור. אפשר לעבור למצב אוטומטי מלא, ואז המערכת פועלת בלי לשאול שוב, עד התקרה החודשית שאישרתם.' },
+  { q: 'באילו פלטפורמות אפשר לפרסם?', a: 'כיום ב-Facebook, ב-Instagram וב-Google Ads. TikTok, LinkedIn ו-YouTube עדיין לא זמינים.' },
+]
+const app = { '@type': 'SoftwareApplication', '@id': new URL('/#app', Astro.site).href, name: SITE.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: SITE.app, inLanguage: 'he', description: SITE.description, featureList: FEATURES.map(f => f.nav), publisher: { '@id': new URL('/#org', Astro.site).href }, audience: { '@type': 'BusinessAudience', audienceType: 'סוכנויות פרסום ובעלי עסקים בישראל' } }
+---
+<Base title="ניהול קמפיינים ופרסום עם AI | Sky Ads Ai" description="מערכת בעברית לניהול פרסום עם AI: קמפיינים בפייסבוק, באינסטגרם ובגוגל, מודעות, דפי נחיתה, לידים ודוחות. שום שקל לא יוצא בלי אישור." schema={[app, faqSchema(faq)]}>
+  <section class="hero"><div class="wrap hero-in">
+    <div>
+      <p class="kick"><i></i>לסוכנויות פרסום ולבעלי עסקים</p>
+      <h1>כל הפרסום שלכם במקום אחד. שום שקל לא יוצא בלי אישור.</h1>
+      <p class="lede">Sky Ads Ai בונה איתכם קמפיינים לפייסבוק, לאינסטגרם ולגוגל, מכינה את המודעות ודף הנחיתה, ומרכזת את הלידים והתוצאות. אתם מחליטים מה עולה לאוויר.</p>
+      <div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="btn btn-lg" href="/how-it-works/">איך זה עובד</a></div>
+      <p class="hero-note">פתיחת החשבון חינם. תקציב הפרסום משולם ישירות ל-Meta ול-Google.</p>
+    </div>
+    <ApprovalCard />
+  </div></section>
+
+  <div class="wrap"><Shot name="agency-home" alt="מסך הבית של סוכנות ב-Sky Ads Ai: לקוחות, משימות ומה שדורש טיפול היום" sizes="(max-width: 640px) 150vw, (max-width: 1220px) 94vw, 1160px" /></div>
+
+  <section class="wrap sec">
+    <div class="sec-head"><h2>מהמשפט הראשון ועד הליד</h2><p class="lede">חמישה צעדים, באותה מערכת. בכל שלב אפשר לעצור, לשנות ולהמשיך.</p></div>
+    <Steps items={[
+      { h: 'מספרים על העסק', p: 'נותנים כתובת אתר או כמה פרטים. המערכת לומדת מה אתם מוכרים.' },
+      { h: 'בונים בשיחה', p: 'כותבים מה רוצים להשיג, ומקבלים קמפיין עם קהל, תקציב ומודעות.' },
+      { h: 'מחברים חשבונות', p: 'Meta ו-Google, בהתחברות הרשמית שלהן. בלי למסור סיסמה.' },
+      { h: 'מאשרים', p: 'הכול במסך אחד. הקמפיין נוצר מושהה, ואתם מפעילים.' },
+      { h: 'מקבלים פניות', p: 'הלידים נכנסים ללוח, והטייס האוטומטי בודק מה לשפר.' },
+    ]} />
+  </section>
+
+  <section class="wrap sec">
+    <div class="duo">
+      <div><h2>כותבים מה רוצים. רואים מה יוצא.</h2><p class="muted">"אני רוצה פניות לשיעור ניסיון, נשים בגבעתיים, עד 120 שקל ביום." מכאן המערכת מציעה קהל, אזור, נוסחים ותמונות, ואתם משנים מה שלא מתאים.</p><Ticks items={['שלושה מסלולים: שיחה, טופס קצר או בנייה מתקדמת', 'המודעות נבנות לפי הלוגו והצבעים שלכם', 'רואים את המודעה כמו שתופיע']} /><p style="margin-top:14px"><a class="go" href="/features/campaigns/">ניהול קמפיינים <Icon name="arrowLeft" /></a></p></div>
+      <Shot name="new-campaign" alt="בניית קמפיין חדש בשיחה עם ה-AI של Sky Ads Ai" />
+    </div>
+    <div class="duo flip">
+      <div><h2>הלקוח מאשר מהטלפון</h2><p class="muted">קישור אחד. הלקוח רואה את המודעה ואת התקציב, מאשר או כותב מה לשנות. מי אישר, מה ומתי נשמר ביומן.</p><Ticks items={['בלי להתקין אפליקציה', 'בקשת שינוי חוזרת ישר לצוות', 'רואים מה עוד מחכה, ואצל מי']} /><p style="margin-top:14px"><a class="go" href="/features/client-approvals/">אישורי לקוח <Icon name="arrowLeft" /></a></p></div>
+      <Shot name="phone-approve" phone alt="לקוח מאשר מודעה מהטלפון ב-Sky Ads Ai" />
+    </div>
+  </section>
+
+  <section class="wrap sec duo">
+    <div><h2>טייס אוטומטי, עם ההגה אצלכם</h2><p class="muted">הוא בודק את הקמפיינים בכל יום ומסביר כל הצעה. בחרו רמה וראו מה הוא היה עושה לבד.</p><Ticks items={['תקרה חודשית שהוא לא עובר', 'אפשר לבטל שינוי עד 7 ימים', 'שיניתם ידנית? הוא לא נוגע 14 ימים']} /><p style="margin-top:14px"><a class="go" href="/features/autopilot/">על הטייס האוטומטי <Icon name="arrowLeft" /></a></p></div>
+    <Levels />
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec-head"><h2>מה יש במערכת</h2></div>
+    <ul class="caps panel">{FEATURES.map(f => <li><a href={`/features/${f.slug}/`}><span class="ico"><Icon name={f.icon} size={20} /></span><h3>{f.nav}</h3><p>{f.short}</p><Icon name="chevronLeft" /></a></li>)}</ul>
+  </section>
+
+  <section class="wrap sec two">
+    <div class="panel pad who"><h3>סוכנות פרסום</h3><p class="muted">כל הלקוחות לפי דחיפות, אישורים שלא נעלמים בווטסאפ, הרשאות לצוות ודוח שהלקוח מבין.</p><div class="btns"><a class="btn btn-primary" href={SIGNUP_AGENCY}>חשבון לסוכנות</a><a class="btn btn-ghost" href="/agencies/">עוד על המסלול</a></div></div>
+    <div class="panel pad who"><h3>בעלי עסק</h3><p class="muted">קמפיין ראשון בלי ללמוד את Ads Manager. רואים כמה הוצאתם, כמה פניות הגיעו ומה כדאי לעשות עכשיו.</p><div class="btns"><a class="btn btn-primary" href={SIGNUP_BUSINESS}>חשבון לעסק</a><a class="btn btn-ghost" href="/business/">עוד על המסלול</a></div></div>
+  </section>
+
+  <section class="wrap sec duo flip">
+    <div><h2>שימצאו אתכם גם בלי לשלם על קליק</h2><p class="muted">סריקה של כשתי דקות מראה אם מוצאים אתכם בגוגל, אם מנועי AI מבינים מה אתם עושים, ומהם שלושת הדברים לתקן קודם.</p><Ticks items={['ציון בחמישה תחומים, עם הסבר', 'תיקונים ומאמרים מחכים לאישור', 'רואים לפני ואחרי, ואפשר לחזור']} /><p style="margin-top:14px"><a class="go" href="/features/seo-geo/">קידום אורגני ו-GEO <Icon name="arrowLeft" /></a></p></div>
+    <Shot name="organic-score" alt="ציון SEO ו-GEO של אתר, מחולק לחמישה תחומים" />
+  </section>
+
+  <section class="wrap sec">
+    <div class="panel pad duo">
+      <div><h2>החשבונות והנתונים נשארים שלכם</h2><p style="margin-top:14px"><a class="go" href="/security/">כל הפרטים על אבטחה <Icon name="arrowLeft" /></a></p></div>
+      <Ticks items={['<b>בלי סיסמאות.</b> מתחברים ל-Meta ול-Google בדרך הרשמית, ומנתקים מתי שרוצים.', '<b>הפרדה מלאה.</b> כל לקוח רואה רק את הנתונים שלו.', '<b>מפתחות מוצפנים.</b> פרטי החיבור נשמרים בכספת מוצפנת.', '<b>יומן פעולות.</b> רואים מי עשה מה, ומתי.']} />
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec-head"><h2>לפני שמוציאים תקציב, כדאי לקרוא</h2></div>
+    <div class="posts">{latest.map(p => <PostCard post={p} />)}</div>
+    <p style="margin-top:20px"><a class="go" href="/blog/">כל המאמרים <Icon name="arrowLeft" /></a></p>
+  </section>
+
+  <div class="wrap sec"><div class="narrow"><Faq items={faq} /></div></div>
+  <Cta />
+</Base>

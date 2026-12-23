@@ -1,0 +1,11 @@
+---
+import { SIGNUP } from '../data/site'
+interface Props { title?: string; text?: string; href?: string; label?: string }
+const { title = 'הקמפיין הראשון מתחיל במשפט אחד', text = 'פתיחת החשבון חינם. בונים, בודקים ורואים הכול לפני שמשהו עולה לאוויר.', href = SIGNUP, label = 'פתיחת חשבון' } = Astro.props
+---
+<section class="wrap">
+  <div class="cta">
+    <h2>{title}</h2><p>{text}</p>
+    <div class="btns"><a class="btn btn-lg" href={href}>{label}</a><a class="btn btn-lg btn-line" href="/contact/">שאלה לפני שמתחילים</a></div>
+  </div>
+</section>
