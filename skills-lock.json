@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "fixing-motion-performance": {
+      "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
+      "computedHash": "f9d9c68f117fdf33701fc8b103bfefda48903aa68bef70e157ae8f455c954daa",
+      "installMode": "copy",
+      "skillPath": "skills/fixing-motion-performance/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    },
+    "review-animations": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "8215466a2b0eda64c03974209488d6e084623e7e867d59180f63cc4f0f794338",
+      "installMode": "copy",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
