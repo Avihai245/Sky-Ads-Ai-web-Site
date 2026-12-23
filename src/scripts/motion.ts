@@ -1,13 +1,14 @@
 // What moves on every page: things rise once when they are first seen. Only transform and opacity, nothing without
-// a script, nothing for whoever asked for less motion, and nothing that is already on the screen when the page opens.
+// a script, nothing for whoever asked for less motion, nothing inside
+// an article (reading comes first), and nothing that is already on the screen when the page opens.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const items = document.querySelectorAll<HTMLElement>('main :is(.sec-head > *, .duo > *, .panel:not(.steps), .post, .steps li, .caps li, .faq details, .facts li, .prose > *, .strip, [data-rise])')
+  const items = document.querySelectorAll<HTMLElement>('main :is(.sec-head > *, .duo > *, .panel:not(.steps), .post, .steps li, .caps li, .faq details, .facts li, .strip, [data-rise])')
   const io = new IntersectionObserver(es => {
     let n = 0
     es.filter(e => e.isIntersecting).forEach(e => {
       const el = e.target as HTMLElement; io.unobserve(el)
       el.style.opacity = ''
-      el.animate([{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: Math.min(n++, 6) * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' })
+      el.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: Math.min(n++, 6) * 60, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' })
     })
   }, { rootMargin: '0px 0px -7% 0px' })
   const fold = innerHeight, at = [...items].map(el => el.getBoundingClientRect().top)

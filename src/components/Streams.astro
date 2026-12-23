@@ -1,0 +1,29 @@
+---
+// The MCP scene: what you ask in an AI tool runs down a stream into the glass cloud, and comes out as an action
+import Icon from './Icon.astro'
+import SkyCloud from './SkyCloud.astro'
+const IN = ['Claude', 'ChatGPT', 'Claude Code', 'VS Code']
+const OUT = [['clients', 'לקוח חדש'], ['campaign', 'קמפיין'], ['image', 'פוסט'], ['reports', 'תוצאות'], ['search', 'SEO ו-GEO']] as const
+---
+<div class="stage streams" aria-hidden="true">
+  <canvas class="streams-c"></canvas>
+  <div class="row">{IN.map(t => <span class="port in"><bdi>{t}</bdi></span>)}</div>
+  <SkyCloud />
+  <div class="row">{OUT.map(([i, t]) => <span class="port out"><Icon name={i} size={17} />{t}</span>)}</div>
+</div>
+<style>
+  .streams { isolation: isolate; container-type: inline-size; grid-template-columns: minmax(0, 1fr); justify-items: stretch; width: 100%; max-width: 760px; margin-inline: auto; }
+  .streams-c { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .streams :global(.sky-cloud) { display: block; position: relative; z-index: -1; width: min(100%, 600px); aspect-ratio: 1.42; margin: 26px auto 30px; pointer-events: none; }
+  .row { display: flex; gap: 8px; }
+  .port { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 auto; min-height: 48px; padding: 0 10px; border-radius: 15px; background: rgba(38,58,112,.72); border: 1px solid rgba(190,215,255,.26); color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; transition: border-color .3s, background-color .3s; }
+  .port::after { content: ""; position: absolute; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #0D1A42; border: 2px solid #8CC4FF; transition: background-color .3s; }
+  .in::after { bottom: -6px; } .out::after { top: -6px; } .port :global(svg) { flex: none; color: #9CCEFF; }
+  .port.lit { border-color: #8CC4FF; background: rgba(52,98,184,.9); } .port.lit::after { background: #DDF0FF; }
+  @container (max-width: 560px) { .port :global(svg) { display: none; } .port { font-size: 14px; padding: 0 6px; } .row { gap: 6px; } }
+  @container (max-width: 380px) { .port { font-size: 12.5px; padding: 0 3px; min-height: 44px; border-radius: 13px; } .row { gap: 4px; } }
+</style>
+<script>
+  import { streams } from '../scripts/streams'
+  document.querySelectorAll<HTMLElement>('.streams').forEach(streams)
+</script>

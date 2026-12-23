@@ -71,17 +71,17 @@ const TABS = [
   const dark = new IntersectionObserver(es => { es.forEach(e => under[e.isIntersecting ? 'add' : 'delete'](e.target)); paint() }, { rootMargin: '-38px 0px -92% 0px' })
   document.querySelectorAll('main > .dusk, .foot').forEach(x => dark.observe(x))
   new IntersectionObserver(e => { atTop = e[0].isIntersecting; paint() }).observe(document.querySelector('.top-mark')!)
-  const open = (which: HTMLButtonElement | null) => { clearTimeout(timer); menus.forEach(m => { m.ariaExpanded = String(m === which); (m.nextElementSibling as HTMLElement).inert = m !== which }); paint() }
+  const open = (which: HTMLButtonElement | null, now = false) => { clearTimeout(timer); top.toggleAttribute('data-now', now || (!!which && menus.some(m => m !== which && m.ariaExpanded === 'true'))); menus.forEach(m => { m.ariaExpanded = String(m === which); (m.nextElementSibling as HTMLElement).inert = m !== which }); paint() }
   open(null)
   menus.forEach(m => {
     const li = m.parentElement!
     // a mouse opens by standing on it, and a click right after that does not close it again
     let since = 0
-    m.addEventListener('click', () => { if (m.ariaExpanded !== 'true') open(m); else if (Date.now() - since > 400) open(null) })
+    m.addEventListener('click', e => { if (m.ariaExpanded !== 'true') open(m, e.detail === 0); else if (Date.now() - since > 400) open(null, e.detail === 0) })
     li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(timer); timer = window.setTimeout(() => { since = Date.now(); open(m) }, menus.some(x => x.ariaExpanded === 'true') ? 0 : 90) } })
     li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(timer); timer = window.setTimeout(() => open(null), 220) } })
     li.addEventListener('focusout', e => { if (e.relatedTarget && !li.contains(e.relatedTarget as Node)) open(null) })
-    li.addEventListener('keydown', e => { if (e.key === 'Escape' && m.ariaExpanded === 'true') { open(null); m.focus() } })
+    li.addEventListener('keydown', e => { if (e.key === 'Escape' && m.ariaExpanded === 'true') { open(null, true); m.focus() } })
   })
   document.addEventListener('click', e => { if (!top.contains(e.target as Node)) open(null) })
   document.querySelectorAll('.theme').forEach(b => b.addEventListener('click', () => {

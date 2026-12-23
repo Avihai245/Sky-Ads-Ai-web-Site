@@ -8,7 +8,7 @@ const wave = (t: number, a: number, b: number, c: number) => (Math.sin(t * a) + 
 
 export function skyCloud(cv: HTMLCanvasElement) {
     const cw = cv.clientWidth, ch = cv.clientHeight
-    if (!cw || !ch) return // hidden (dark theme): nothing to draw
+    if (!cw || !ch) return // hidden: nothing to draw
     const ctx = cv.getContext('2d')
     if (!ctx) return
     const sc = Math.min(1.3, 560 / cw), W = cv.width = Math.round(cw * sc), H = cv.height = Math.round(ch * sc), N = W * H
@@ -82,10 +82,10 @@ export function skyCloud(cv: HTMLCanvasElement) {
         }
         ctx.putImageData(img, 0, 0)
       }
-      if (!reduce) raf = requestAnimationFrame(draw)
+      if (!reduce && seen) raf = requestAnimationFrame(draw)
     }
 
-    const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(es => { seen = es[0]?.isIntersecting ?? true }) : null
+    const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(es => { seen = es[0]?.isIntersecting ?? true; if (seen && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw) } }) : null
     io?.observe(cv)
     if (!reduce) window.addEventListener('pointermove', onMove, { passive: true })
     draw(40)

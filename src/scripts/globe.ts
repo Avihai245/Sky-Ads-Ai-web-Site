@@ -7,9 +7,9 @@ export function globe(root: HTMLElement) {
   const dots: Float32Array = (() => { let i = 0; const o: number[] = []; for (const g of LAND.split(' ')) { i += parseInt(g, 36); const y = 1 - 2 * (i + .5) / POINTS, r = Math.sqrt(1 - y * y), a = i * G; o.push(r * Math.sin(a), y, r * Math.cos(a)) } return new Float32Array(o) })()
   const btn = [...root.querySelectorAll<HTMLButtonElement>('[data-lat]')]
   const city = btn.map(b => { const la = Number(b.dataset.lat) * R, lo = Number(b.dataset.lon) * R; return { la, lo, x: Math.cos(la) * Math.sin(lo), y: Math.sin(la), z: Math.cos(la) * Math.cos(lo) } })
-  let on = 0, lon = city[0].lo - (still ? 0 : 1.1), lat = .5, seen = false, raf = 0, last = 0, held = 0
+  let on = 0, lon = city[0].lo - (still ? 0 : 1.1), lat = .5, seen = false, raf = 0, last = 0, held = 0, wide = cv.clientWidth
   const draw = (t: number) => {
-    const d = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth * d)
+    const d = Math.min(2, devicePixelRatio || 1), w = Math.round(wide * d)
     if (cv.width !== w) { cv.width = w; cv.height = w }
     const r = w * .46, m = w / 2, sy = Math.sin(lon), cy = Math.cos(lon), sx = Math.sin(lat), cx = Math.cos(lat)
     const at = (x: number, y: number, z: number) => { const X = x * cy - z * sy, Z = x * sy + z * cy; return [X, y * cx - Z * sx, y * sx + Z * cx] }
@@ -49,5 +49,5 @@ export function globe(root: HTMLElement) {
   pick(0)
   new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) go() }, { rootMargin: '100px' }).observe(cv)
   document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) go() })
-  addEventListener('resize', () => { if (still) draw(0) })
+  new ResizeObserver(() => { wide = cv.clientWidth; if (still) draw(0) }).observe(cv)
 }

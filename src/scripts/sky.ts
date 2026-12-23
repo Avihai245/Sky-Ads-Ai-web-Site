@@ -81,7 +81,8 @@ export function sky(cv: HTMLCanvasElement): Sky | null {
 
   let width = Math.min(1000, Math.max(420, cv.clientWidth * .6)), seen = false, raf = 0, last = 0, slow = 0, frames = 0, frozen = still || cv.dataset.still !== undefined, mx = 0, my = 0, tx = 0, ty = 0
   const born = performance.now(), horizon = Number(cv.dataset.horizon ?? -.1) * (cv.dataset.theme === undefined && cv.clientHeight > cv.clientWidth ? .74 : 1), sun = cv.dataset.sun ? Number(cv.dataset.sun) : null, rise = cv.dataset.rise !== undefined && !still
-  const size = () => { const w = Math.round(width), k = Math.max(1, Math.round(width * cv.clientHeight / Math.max(1, cv.clientWidth))); if (cv.width !== w || cv.height !== k) { cv.width = w; cv.height = k; gl.viewport(0, 0, w, k) } }
+  let ratio = cv.clientHeight / Math.max(1, cv.clientWidth)
+  const size = () => { const w = Math.round(width), k = Math.max(1, Math.round(width * ratio)); if (cv.width !== w || cv.height !== k) { cv.width = w; cv.height = k; gl.viewport(0, 0, w, k) } }
   const draw = (now: number) => {
     size()
     const [z, i, o, s, d] = palette(h).map((c, n) => (n === 3 && h > .78 && h < .94 ? c.map(v => v * (.35 + .65 * Math.min(1, Math.abs(h - .86) / .08))) : c)) as RGB[], age = (now - born) / 1000, up = rise ? 1 - Math.pow(1 - Math.min(1, age / 3.2), 4) : 1
@@ -108,10 +109,10 @@ export function sky(cv: HTMLCanvasElement): Sky | null {
   const go = () => { if (frozen) { if (seen) draw(born + 60000) } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop) } }
   new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) go() }, { rootMargin: '80px' }).observe(cv)
   document.addEventListener('visibilitychange', go)
-  addEventListener('resize', () => { if (frozen && seen) draw(born + 60000) })
+  new ResizeObserver(() => { ratio = cv.clientHeight / Math.max(1, cv.clientWidth); if (frozen && seen) draw(born + 60000) }).observe(cv)
   if (!frozen && matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2 }, { passive: true })
-  cv.addEventListener('webglcontextlost', () => { frozen = true; seen = false; cv.classList.remove('up') })
+  cv.addEventListener('webglcontextlost', () => { frozen = true; seen = false; cv.classList.remove('up'); back() })
   if (fixed) new MutationObserver(() => { h = wanted(); back(); if (frozen) go() }).observe(document.documentElement, { attributeFilter: ['data-theme'] })
   let pending = 0
-  return { hour(x) { if (Math.abs(x - h) < .001) return; h = x; back(); if (frozen && seen && !pending) pending = requestAnimationFrame(() => { pending = 0; draw(born + 60000) }) } }
+  return { hour(x) { if (Math.abs(x - h) < .001) return; h = x; if (!cv.classList.contains('up')) back(); if (frozen && seen && !pending) pending = requestAnimationFrame(() => { pending = 0; draw(born + 60000) }) } }
 }

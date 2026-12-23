@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'
 import Sky from '../components/Sky.astro'
 import Crumbs from '../components/Crumbs.astro'
 import Icon from '../components/Icon.astro'
-import SkyCloud from '../components/SkyCloud.astro'
+import Streams from '../components/Streams.astro'
 import Shot from '../components/Shot.astro'
 import Ticks from '../components/Ticks.astro'
 import Faq from '../components/Faq.astro'
@@ -25,11 +25,7 @@ const SCREEN = `${SITE.app}/agency?tab=ai`
       <div class="addr panel"><input readonly dir="ltr" aria-label="הכתובת לחיבור" value={SITE.mcp} /><button class="btn btn-primary" type="button" data-copy={SITE.mcp}>העתקת הכתובת</button></div>
       <p class="hero-note">לסוכנויות ולבעלי עסקים. בלי תכנות, וניתוק בכל רגע.</p>
     </div>
-    <div class="stage mcp-stage" aria-hidden="true">
-      <div class="ports">{['Claude', 'ChatGPT', 'Claude Code', 'VS Code'].map(t => <span>{t}</span>)}</div>
-      <SkyCloud />
-      <div class="ports">{['לקוח חדש', 'קמפיין', 'פוסט', 'תוצאות', 'SEO ו-GEO'].map(t => <span>{t}</span>)}</div>
-    </div>
+    <Streams />
   </div></div></section>
 
   <div class="wrap">

@@ -52,11 +52,11 @@ const AD = {
   .world-top { min-height: 100svh; display: grid; align-items: center; padding-top: calc(var(--bar) + 30px); }
   .world-top h1 { font-size: clamp(42px, min(5.6vw, 12svh), 132px); }
   .trade-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-strong); }
-  .trade-grid li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: clamp(18px, 1.7vw, 36px) clamp(4px, 1.4vw, 28px); border-bottom: 1px solid var(--border-strong); border-inline-start: 1px solid var(--border-strong); transition: background-color .25s; } .trade-grid li:nth-child(4n + 1) { border-inline-start: 0; }
-  .trade-grid li:hover { background: color-mix(in srgb, var(--sky) 10%, transparent); }
+  .trade-grid li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: clamp(18px, 1.7vw, 36px) clamp(4px, 1.4vw, 28px); border-bottom: 1px solid var(--border-strong); border-inline-start: 1px solid var(--border-strong); transition: background-color .2s; } .trade-grid li:nth-child(4n + 1) { border-inline-start: 0; }
+  @media (hover: hover) and (pointer: fine) { .trade-grid li:hover { background: color-mix(in srgb, var(--sky) 10%, transparent); } }
   .trade-grid b { font: 500 clamp(21px, 1.7vw, 36px)/1.2 var(--display); letter-spacing: -.03em; } .trade-grid span { color: var(--text-3); font-size: 16px; }
   .ad-stage { display: grid; justify-items: center; gap: 14px; padding: clamp(28px, 5vw, 110px) 20px; border-radius: 44px; background: linear-gradient(200deg, #CFE4FD, #7DB6F3 60%, #3E86DF); color: #0A1430; }
-  .ad { width: min(100%, 460px); overflow: hidden; border-radius: 28px; background: #fff; color: #0A0F1C; box-shadow: 0 50px 90px -40px rgba(8,30,80,.6); animation: swap .6s var(--ease); } @keyframes swap { from { transform: translateY(18px) rotate(1deg); } }
+  .ad { width: min(100%, 460px); overflow: hidden; border-radius: 28px; background: #fff; color: #0A0F1C; box-shadow: 0 50px 90px -40px rgba(8,30,80,.6); transition: opacity .2s, transform .3s var(--ease); } @starting-style { .ad { opacity: 0; transform: translateY(12px); } }
   .ad header { display: flex; align-items: center; gap: 12px; padding: 18px 20px 8px; } .ad > p { padding: 4px 20px 16px; line-height: 1.45; min-height: 5.6em; } .ad :global(.ask-av) { background: #0F4C81; color: #fff; }
   .ad-art { height: clamp(180px, 15vw, 280px); display: flex; align-items: flex-end; padding: 22px; color: #fff; font: 600 clamp(46px, 3.6vw, 66px)/.95 var(--display); letter-spacing: -.055em; background: radial-gradient(90% 80% at 80% 0, #63B4FF, transparent 70%), linear-gradient(200deg, #1F6FCB, #082450); }
   .ad footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 20px; background: #F1F4F8; } .ad footer span { padding: 9px 16px; border-radius: 10px; background: #DDE5EF; font-weight: 600; font-size: 15.5px; white-space: nowrap; }
