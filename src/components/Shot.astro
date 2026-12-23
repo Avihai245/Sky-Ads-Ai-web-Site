@@ -1,14 +1,20 @@
 ---
 import { Image } from 'astro:assets'
+import Screen from './Screen.astro'
+import { DEMO } from '../data/demo'
+import { DRAWN, type ScreenName } from '../data/screens'
 interface Props { name: string; alt: string; caption?: string; phone?: boolean; eager?: boolean; sizes?: string }
-const { name, alt, caption = 'צילום מהמערכת, עם נתוני הדגמה', phone, eager, sizes = '(max-width: 960px) 94vw, 60vw' } = Astro.props
+const { name, alt, phone, eager, sizes = '(max-width: 960px) 94vw, 60vw' } = Astro.props
+// the areas that show results are drawn by the page; the rest are pictures of the system
+const drawn = DRAWN[name] ?? (name === 'landing' ? 'landing' as ScreenName : undefined)
+const caption = Astro.props.caption ?? (drawn ? DEMO : 'צילום מהמערכת, עם נתוני הדגמה')
 const full = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.webp', { eager: true })
 // the working area of the screen, cut so that it can be read (scripts/panels.mjs)
 const cut = import.meta.glob<{ default: ImageMetadata }>('../assets/panels/*.webp', { eager: true })
 const src = (cut[`../assets/panels/${name}.webp`] ?? full[`../assets/screens/${name}.webp`])?.default
-if (!src) throw new Error(`Missing screenshot ${name}`)
+if (!src && !drawn) throw new Error(`Missing screenshot ${name}`)
 ---
-<figure class:list={['shot', phone && 'shot-phone']} style={`--ar:${(src.width / src.height).toFixed(3)}`}>
-  <div class="shot-frame"><Image src={src} alt={alt} widths={phone ? [390, 640] : [480, 800, 1200, 1700].filter(w => w <= src.width)} sizes={phone ? '(max-width: 900px) 70vw, 280px' : sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} quality={82} /></div>
+<figure class:list={['shot', phone && 'shot-phone', drawn && 'shot-live']} style={`--ar:${drawn ? 1.52 : (src.width / src.height).toFixed(3)}`}>
+  <div class="shot-frame">{drawn ? <Screen name={drawn} label={alt} /> : <Image src={src} alt={alt} widths={phone ? [390, 640] : [480, 800, 1200, 1700].filter(w => w <= src.width)} sizes={phone ? '(max-width: 900px) 70vw, 280px' : sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} quality={82} />}</div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

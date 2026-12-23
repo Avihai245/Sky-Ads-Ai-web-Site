@@ -1,0 +1,21 @@
+---
+// A working screen of the system, drawn by the page: sharp at any size, in both themes and on a phone
+import '../styles/screens.css'
+import Campaigns from './screens/Campaigns.astro'
+import Autopilot from './screens/Autopilot.astro'
+import Organic from './screens/Organic.astro'
+import Social from './screens/Social.astro'
+import Leads from './screens/Leads.astro'
+import Reports from './screens/Reports.astro'
+import Studio from './screens/Studio.astro'
+import Landing from './screens/Landing.astro'
+import Approve from './screens/Approve.astro'
+import Mcp from './screens/Mcp.astro'
+import Agency from './screens/Agency.astro'
+import Clients from './screens/Clients.astro'
+import type { ScreenName } from '../data/screens'
+interface Props { name: ScreenName; label: string }
+const { name, label } = Astro.props
+const S = { campaigns: Campaigns, autopilot: Autopilot, organic: Organic, social: Social, leads: Leads, reports: Reports, studio: Studio, landing: Landing, approve: Approve, mcp: Mcp, agency: Agency, clients: Clients }[name]
+---
+<div class="scr-box"><div class={`scr scr-${name}`} role="group" aria-label={label}><S /></div></div>

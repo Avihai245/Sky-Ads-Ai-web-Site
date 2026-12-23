@@ -1,0 +1,18 @@
+---
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+import Line from './Line.astro'
+import Up from './Up.astro'
+import { VISITS } from '../../data/demo'
+const A = [['מוצאים אתכם', 94], ['מבינים אתכם', 91], ['האתר מהיר', 96], ['מנועי AI', 88], ['לקוחות מהאזור', 92]] as const
+---
+<Head icon="search" t="קידום אורגני ו-GEO" p="הציון של האתר, הכניסות והנוכחות במנועי AI" on="נסרק השבוע" />
+<div class="s-two s-seo">
+  <div class="s-card s-score"><div class="s-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle class="v" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="92 100" /></svg><p><b>92</b><span>מתוך 100</span></p></div>
+    <p class="s-was"><Up note="לפני חודשיים: 61">31 נקודות</Up></p>
+    <ul>{A.map(([k, v]) => <li><span>{k}</span><b>{v}</b><i><u style={`width:${v}%`}></u></i></li>)}</ul></div>
+  <div class="s-card s-grow"><p class="s-t"><b>כניסות מחיפוש, בחודשיים</b><Up>28%</Up></p><p class="s-big">2,740</p><small>בשבוע האחרון, לעומת 2,140 לפני חודשיים</small>
+    <div class="s-area" dir="ltr"><Line v={VISITS} lo={1900} hi={2800} label="הכניסות מחיפוש עלו ב-28% בחודשיים, בנתונים להמחשה" /></div>
+    <p class="s-x" dir="ltr"><span dir="rtl">לפני חודשיים</span><span>היום</span></p></div>
+</div>
+<div class="s-card s-row"><p><b>מופיעים בתשובות של</b></p>{['ChatGPT', 'Gemini', 'Google'].map(x => <span><Icon name="check" size={14} />{x}</span>)}<p class="s-end">14 דפים תוקנו, 3 מאמרים עלו</p></div>

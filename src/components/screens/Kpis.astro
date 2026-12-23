@@ -1,0 +1,5 @@
+---
+import Up from './Up.astro'
+interface Props { items: readonly { k: string; v: string; up: string; note?: string; flat?: boolean }[] }
+---
+<dl class="s-kpi">{Astro.props.items.map(i => <div><dt>{i.k}</dt><dd>{i.v}</dd><dd class="s-d"><Up flat={i.flat} note={i.note}>{i.up}</Up></dd></div>)}</dl>

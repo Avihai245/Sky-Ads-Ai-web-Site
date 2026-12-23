@@ -1,0 +1,6 @@
+---
+import { path } from '../../data/demo'
+interface Props { v: readonly number[]; lo?: number; hi?: number; area?: boolean; label?: string }
+const { v, lo = Math.min(...v) * .6, hi = Math.max(...v) * 1.04, area = true, label } = Astro.props, d = path(v, lo, hi)
+---
+<svg class="s-line" viewBox="0 0 100 100" preserveAspectRatio="none" {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })}>{area && <path class="a" d={`${d}L100 100L0 100Z`} />}<path class="l" d={d} /></svg>

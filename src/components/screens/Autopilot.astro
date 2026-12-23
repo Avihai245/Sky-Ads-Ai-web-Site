@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro'
+import Line from './Line.astro'
+import Up from './Up.astro'
+import { REV } from '../../data/demo'
+const D = [
+  ['campaign', 'עוד תקציב לקמפיין ההשתלות', '₪93 ליום', '₪120 ליום', 'כל שקל שם מחזיר ₪9.2', '31% פניות'],
+  ['sparkles', 'הרחבה של המודעה המובילה', 'מודעה אחת', '3 גרסאות', 'נלחצת פי 2 מהאחרות', '24% קליקים'],
+  ['globe', 'כותרת חדשה בדף הנחיתה', '6.1% ממירים', '9.4% ממירים', 'הגרסה החדשה ניצחה במבחן', '54% המרות'],
+  ['optimization', 'הסטת תקציב למה שמרוויח', 'מודעה חלשה', 'מודעה מובילה', 'אותו תקציב, יותר תוצאות', '19% לידים'],
+] as const
+---
+<div class="s-pilot">
+  <span class="s-orb" aria-hidden="true"><i></i><i></i><Icon name="sparkles" size={24} /></span>
+  <div><b>הטייס האוטומטי עובד עכשיו</b><span>בודק כל קמפיין, מעביר תקציב למה שמרוויח, ורושם למה.</span></div>
+  <dl><div><dt>פעיל</dt><dd>24/7</dd></div><div><dt>שיפורים החודש</dt><dd>42</dd></div><div><dt>חריגה מהתקרה</dt><dd>₪0</dd></div></dl>
+</div>
+<div class="s-two">
+  <div class="s-card s-feed"><p class="s-t"><b>מה שופר, ומה זה הביא</b><span>אפשר לבטל עד 7 ימים</span></p>
+    <ol>{D.map(([i, t, a, b, why, up]) => <li><span class="s-i"><Icon name={i} size={16} /></span><div><b>{t}</b><p><s>{a}</s> <Icon name="arrowLeft" size={12} /> <strong>{b}</strong></p><small>{why}</small></div><Up>{up}</Up></li>)}</ol></div>
+  <div class="s-card s-grow"><p class="s-t"><b>הכנסות מפרסום</b><Up>פי 12</Up></p><p class="s-big">₪66,360</p><small>ב-30 הימים האחרונים</small>
+    <div class="s-area" dir="ltr"><Line v={REV} lo={0} hi={70} label="ההכנסות מפרסום עלו מ-5,530 ל-66,360 שקל בחודש, בנתונים להמחשה" />{[[3, 7.1], [9, 17.6], [16, 34.8], [22, 52]].map(([x, y]) => <i style={`left:${x / 26 * 100}%;top:${100 - y / 70 * 100}%`}></i>)}</div>
+    <p class="s-x"><span>כל נקודה היא שיפור של המערכת</span></p></div>
+</div>

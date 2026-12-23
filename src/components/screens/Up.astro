@@ -1,0 +1,6 @@
+---
+// an improvement: always green, always pointing up
+interface Props { flat?: boolean; note?: string }
+const { flat, note } = Astro.props
+---
+<span class:list={['s-up', flat && 'flat']}><svg viewBox="0 0 12 12" aria-hidden="true"><path d={flat ? 'M2 4.5h8M2 8h8' : 'M6 10.5v-9M2 5.5l4-4 4 4'} /></svg><b><slot /></b>{note && <small>{note}</small>}</span>

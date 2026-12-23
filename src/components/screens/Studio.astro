@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets'
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+import Up from './Up.astro'
+import doctor from '../../assets/posts/doctor.webp'
+import tools from '../../assets/posts/tools.webp'
+const A = [[doctor, 'חיוך חדש, בלי לפחד', 'תמונה', '3.8%'], [tools, 'השתלה ביום אחד', 'סרטון', '3.1%'], [null, 'טיפול בלי לחץ', 'תמונה', '2.6%']] as const
+---
+<Head icon="studio" t="סטודיו מודעות" p="לפי הלוגו, הצבעים והשפה של העסק" on="3 גרסאות מוכנות" />
+<div class="s-card s-ask"><Icon name="sparkles" size={18} /><p>שלוש מודעות להשתלות, אחת מהן סרטון, עם הזמנה לבדיקה</p><span>נוצר</span></div>
+<div class="s-ads">{A.map(([img, t, k, ctr], i) => <div class:list={['s-ad', i === 0 && 'best']}><div class:list={['s-adpic', !img && 'flat']}>{img && <Image src={img} alt="" data-decor width={420} loading="lazy" />}{k === 'סרטון' && <i class="s-play"><Icon name="play" size={18} /></i>}<b>{t}</b><u>לקביעת בדיקה</u></div><p><span>{k}</span>{i === 0 ? <em>המודעה המובילה</em> : <em class="n">רצה במבחן</em>}</p><p class="s-ctr"><span>אחוז הקלקה</span><b>{ctr}</b></p></div>)}</div>
+<div class="s-card s-row"><p><b>המערכת בוחרת את המנצחת</b></p><Up note="אחרי 7 ימי מבחן">41% קליקים</Up><p class="s-end">פיד, סטורי וריל</p></div>

@@ -1,18 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro'
 import PageHero from '../../components/PageHero.astro'
-import Icon from '../../components/Icon.astro'
+import Tour from '../../components/Tour.astro'
 import Cta from '../../components/Cta.astro'
-import Shot from '../../components/Shot.astro'
 import { FEATURES, featureHref } from '../../data/features'
 const crumbs = [{ name: 'יכולות', href: '/features/' }]
 const list = { '@type': 'ItemList', itemListElement: FEATURES.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.nav, url: new URL(featureHref(f), Astro.site).href })) }
 ---
 <Base title="כל היכולות של המערכת" description="שיווק אוטומטי מקצה לקצה: קמפיינים, דפי נחיתה, מודעות, סושיאל, SEO ו-GEO, לידים ודוחות. כל מה ש-Sky Ads Ai עושה בשבילכם." crumbs={crumbs} schema={[list]}>
-  <PageHero h1="כל יכולות המערכת" lede="עשרה תחומים שעובדים על אותם נתונים: מהאסטרטגיה והקמפיין, דרך הדף והתוכן, ועד הליד והדוח." crumbs={crumbs} />
-  <div class="wrap">
-    <ul class="caps panel c2">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={20} /></span><h2>{f.nav}</h2><p>{f.short}</p><Icon name="arrowLeft" /></a></li>)}</ul>
-    <section class="sec duo"><div><h2>כך זה נראה במערכת</h2><p class="muted">הקמפיינים ב-Meta וב-Google מופיעים ברשימה אחת, עם הוצאה, תוצאות ועלות לתוצאה.</p></div><Shot name="campaigns" alt="רשימת קמפיינים ב-Meta וב-Google במסך אחד" /></section>
-  </div>
+  <PageHero h1="כל יכולות המערכת" lede="עשרה תחומים שעובדים יחד כדי להביא יותר לקוחות מאותו תקציב. לוחצים על תחום ורואים אותו בעבודה." crumbs={crumbs} />
+  <div class="wrap"><Tour all><h2>בחרו יכולת</h2></Tour></div>
   <Cta />
 </Base>

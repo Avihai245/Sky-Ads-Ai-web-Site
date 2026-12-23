@@ -1,0 +1,13 @@
+---
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+import Up from './Up.astro'
+import { CAMPAIGNS } from '../../data/demo'
+---
+<Head icon="robot" t="השיווק בתוך שיחה" p="Claude, ChatGPT וכל כלי שתומך ב-MCP" on="מחובר" />
+<div class="s-chat">
+  <p class="me">איזה קמפיין מרוויח הכי הרבה החודש?</p>
+  <div class="it"><p>קמפיין ההשתלות. כל שקל בו החזיר ₪9.2, והפניות עלו ב-31%.</p><ul>{CAMPAIGNS.map(c => <li><span>{c.name}</span><i><u style={`width:${+c.roas * 10}%`}></u></i><b>₪{c.roas}</b><Up>{c.up}%</Up></li>)}</ul></div>
+  <p class="me">תעביר אליו עוד ₪30 ביום</p>
+  <div class="it"><p>הכנתי את השינוי. הוא בתוך התקרה החודשית ומחכה לאישור שלכם.</p><p class="s-act"><span><Icon name="campaign" size={15} />השתלות: ₪120 ל-₪150 ליום</span><strong><Icon name="check" size={14} />לאשר במערכת</strong></p></div>
+</div>

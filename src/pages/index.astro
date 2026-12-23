@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import Field from '../components/Field.astro'
 import Console from '../components/Console.astro'
+import Proof from '../components/Proof.astro'
 import Tour from '../components/Tour.astro'
 import Streams from '../components/Streams.astro'
 import Modes from '../components/Modes.astro'
@@ -47,11 +48,11 @@ const FOR = [
   ['/services/', 'נותני שירות בחו״ל', 'פרסום ותוכן בשפה, במטבע ובאזור של הלקוחות בארה״ב ובאירופה.'],
 ] as const
 ---
-<Base title="מערכת AI לניהול שיווק מקצה לקצה | Sky Ads Ai" description="Sky Ads Ai בונה, מפעילה ומשפרת קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO לפי נתונים, עד התקרה שקבעתם. אוטומטי מלא, או באישור שלכם." schema={[app, faqSchema(faq)]}>
+<Base title="מערכת AI לניהול שיווק מקצה לקצה | Sky Ads Ai" description="קמפיינר AI שעובד 24/7: בונה ומשפר קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO, ומעביר את התקציב למה שמרוויח. אוטומטי מלא, או באישור שלכם." schema={[app, faqSchema(faq)]}>
   <section class="hero"><Field seed={3} /><div class="wrap">
     <div class="hero-in">
-      <h1><span>מערכת AI שמנהלת</span> <span>את השיווק</span> <span>מקצה לקצה</span></h1>
-      <div><p class="lede">Sky Ads Ai בונה, מפעילה ומשפרת קמפיינים, דפי נחיתה, תוכן, <span class="nb">SEO ו-GEO</span>. כל החלטה מבוססת על הנתונים שלכם, מתועדת עם הסיבה שלה, ונשארת בתוך התקציב שקבעתם.</p>
+      <h1><span>מערכת AI שהופכת</span> <span>תקציב פרסום</span> <span>לרווח</span></h1>
+      <div><p class="lede">קמפיינר AI שעובד 24/7: בונה קמפיינים, דפים ותוכן, בודק מה מכניס כסף ומעביר לשם את התקציב. לפי נתונים, בלי רגש, ותמיד בתוך התקרה שקבעתם.</p>
         <div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="btn btn-lg" href="/contact/">שיחה עם הצוות</a></div>
         <p class="hero-note">פתיחת החשבון חינם. תקציב הפרסום משולם ישירות <span class="nb">ל-Meta</span> <span class="nb">ול-Google</span>.</p></div>
     </div>
@@ -65,13 +66,10 @@ const FOR = [
     <div><dt>ימי נתונים מול 28 שלפניהם, בכל ניתוח שבועי</dt><dd>28</dd></div>
   </dl></section>
 
-  <section class="wrap sec">
-    <Tour><h2>כל פעילות השיווק, במערכת אחת</h2><p>במקום חמש תוכנות וכמה ספקים: בסיס נתונים אחד, תקציב אחד ותמונה אחת של התוצאות.</p></Tour>
-  </section>
+  <Proof />
 
   <section class="wrap sec">
-    <div class="sec-head"><h2>יכולות המערכת</h2><p><a class="go" href="/features/">פירוט מלא <Icon name="arrowLeft" /></a></p></div>
-    <ul class="caps c2 brief">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={19} /></span><h3>{f.nav}</h3><p>{f.short}</p><Icon name="arrowLeft" /></a></li>)}</ul>
+    <Tour><h2>כל פעילות השיווק, במערכת אחת</h2><p>בוחרים תחום ורואים איך הוא צומח. <a class="link" href="/features/">כל היכולות</a></p></Tour>
   </section>
 
   <section class="band"><div class="wrap band-in">

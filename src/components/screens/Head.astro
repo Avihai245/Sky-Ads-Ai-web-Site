@@ -1,0 +1,7 @@
+---
+import Icon from '../Icon.astro'
+import type { IconName } from '../../data/icons'
+interface Props { icon: IconName; t: string; p: string; on?: string }
+const { icon, t, p, on } = Astro.props
+---
+<div class="s-head"><span class="s-i"><Icon name={icon} size={18} /></span><div><b>{t}</b><span>{p}</span></div>{on && <span class="s-live"><i></i>{on}</span>}</div>

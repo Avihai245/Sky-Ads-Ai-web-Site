@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets'
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+import doctor from '../../assets/posts/doctor.webp'
+---
+<Head icon="approvals" t="אישור בלחיצה" p="הכול מגיע מוכן לטלפון, ואתם רק מאשרים" on="חצי אוטומטי" />
+<div class="s-two s-appr">
+  <div class="s-phone"><p>מרפאת שיניים סמייל<small>מודעה חדשה לאישור</small></p><div class="s-adpic"><Image src={doctor} alt="" data-decor width={420} loading="lazy" /><b>חיוך חדש, בלי לפחד</b></div><dl><div><dt>תקציב</dt><dd>₪120 ליום</dd></div><div><dt>קהל</dt><dd>גילאי 35 ומעלה, 15 ק״מ</dd></div></dl><span class="s-yes"><Icon name="check" size={16} />מאשרים ומעלים</span><span class="s-no">לבקש שינוי</span></div>
+  <div class="s-card s-feed"><p class="s-t"><b>אושרו השבוע</b><span>אישור ממוצע: 2 דקות</span></p><ol>{[['image', 'מודעת השתלות, גרסה 2', 'אושרה מהטלפון תוך דקה'], ['calendar', 'יומן הפוסטים לשבועיים', '12 פוסטים, בלחיצה אחת'], ['campaign', 'תקציב לקמפיין היישור', '₪93 ליום, בתוך התקרה'], ['globe', 'דף נחיתה חדש', 'עלה לאוויר מיד אחרי האישור']].map(([i, t, p]) => <li><span class="s-i"><Icon name={i as any} size={16} /></span><div><b>{t}</b><small>{p}</small></div><span class="s-ok"><Icon name="check" size={14} />אושר</span></li>)}</ol></div>
+</div>

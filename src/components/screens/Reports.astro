@@ -1,0 +1,18 @@
+---
+import Head from './Head.astro'
+import Kpis from './Kpis.astro'
+import Up from './Up.astro'
+import { CAMPAIGNS, LEADS, n } from '../../data/demo'
+---
+<Head icon="reports" t="דוח ביצועים" p="Meta ו-Google יחד, 30 הימים האחרונים" on="מתעדכן בכל יום" />
+<Kpis items={[
+  { k: 'עלות לליד', v: '₪7.9', up: 'שיפור 87%', note: 'מאז ההתחלה' },
+  { k: 'לידים', v: '1,000', up: '25%', note: 'מהחודש הקודם' },
+  { k: 'קליקים', v: '15,800', up: '18%', note: 'מהחודש הקודם' },
+  { k: 'הוצאה', v: '₪7,900', up: 'זהה', note: 'לחודש הקודם', flat: true },
+]} />
+<div class="s-two s-rep">
+  <div class="s-card s-cols"><p class="s-t"><b>לידים לפי חודש</b><span>באותו תקציב</span></p><div class="s-bars" dir="ltr">{LEADS.map((v, i) => <span style={`--v:${v / 10};--i:${i}`}><b>{n(v)}</b><i></i><small dir="rtl">חודש {i + 1}</small></span>)}</div></div>
+  <div class="s-card s-tab"><table><thead><tr><th scope="col">קמפיין</th><th scope="col">הוצאה</th><th scope="col">לידים</th><th scope="col">עלות לליד</th><th scope="col">שיפור</th></tr></thead>
+    <tbody>{CAMPAIGNS.map(c => <tr><th scope="row">{c.name}<small>{c.where}</small></th><td>₪{n(c.spend)}</td><td>{c.leads}</td><td>₪{c.cpl}</td><td><Up>{c.better}%</Up></td></tr>)}<tr class="sum"><th scope="row">סה״כ</th><td>₪7,900</td><td>1,000</td><td>₪7.9</td><td><Up>87%</Up></td></tr></tbody></table></div>
+</div>

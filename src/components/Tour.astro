@@ -1,34 +1,41 @@
 ---
-// The product itself, one area at a time, large enough to read
-import { Image } from 'astro:assets'
+// The product itself: choose an area on one side, see its screen on the other. Nothing leaves the page until asked to
 import Icon from './Icon.astro'
-import { feature, featureHref } from '../data/features'
-const cut = import.meta.glob<{ default: ImageMetadata }>('../assets/{panels,screens}/*.webp', { eager: true })
-const T = [
-  ['campaigns', 'panels/campaigns', 'קמפיינים', 'Meta ו-Google ברשימה אחת: מצב, הוצאה, תוצאות ועלות לתוצאה.', 'רשימת הקמפיינים עם הוצאה, תוצאות ועלות לתוצאה'],
-  ['autopilot', 'panels/autopilot', 'שיפור אוטומטי', 'מה השתנה, למה, ועד מתי אפשר לבטל.', 'מסך הטייס האוטומטי עם הפעולות שבוצעו והסיבה לכל אחת'],
-  ['seo-geo', 'screens/organic-score', 'SEO ו-GEO', 'ציון לאתר, חמישה תחומים, ומה לתקן קודם.', 'ציון האתר בחיפוש ובמנועי AI, עם רשימת תיקונים'],
-  ['social', 'screens/social-cal', 'תוכן לרשתות', 'יומן פוסטים לאינסטגרם ולפייסבוק, שבועיים קדימה.', 'יומן הפוסטים החודשי'],
-  ['leads-crm', 'panels/business-leads', 'לידים', 'כל פנייה עם המקור, השלב והפעולה הבאה.', 'רשימת הפניות עם מקור ושלב טיפול'],
-  ['reports', 'screens/reports-table', 'דוחות', 'נתוני שתי הפלטפורמות בטבלה אחת, עם ייצוא.', 'טבלת ביצועים של כל הקמפיינים'],
-] as const
-// the totals row of the table in the reports picture
-const SUM = [['הוצאה', '₪12,069'], ['קליקים', '25,476'], ['לידים', '159'], ['עלות לליד', '₪75.91']]
+import Screen from './Screen.astro'
+import { FEATURES, feature, featureHref } from '../data/features'
+import { OF } from '../data/screens'
+import { DEMO } from '../data/demo'
+interface Props { all?: boolean }
+const { all } = Astro.props
+const T: [string, string, string, string][] = all ? FEATURES.map(f => [f.slug, f.slug === 'ai-assistant' ? 'חיבור MCP' : f.nav, f.short, `${f.nav}: מסך לדוגמה`]) : [
+  ['campaigns', 'קמפיינים', 'יותר תוצאות מאותו תקציב, ב-Meta וב-Google.', 'שלושה קמפיינים בעלייה, עם תוצאות, עלות והחזר'],
+  ['autopilot', 'שיפור אוטומטי', 'כל יום עוד שיפור, עם הסיבה והתוצאה שלו.', 'הטייס האוטומטי, השיפורים שביצע ומה כל אחד הביא'],
+  ['seo-geo', 'SEO ו-GEO', 'ציון עולה, ויותר כניסות מגוגל וממנועי AI.', 'ציון האתר 92 ועלייה של 28% בכניסות בחודשיים'],
+  ['social', 'תוכן לרשתות', 'תמונות, סרטונים וברכות לחגים, על טייס אוטומטי.', 'יומן של שבועיים עם תמונות, סרטונים וברכות לחגים'],
+  ['leads-crm', 'לידים', 'לוח אחד, מהפנייה הראשונה ועד הלקוח.', 'לוח לידים בעמודות: ליד חדש, נוצר קשר, נקבעה פגישה ולקוח'],
+  ['reports', 'דוחות', 'מה השתפר, בכמה, ומאיפה זה הגיע.', 'דוח עם עלות לליד, לידים, קליקים והוצאה, ושיפור בכל אחד'],
+]
 ---
-<div class="tour">
+<div class:list={['tour', all && 'tour-all']} id="tour">
   <div class="tour-side"><div class="tour-say"><slot /></div>
-  <div class="tour-tabs" role="tablist" aria-label="אזורים במערכת" aria-orientation="vertical">{T.map(([, , h, p], i) => <button type="button" role="tab" id={`tour-t${i}`} aria-controls={`tour-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><b>{h}</b><span>{p}</span></button>)}</div></div>
-  <div class="tour-view">{T.map(([slug, img, , , alt], i) => { const f = feature(slug), src = cut[`../assets/${img}.webp`].default
-    return <div role="tabpanel" id={`tour-p${i}`} aria-labelledby={`tour-t${i}`} hidden={i > 0}><div class:list={['tour-pic', slug === 'reports' && 'wide']}>{slug === 'reports' && <dl class="tour-sum">{SUM.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}<Image src={src} alt={alt} widths={[600, 1000, 1700]} sizes="(max-width: 960px) 94vw, 66vw" quality={82} loading="lazy" /></div><p class="tour-foot"><span>צילום מהמערכת, עם נתוני הדגמה</span><a class="go" href={featureHref(f)}>{f.nav}: העמוד המלא <Icon name="arrowLeft" /></a></p></div> })}</div>
+  <div class="tour-tabs" role="tablist" aria-label="אזורים במערכת" aria-orientation="vertical">{T.map(([slug, h, p], i) => <button type="button" role="tab" id={`tour-t${i}`} data-slug={slug} aria-controls={`tour-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{all && <Icon name={feature(slug).icon} size={19} />}<b set:html={h.replace(/(ו-[A-Z]+)/, '<span class="nb">$1</span>')} />{!all && <span>{p}</span>}</button>)}</div></div>
+  <div class="tour-view">{T.map(([slug, , p, alt], i) => { const f = feature(slug)
+    return <div role="tabpanel" id={`tour-p${i}`} aria-labelledby={`tour-t${i}`} hidden={i > 0}>{all && <div class="tour-top"><div><b>{f.nav}</b><p>{p}</p></div><a class="btn btn-primary" href={featureHref(f)} aria-label={`${f.nav}: לעמוד המלא`}>לעמוד המלא <Icon name="arrowLeft" size={16} /></a></div>}<div class="tour-pic"><Screen name={OF[slug]} label={alt} /></div><p class="tour-foot"><span>{DEMO}</span>{!all && <a class="go" href={featureHref(f)}>{f.nav}: העמוד המלא <Icon name="arrowLeft" /></a>}</p></div> })}</div>
 </div>
 <script>
   document.querySelectorAll<HTMLElement>('.tour').forEach(t => {
-    const tabs = [...t.querySelectorAll<HTMLButtonElement>('[role=tab]')]
-    const pick = (n: number, focus = false) => tabs.forEach((b, i) => { b.ariaSelected = String(i === n); b.tabIndex = i === n ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')!)!.hidden = i !== n; if (i === n && focus) b.focus() })
-    // the other pictures are fetched once this part of the page is near, so a tab opens at once
+    const tabs = [...t.querySelectorAll<HTMLButtonElement>('[role=tab]')], still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const pick = (n: number, focus = false) => tabs.forEach((b, i) => { b.ariaSelected = String(i === n); b.tabIndex = i === n ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')!)!.hidden = i !== n; if (i === n && focus) b.focus({ preventScroll: true }) })
+    // the chosen screen is brought fully into view, so a press always shows its result
+    const show = () => {
+      const phone = innerWidth <= 960, el = phone ? t.querySelector<HTMLElement>('.tour-view')! : t, r = el.getBoundingClientRect(), bar = document.querySelector<HTMLElement>('.top')!.offsetHeight
+      const off = phone ? r.top > innerHeight * .6 || r.top < bar : r.top < bar + 6 || r.bottom > innerHeight + 2
+      if (off) scrollBy({ top: r.top - (phone ? bar + 12 : Math.max(bar + 8, bar + (innerHeight - bar - r.height) / 2)), behavior: still ? 'auto' : 'smooth' })
+    }
+    // the pictures are fetched once this part of the page is near, so a tab opens at once
     new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); t.querySelectorAll('img').forEach(i => (i.loading = 'eager')) } }, { rootMargin: '300px' }).observe(t)
     tabs.forEach((b, i) => {
-      b.addEventListener('click', () => pick(i))
+      b.addEventListener('click', () => { pick(i); show() })
       b.addEventListener('keydown', e => { const d = ({ ArrowDown: 1, ArrowLeft: 1, ArrowUp: -1, ArrowRight: -1 } as Record<string, number>)[e.key]; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true) } })
     })
   })

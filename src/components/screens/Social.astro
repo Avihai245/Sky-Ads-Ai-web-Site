@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets'
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+import doctor from '../../assets/posts/doctor.webp'
+import tools from '../../assets/posts/tools.webp'
+const I = { doctor, tools }
+type P = { d: string; k: 'photo' | 'text' | 'fest' | 'tree'; img?: keyof typeof I; t: string; v?: boolean; net: 'instagram' | 'facebook'; c?: number } | { d: string; off: true }
+const W: P[] = [
+  { d: 'א', k: 'photo', img: 'doctor', t: 'נעים להכיר: הצוות', net: 'instagram' }, { d: 'ב', k: 'text', t: '3 סימנים שהגיע הזמן ליישור', net: 'facebook', c: 1 }, { d: 'ג', k: 'photo', img: 'tools', t: 'כך נראית בדיקה', v: true, net: 'instagram' }, { d: 'ד', k: 'fest', t: 'חנוכה שמח', net: 'instagram' }, { d: 'ה', k: 'text', t: 'הלבנה: מיתוס או אמת?', v: true, net: 'instagram', c: 2 }, { d: 'ו', k: 'text', t: 'טיפול בלי לחץ', net: 'facebook', c: 3 }, { d: 'ש', off: true },
+  { d: 'א', k: 'text', t: 'איך מצחצחים נכון', v: true, net: 'instagram', c: 3 }, { d: 'ב', k: 'photo', img: 'tools', t: 'הטכנולוגיה שלנו', net: 'facebook' }, { d: 'ג', k: 'text', t: '5 מאכלים ששומרים על החיוך', net: 'instagram', c: 1 }, { d: 'ד', k: 'photo', img: 'doctor', t: 'שאלות לרופאה', v: true, net: 'instagram' }, { d: 'ה', k: 'tree', t: 'ט״ו בשבט שמח', net: 'facebook' }, { d: 'ו', k: 'text', t: 'שבת שלום מהמרפאה', net: 'instagram', c: 2 }, { d: 'ש', off: true },
+]
+---
+<Head icon="calendar" t="תוכן לרשתות" p="שבועיים קדימה, תמונות וסרטונים" on="טייס אוטומטי" />
+<div class="s-cal">{W.map((p, i) => 'off' in p ? <div class="s-day off"><span>{p.d}׳</span></div> : <div class="s-day" style={`--i:${i}`}>
+  <span>{p.d}׳<em class={i < 4 ? 'up' : ''}>{i < 4 ? 'עלה' : 'מתוזמן'}</em></span>
+  <div class:list={['s-post', p.k, p.c && `c${p.c}`]}>{p.k === 'photo' && <Image src={I[p.img!]} alt="" data-decor width={260} loading="lazy" />}
+    {p.k === 'fest' && <svg viewBox="0 0 90 60" aria-hidden="true"><path d="M9 22v8a9 9 0 0 0 9 9h54a9 9 0 0 0 9-9v-8M18 22v5a5 5 0 0 0 5 5h44a5 5 0 0 0 5-5v-5M27 22v10M36 22v10M54 22v10M63 22v10M45 15v38M30 54h30" /><g>{[9, 18, 27, 36, 45, 54, 63, 72, 81].map(x => <path d={`M${x} ${x === 45 ? 2 : 9}c4 5 3 9 0 9s-4-4 0-9z`} />)}</g></svg>}
+    {p.k === 'tree' && <svg viewBox="0 0 90 60" aria-hidden="true"><path d="M45 56V30M45 42l-10-8M45 38l9-7" /><g><circle cx="45" cy="17" r="13" /><circle cx="31" cy="26" r="9" /><circle cx="59" cy="25" r="10" /></g></svg>}
+    {p.v && <i class="s-play"><Icon name="play" size={12} /></i>}<b>{p.t}</b><Icon name={p.net} size={13} class="s-net" /></div></div>)}</div>
+<div class="s-card s-row s-fests"><p><b>חגים, בלי לשכוח את העוקבים</b></p><span><Icon name="check" size={14} />חנוכה: הברכה עלתה</span><span><Icon name="clock" size={14} />ט״ו בשבט: מתוזמן</span><span><Icon name="sparkles" size={14} />פורים: נוצר לבד 3 ימים לפני</span></div>

@@ -1,0 +1,19 @@
+---
+import Head from './Head.astro'
+import Kpis from './Kpis.astro'
+import Line from './Line.astro'
+import Up from './Up.astro'
+const C = [['מרפאת שיניים סמייל', '8.4', 25], ['חנות התכשיטים אור', '7.1', 32], ['השכרת רכב ספיד', '6.8', 19], ['בית ספר למוזיקה הרמוניה', '6.2', 27], ['שיפוצי הגליל', '5.9', 22]] as const
+const M = [92, 104, 118, 131, 152, 171, 189, 217.6]
+---
+<Head icon="agency" t="מבט על התיק" p="כל הלקוחות, במסך אחד" on="38 לקוחות באוויר" />
+<Kpis items={[
+  { k: 'הכנסה חודשית', v: '₪217,600', up: '15%', note: 'מהחודש הקודם' },
+  { k: 'לקוחות בצמיחה', v: '34 מ-38', up: '6 לקוחות', note: 'מהחודש הקודם' },
+  { k: 'החזר ממוצע', v: '6.4', up: '21%', note: 'מהרבעון הקודם' },
+  { k: 'שיפורים החודש', v: '1,240', up: 'אוטומטית', note: 'לפי נתונים' },
+]} />
+<div class="s-two s-ag">
+  <div class="s-card s-grow"><p class="s-t"><b>הכנסת הסוכנות</b><Up>פי 2.4 ב-8 חודשים</Up></p><div class="s-area" dir="ltr"><Line v={M} hi={230} label="הכנסת הסוכנות עולה בכל חודש, בנתונים להמחשה" /></div></div>
+  <div class="s-card s-tab"><table><thead><tr><th scope="col">לקוח</th><th scope="col">החזר על כל ₪1</th><th scope="col">לידים</th></tr></thead><tbody>{C.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>₪{b}</td><td><Up>{c}%</Up></td></tr>)}</tbody></table></div>
+</div>

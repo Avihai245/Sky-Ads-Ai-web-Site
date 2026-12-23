@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets'
+import Head from './Head.astro'
+import Kpis from './Kpis.astro'
+import page from '../../assets/templates/dental.webp'
+---
+<Head icon="globe" t="דף נחיתה" p="נבנה לפי העסק, ומחובר לקמפיין וללידים" on="באוויר" />
+<Kpis items={[
+  { k: 'ממירים לליד', v: '9.4%', up: '54%', note: 'מהגרסה הקודמת' },
+  { k: 'לידים מהדף', v: '640', up: '25%', note: 'מהחודש הקודם' },
+  { k: 'זמן טעינה', v: '0.9 שנ׳', up: 'מהיר', note: 'גם בנייד' },
+]} />
+<div class="s-web"><p dir="ltr"><i></i><i></i><i></i><span>smile-clinic.example</span></p><Image src={page} alt="דף נחיתה של מרפאת שיניים, מתבנית של המערכת" width={720} loading="lazy" /></div>

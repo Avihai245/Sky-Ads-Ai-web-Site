@@ -1,0 +1,24 @@
+---
+import Head from './Head.astro'
+import Kpis from './Kpis.astro'
+import Line from './Line.astro'
+import Up from './Up.astro'
+import { CAMPAIGNS, LEADS, n } from '../../data/demo'
+---
+<Head icon="campaign" t="קמפיינים" p="מרפאת שיניים סמייל, 30 הימים האחרונים" on="3 באוויר, כולם בעלייה" />
+<Kpis items={[
+  { k: 'תוצאות', v: '1,000', up: '25%', note: 'מהחודש הקודם' },
+  { k: 'עלות לתוצאה', v: '₪7.9', up: 'שיפור 87%', note: 'מאז ההתחלה' },
+  { k: 'החזר על הפרסום', v: '8.4', up: 'פי 12', note: 'מאז ההתחלה' },
+  { k: 'הוצאה', v: '₪7,900', up: 'ללא שינוי', note: 'מהחודש הקודם', flat: true },
+]} />
+<div class="s-card s-camps">
+  {CAMPAIGNS.map(c => <div class="s-camp">
+    <div class="s-name"><b>{c.name}</b><span>{c.where} <em>פעיל</em></span></div>
+    <div class="s-spark" dir="ltr"><Line v={c.line} /></div>
+    <div class="s-n"><span>תוצאות</span><b>{c.leads}</b><Up>{c.up}%</Up></div>
+    <div class="s-n"><span>עלות לתוצאה</span><b>₪{c.cpl}</b><Up>{c.better}%</Up></div>
+    <div class="s-n"><span>החזר על כל ₪1</span><b>₪{c.roas}</b></div>
+  </div>)}
+</div>
+<div class="s-card s-cols s-low"><p class="s-t"><b>תוצאות לפי חודש</b><span>אותו תקציב בכל חודש</span></p><div class="s-bars" dir="ltr">{LEADS.map((v, i) => <span style={`--v:${v / 10};--i:${i}`}><b>{n(v)}</b><i></i><small dir="rtl">חודש {i + 1}</small></span>)}</div></div>
