@@ -2,7 +2,7 @@ import type { IconName } from './icons'
 import { SOCIAL_LIVE, SOCIAL_NOTE, type QA } from './site'
 
 export type Feature = {
-  slug: string; nav: string; icon: IconName; title: string; description: string; h1: string; lede: string; short: string
+  slug: string; href?: string; nav: string; icon: IconName; title: string; description: string; h1: string; lede: string; short: string
   shots: { name: string; alt: string; phone?: boolean; h: string; p: string; ticks: string[] }[]
   steps: { h: string; p: string }[]
   limits: string
@@ -235,30 +235,16 @@ const ALL: Feature[] = [
     posts: ['meta-or-google-ads', 'ai-in-advertising', 'seo-small-business'], related: ['ai-studio', 'client-approvals', 'seo-geo'],
   },
   {
-    slug: 'ai-assistant', nav: 'חיבור ל-Claude ול-ChatGPT', icon: 'robot',
+    slug: 'ai-assistant', href: '/mcp/', nav: 'חיבור MCP ל-Claude ול-ChatGPT', icon: 'robot',
     title: 'ניהול פרסום מתוך Claude ו-ChatGPT עם MCP',
     description: 'מחברים את Sky Ads Ai ל-Claude, ל-ChatGPT או לכלי אחר דרך MCP, ושואלים על קמפיינים בשיחה. כל פעולה שמוציאה כסף מחכה לאישור שלכם.',
     h1: 'שואלים את Claude מה קורה בקמפיינים',
     lede: 'מחברים פעם אחת, וממשיכים לעבוד בכלי ה-AI שאתם כבר מכירים. הוא רואה רק מה שמותר לכם לראות, ולא יכול לאשר במקומכם.',
     short: 'שולטים בכל השיווק בשיחה, מהכלי שאתם מכירים.',
-    shots: [
-      { name: 'ai-connect', alt: 'מסך החיבור של Sky Ads Ai לכלי AI חיצוניים', h: 'חיבור אחד, ההרשאות שלכם', p: 'הכלי מקבל את אותן הרשאות שיש לכם במערכת. אם אין לכם גישה ללקוח, גם לו אין.', ticks: ['"אילו קמפיינים הוציאו כסף בלי פניות השבוע?"', '"תכין טיוטה לקמפיין לשיעור ניסיון"', '"סכם לי את החודש של הלקוח הזה"'] },
-    ],
-    steps: [
-      { h: 'מעתיקים כתובת', p: 'כתובת החיבור מופיעה במסך "חיבור AI".' },
-      { h: 'מתחברים', p: 'נכנסים עם החשבון שלכם ומאשרים.' },
-      { h: 'שואלים', p: 'בעברית, בשיחה רגילה.' },
-      { h: 'מאשרים במערכת', p: 'כסף, פרסום, מחיקה והודעות מחכים ללחיצה שלכם.' },
-    ],
-    limits: 'הכלי החיצוני לא רואה סיסמאות ולא יכול לשלם. אפשר לנתק אותו בכל רגע. כדאי לבדוק מספרים חשובים גם במסך הדוחות.',
-    faq: [
-      { q: 'מה זה MCP?', a: 'MCP, ראשי תיבות של Model Context Protocol, הוא תקן פתוח שמאפשר לכלי AI להתחבר למערכות אחרות בצורה מסודרת ובהרשאה.' },
-      { q: 'ה-AI יכול להוציא כסף בלי שאדע?', a: 'לא. כל פעולה שקשורה לכסף, לפרסום, למחיקה או לשליחת הודעה לאנשים מחכה לאישור שלכם.' },
-      { q: 'לאילו כלים אפשר לחבר?', a: 'ל-Claude, ל-ChatGPT ולכלים אחרים שתומכים ב-MCP. האפשרות תלויה גם במסלול שלכם באותו כלי.' },
-    ],
-    posts: ['ai-in-advertising', 'geo-ai-search', 'agency-many-clients'], related: ['autopilot', 'reports', 'campaigns'],
+    shots: [], steps: [], limits: '', faq: [], posts: [], related: [],
   },
 ]
 const ORDER = ['autopilot', 'campaigns', 'landing-pages', 'ai-studio', 'social', 'seo-geo', 'leads-crm', 'reports', 'client-approvals', 'ai-assistant']
 export const FEATURES = ORDER.map(k => ALL.find(f => f.slug === k)!)
+export const featureHref = (f: Feature) => f.href ?? `/features/${f.slug}/`
 export const feature = (slug: string) => FEATURES.find(f => f.slug === slug)!

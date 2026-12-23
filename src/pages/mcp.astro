@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro'
+import Crumbs from '../components/Crumbs.astro'
+import Icon from '../components/Icon.astro'
+import SkyCloud from '../components/SkyCloud.astro'
+import Shot from '../components/Shot.astro'
+import Ticks from '../components/Ticks.astro'
+import Faq from '../components/Faq.astro'
+import PostCard from '../components/PostCard.astro'
+import { SITE, SIGNUP } from '../data/site'
+import { faqSchema } from '../data/schema'
+import { posts } from '../data/posts'
+import { WHO, TOOLS, CAN, HOW, DEMO, LANES, SAFE, MCP_FAQ } from '../data/mcp'
+const crumbs = [{ name: 'חיבור MCP', href: '/mcp/' }]
+const read = (await posts()).filter(p => ['ai-in-advertising', 'geo-ai-search', 'agency-many-clients'].includes(p.id))
+const SCREEN = `${SITE.app}/agency?tab=ai`
+---
+<Base title="חיבור MCP: לנהל את השיווק מתוך Claude ו-ChatGPT" description="מחברים את Claude, ChatGPT או כלי AI אחר ל-Sky Ads Ai דרך MCP, ומנהלים קמפיינים, פוסטים, לידים ולקוחות מתוך השיחה. שלושה צעדים, בלי תכנות." crumbs={crumbs} schema={[faqSchema(MCP_FAQ)]}>
+  <section class="hero mcp-hero"><div class="wrap"><Crumbs items={crumbs} /><div class="hero-in">
+    <div>
+      <p class="kick"><i></i>חיבור MCP פעיל</p>
+      <h1>השיווק שלכם, מתוך Claude ו-ChatGPT</h1>
+      <p class="lede">מחברים פעם אחת, ומבקשים במילים שלכם. המערכת מבצעת, ומה שחשוב מחכה לאישור שלכם.</p>
+      <div class="addr panel"><input readonly dir="ltr" aria-label="הכתובת לחיבור" value={SITE.mcp} /><button class="btn btn-primary" type="button" data-copy={SITE.mcp}>העתקת הכתובת</button></div>
+      <p class="hero-note">לסוכנויות ולבעלי עסקים. בלי תכנות, וניתוק בכל רגע.</p>
+    </div>
+    <div class="stage mcp-stage" aria-hidden="true">
+      <div class="ports">{['Claude', 'ChatGPT', 'Claude Code', 'VS Code'].map(t => <span>{t}</span>)}</div>
+      <SkyCloud />
+      <div class="ports">{['לקוח חדש', 'קמפיין', 'פוסט', 'תוצאות', 'SEO ו-GEO'].map(t => <span>{t}</span>)}</div>
+    </div>
+  </div></div></section>
+
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><h2>מבקשים בשיחה, מאשרים בלחיצה</h2></div>
+      <fieldset class="seg bare"><legend class="vh">דוגמה עבור</legend>{WHO.map(([k, l], i) => <label><input type="radio" name="demo" value={k} checked={!i} data-group="demo" /><span>{l}</span></label>)}</fieldset>
+      {WHO.map(([k], i) => { const d = DEMO[k]; return <div class="two talk" data-show={`demo-${k}`} hidden={i > 0}>
+        <div class="panel pad"><p class="small muted">כלי ה-AI שלכם</p><p class="me">{d.ask}</p><p class="it">{d.say}</p></div>
+        <div class="panel pad"><p class="small muted">Sky Ads Ai</p><h3>{d.title}</h3>{d.lines.map(l => <p class="muted">{l}</p>)}<div class="talk-end"><button class="btn btn-primary" type="button" data-demo data-done={d.done} data-label={d.button}>{d.button}</button><p class="small muted" role="status">הדגמה. שום דבר לא מתבצע באמת.</p></div></div>
+      </div> })}
+    </section>
+
+    <section class="sec" id="connect">
+      <div class="sec-head"><h2>מחברים בשלושה צעדים</h2><p class="lede">בוחרים את הכלי שאתם עובדים איתו.</p></div>
+      <fieldset class="seg bare"><legend class="vh">הכלי שמחברים</legend>{TOOLS.map((t, i) => <label><input type="radio" name="tool" value={t.id} checked={!i} data-group="tool" /><span>{t.name}</span></label>)}</fieldset>
+      {TOOLS.map((t, i) => <div data-show={`tool-${t.id}`} hidden={i > 0}>
+        <h3 class="vh">חיבור של {t.name}</h3>
+        <ol class="steps panel join">{t.steps.map((s, n) => <li><span class="n" aria-hidden="true">{n + 1}</span><p set:html={s} /></li>)}</ol>
+        {t.copy && <div class="codebox panel"><pre dir="ltr" tabindex="0">{t.copy}</pre><button class="btn" type="button" data-copy={t.copy}>העתקה</button></div>}
+        <div class="btns join-end">{t.open ? <a class="btn btn-primary" href={t.open} target="_blank" rel="noopener noreferrer" data-copy={SITE.mcp}>להעתיק ולפתוח את {t.name}</a> : <button class="btn btn-primary" type="button" data-copy={SITE.mcp}>העתקת הכתובת</button>}{t.note && <span class="small muted">{t.note}</span>}</div>
+      </div>)}
+    </section>
+
+    <section class="sec" id="can">
+      <div class="sec-head"><h2>פשוט מבקשים</h2><p class="lede">לחיצה על בקשה מעתיקה אותה, ומשם מדביקים בכלי.</p></div>
+      <fieldset class="seg bare"><legend class="vh">מה אפשר לעשות, עבור</legend>{WHO.map(([k, l], i) => <label><input type="radio" name="can" value={k} checked={!i} data-group="can" /><span>{l}</span></label>)}</fieldset>
+      {WHO.map(([k], i) => <ul class="three cans" data-show={`can-${k}`} hidden={i > 0}>{CAN[k].map(c => <li class="panel"><div class="can-top"><span class="ico"><Icon name={c.icon} size={20} /></span><span class:list={['tag', c.how === 'now' ? 'ok' : c.how === 'press' ? 'wait' : '']}>{HOW[c.how]}</span></div><h3>{c.title}</h3><p class="muted">{c.text}</p><button class="ask" type="button" data-copy={c.ask}><span class="vh">להעתיק את הבקשה: </span>"{c.ask.replace(/ האימייל: $/, '')}"</button></li>)}</ul>)}
+    </section>
+
+    <section class="sec duo">
+      <div><h2>החיבור במסך אחד</h2><p class="muted">רואים אילו כלים מחוברים, מה כל אחד רשאי לעשות ומה הוא עשה.</p><Ticks items={['כל אחד בצוות מחבר בהרשאות שלו', 'בעלים ומנהלים רואים את כל החיבורים', 'מנתקים בלחיצה']} /><p style="margin-top:14px"><a class="go" href={SCREEN}>למסך "חיבור כלי AI" <Icon name="arrowLeft" /></a></p></div>
+      <Shot name="ai-connect" alt="מסך החיבור של Sky Ads Ai לכלי AI" />
+    </section>
+
+    <section class="sec">
+      <div class="lanes"><h2>מה קורה לבד, ומה מחכה לכם</h2><div class="three">{LANES.map(l => <div class={`lane-${l.k}`}><h3>{l.t}</h3><ul>{l.items.map(x => <li>{x}</li>)}</ul></div>)}</div></div>
+    </section>
+
+    <section class="sec" id="safe">
+      <div class="sec-head"><h2>השליטה נשארת אצלכם</h2></div>
+      <ul class="three safe">{SAFE.map(s => <li><span class="ico"><Icon name={s.icon} size={20} /></span><h3>{s.t}</h3><p class="muted">{s.p}</p></li>)}</ul>
+    </section>
+
+    <div class="sec"><div class="narrow"><Faq items={MCP_FAQ} /></div></div>
+    <section class="sec"><div class="sec-head"><h2>לקרוא עוד</h2></div><div class="posts">{read.map(p => <PostCard post={p} />)}</div></section>
+  </div>
+
+  <section class="wrap"><div class="cta"><h2>מתחילים מהשיחה הבאה</h2><p>מעתיקים את הכתובת, מחברים ומבקשים.</p><div class="btns"><button class="btn btn-lg" type="button" data-copy={SITE.mcp}>העתקת הכתובת</button><a class="btn btn-lg btn-line" href={SIGNUP}>עוד אין לי חשבון</a></div><p class="small" style="margin:22px auto 0">שמות הכלים שייכים לחברות שלהם.</p></div></section>
+  <div class="toast" id="toast" role="status"></div>
+</Base>
+<script>
+  const all = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)]
+  const toast = document.getElementById('toast')!
+  let hide = 0
+  const tell = (t: string) => { toast.textContent = t; toast.classList.add('on'); clearTimeout(hide); hide = window.setTimeout(() => toast.classList.remove('on'), 2200) }
+  all('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy!); tell('הועתק') } catch { tell('ההעתקה נכשלה. סמנו את הטקסט והעתיקו ידנית') }
+  }))
+  const pick = (r: HTMLInputElement) => all(`[data-show^="${r.dataset.group}-"]`).forEach(x => (x.hidden = x.dataset.show !== `${r.dataset.group}-${r.value}`))
+  // a page that comes back from history keeps the old choice: show what is really checked
+  const sync = () => all<HTMLInputElement>('[data-group]').forEach(r => { if (r.checked) pick(r) })
+  all<HTMLInputElement>('[data-group]').forEach(r => r.addEventListener('change', () => pick(r)))
+  addEventListener('pageshow', sync)
+  all('.addr input').forEach(i => i.addEventListener('focus', () => (i as HTMLInputElement).select()))
+  all('[data-demo]').forEach(b => { const say = b.nextElementSibling!; b.addEventListener('click', () => {
+    const done = b.classList.toggle('done'); b.textContent = done ? 'להתחיל מחדש' : b.dataset.label!; say.textContent = done ? `${b.dataset.done} (הדגמה, לא בוצע כלום)` : 'הדגמה. שום דבר לא מתבצע באמת.'
+  }) })
+</script>

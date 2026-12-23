@@ -1,7 +1,7 @@
 ---
 import Brand from './Brand.astro'
 import { SITE, LOGIN, SIGNUP } from '../data/site'
-import { FEATURES } from '../data/features'
+import { FEATURES, featureHref } from '../data/features'
 ---
 <footer class="foot">
   <div class="wrap">
@@ -11,7 +11,7 @@ import { FEATURES } from '../data/features'
         <p>{SITE.tagline}. לבעלי עסקים, לסוכנויות ולחברות.</p>
         <a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>
       </div>
-      <nav aria-label="יכולות"><p class="foot-h">יכולות</p><ul>{FEATURES.map(f => <li><a href={`/features/${f.slug}/`}>{f.nav}</a></li>)}</ul></nav>
+      <nav aria-label="יכולות"><p class="foot-h">יכולות</p><ul>{FEATURES.map(f => <li><a href={featureHref(f)}>{f.nav}</a></li>)}</ul></nav>
       <nav aria-label="המערכת"><p class="foot-h">המערכת</p><ul>
         <li><a href="/agencies/">לסוכנויות פרסום</a></li><li><a href="/companies/">לחברות</a></li><li><a href="/business/">לבעלי עסקים</a></li><li><a href="/how-it-works/">איך זה עובד</a></li><li><a href="/integrations/">חיבורים</a></li><li><a href="/pricing/">מחירים</a></li><li><a href="/security/">אבטחה</a></li><li><a href={SIGNUP}>פתיחת חשבון</a></li><li><a href={LOGIN}>התחברות</a></li>
       </ul></nav>

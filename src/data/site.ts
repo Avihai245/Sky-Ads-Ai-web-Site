@@ -21,6 +21,7 @@ export const NAV = [
   { label: 'לעסקים', href: '/business/' },
   { label: 'לסוכנויות', href: '/agencies/' },
   { label: 'לחברות', href: '/companies/' },
+  { label: 'MCP', href: '/mcp/' },
   { label: 'איך זה עובד', href: '/how-it-works/' },
   { label: 'מחירים', href: '/pricing/' },
   { label: 'מאמרים', href: '/blog/' },

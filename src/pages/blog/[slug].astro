@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro'
 import PostCard from '../../components/PostCard.astro'
 import Cta from '../../components/Cta.astro'
 import { posts, words, minutes, heDate } from '../../data/posts'
-import { feature } from '../../data/features'
+import { featureHref, feature } from '../../data/features'
 import { faqSchema } from '../../data/schema'
 export async function getStaticPaths() { return (await posts()).map(p => ({ params: { slug: p.id }, props: { p } })) }
 const { p } = Astro.props
@@ -30,7 +30,7 @@ const rel = (await posts()).filter(x => d.related.includes(x.id))
         <div class="tldr"><b>בקצרה</b><p>{d.tldr}</p></div>
         <details class="toc-m"><summary>תוכן העניינים</summary>{toc.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}</details>
         <div class="prose"><Content /></div>
-        <div class="panel pad" style="margin-top:44px"><h2 style="font-size:22px;font-weight:600;letter-spacing:-.02em">{f.nav} ב-Sky Ads Ai</h2><p class="muted" style="margin-top:6px">{f.lede}</p><a class="go" href={`/features/${f.slug}/`}>לעמוד היכולת <Icon name="arrowLeft" /></a></div>
+        <div class="panel pad" style="margin-top:44px"><h2 style="font-size:22px;font-weight:600;letter-spacing:-.02em">{f.nav} ב-Sky Ads Ai</h2><p class="muted" style="margin-top:6px">{f.lede}</p><a class="go" href={featureHref(f)}>לעמוד היכולת <Icon name="arrowLeft" /></a></div>
         <div style="margin-top:52px"><Faq items={d.faq} /></div>
         <section class="sources" aria-labelledby="sources"><h2 id="sources">מקורות</h2><ol>{d.sources.map((s, i) => <li id={`s${i + 1}`}><a href={s.url} rel="noopener" target="_blank">{s.title}</a>, {s.publisher}</li>)}</ol></section>
       </div>

@@ -4,14 +4,14 @@ import PageHero from '../../components/PageHero.astro'
 import Icon from '../../components/Icon.astro'
 import Cta from '../../components/Cta.astro'
 import Shot from '../../components/Shot.astro'
-import { FEATURES } from '../../data/features'
+import { FEATURES, featureHref } from '../../data/features'
 const crumbs = [{ name: 'יכולות', href: '/features/' }]
-const list = { '@type': 'ItemList', itemListElement: FEATURES.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.nav, url: new URL(`/features/${f.slug}/`, Astro.site).href })) }
+const list = { '@type': 'ItemList', itemListElement: FEATURES.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.nav, url: new URL(featureHref(f), Astro.site).href })) }
 ---
 <Base title="כל היכולות של המערכת" description="שיווק אוטומטי מקצה לקצה: קמפיינים, דפי נחיתה, מודעות, סושיאל, SEO ו-GEO, לידים ודוחות. כל מה ש-Sky Ads Ai עושה בשבילכם." crumbs={crumbs} schema={[list]}>
   <PageHero h1="מחלקת שיווק שלמה, במערכת אחת" lede="מהאסטרטגיה ועד הליד: קמפיינים, דפים, מודעות, סושיאל, SEO ו-GEO. כל חלק מכיר את האחרים, והמערכת מפעילה את כולם יחד." crumbs={crumbs} />
   <div class="wrap">
-    <ul class="caps panel">{FEATURES.map(f => <li><a href={`/features/${f.slug}/`}><span class="ico"><Icon name={f.icon} size={20} /></span><h2 style="font-size:19px;letter-spacing:-.02em;font-weight:600">{f.nav}</h2><p>{f.short}</p><Icon name="chevronLeft" /></a></li>)}</ul>
+    <ul class="caps panel">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={20} /></span><h2 style="font-size:19px;letter-spacing:-.02em;font-weight:600">{f.nav}</h2><p>{f.short}</p><Icon name="chevronLeft" /></a></li>)}</ul>
     <div class="sec"><Shot name="campaigns" alt="רשימת קמפיינים ב-Meta וב-Google במסך אחד" sizes="(max-width: 640px) 150vw, (max-width: 1220px) 94vw, 1160px" /></div>
   </div>
   <Cta />

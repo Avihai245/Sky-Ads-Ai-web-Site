@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import PageHero from '../components/PageHero.astro'
+import Icon from '../components/Icon.astro'
 import Shot from '../components/Shot.astro'
 import Faq from '../components/Faq.astro'
 import Cta from '../components/Cta.astro'
@@ -12,7 +13,7 @@ const G = [
     ['Google Ads', 'קמפיינים בחיפוש, נתונים, וטפסי לידים. Performance Max עם תמונות', 1], ['TikTok, LinkedIn, YouTube', 'עדיין לא זמינים', 0]] },
   { t: 'אתר וקידום אורגני', r: [['WordPress', 'תוסף שמעלה תיקונים ומאמרים אחרי אישור', 1], ['אתר אחר', 'קוד קצר שמוסיפים לאתר', 1], ['Google Search Console', 'ביטויי חיפוש, קליקים והופעות', 1], ['Google Analytics', 'כניסות והתנהגות באתר', 1], ['Bing Webmaster Tools', 'נתוני החיפוש של Bing', 1]] },
   { t: 'לידים', r: [['Webhook ו-API', 'שליחת לידים מכל טופס או מערכת', 1], ['קובץ CSV', 'העלאה של רשימה קיימת', 1], ['WhatsApp', 'פתיחת שיחה עם הליד בלחיצה', 1]] },
-  { t: 'כלי AI', r: [['Claude', 'שאלות והכנת טיוטות דרך MCP', 1], ['ChatGPT', 'שאלות והכנת טיוטות דרך MCP', 1], ['כלים אחרים שתומכים ב-MCP', 'אותה כתובת חיבור', 1]] },
+  { t: 'כלי AI', r: [['Claude', 'שאלות, טיוטות וביצוע באישור, דרך MCP', 1], ['ChatGPT', 'שאלות, טיוטות וביצוע באישור, דרך MCP', 1], ['כלים אחרים שתומכים ב-MCP', 'אותה כתובת חיבור', 1]] },
 ] as const
 const faq = [
   { q: 'צריך למסור את הסיסמה של פייסבוק או של גוגל?', a: 'לא. ההתחברות נעשית בעמוד הרשמי של Meta או של Google, והן נותנות למערכת הרשאה שאפשר לבטל.' },
@@ -25,6 +26,7 @@ const faq = [
   <PageHero h1="מתחבר למה שכבר יש לכם" lede="החשבונות נשארים שלכם. מחברים בהתחברות הרשמית, ומנתקים בלחיצה." crumbs={crumbs} />
   <div class="wrap">
     {G.map(g => <section style="margin-bottom:44px"><h2 style="font-size:26px;margin-bottom:16px">{g.t}</h2><div class="panel table-x"><table class="table"><thead><tr><th scope="col">חיבור</th><th scope="col">מה הוא עושה</th><th scope="col">מצב</th></tr></thead><tbody>{g.r.map(([a, b, on]) => <tr><th scope="row">{a}</th><td>{b}</td><td><span class:list={['tag', on ? 'ok' : '']}>{on ? 'זמין' : 'בהמשך'}</span></td></tr>)}</tbody></table></div></section>)}
+    <p><a class="go" href="/mcp/">איך מחברים את Claude ואת ChatGPT <Icon name="arrowLeft" /></a></p>
     <div class="sec"><Shot name="integrations" alt="מסך החיבורים ב-Sky Ads Ai" sizes="(max-width: 640px) 150vw, (max-width: 1220px) 94vw, 1160px" /></div>
     <div class="sec"><div class="narrow"><Faq items={faq} /></div></div>
   </div>

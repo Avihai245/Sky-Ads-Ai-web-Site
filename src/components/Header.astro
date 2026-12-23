@@ -2,7 +2,7 @@
 import Brand from './Brand.astro'
 import Icon from './Icon.astro'
 import { NAV, LOGIN, SIGNUP } from '../data/site'
-import { FEATURES } from '../data/features'
+import { FEATURES, featureHref } from '../data/features'
 const path = Astro.url.pathname
 const on = (href: string) => path === href || (href !== '/' && path.startsWith(href))
 const TABS = [
@@ -37,7 +37,7 @@ const TABS = [
   <nav aria-label="תפריט מלא">
     {NAV.map(n => <a class="sheet-main" href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
     <p class="sheet-t">היכולות</p>
-    <div class="sheet-grid">{FEATURES.map(f => <a href={`/features/${f.slug}/`}><Icon name={f.icon} size={16} />{f.nav}</a>)}</div>
+    <div class="sheet-grid">{FEATURES.map(f => <a href={featureHref(f)}><Icon name={f.icon} size={16} />{f.nav}</a>)}</div>
     <p class="sheet-t">עוד</p>
     <div class="sheet-grid"><a href="/integrations/">חיבורים</a><a href="/security/">אבטחה</a><a href="/faq/">שאלות נפוצות</a><a href="/glossary/">מילון מושגים</a><a href="/about/">אודות</a><a href="/contact/">יצירת קשר</a></div>
   </nav>

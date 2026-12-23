@@ -24,5 +24,5 @@ export const GLOSSARY: { id: string; t: string; en?: string; d: string; href?: s
   { id: 'schema', t: 'נתונים מובנים', en: 'Structured Data', d: 'קוד שמסביר למנועי החיפוש מה יש בדף: עסק, מאמר, מוצר או שאלה.', href: '/blog/seo-small-business/' },
   { id: 'cwv', t: 'מדדי חוויית הדף', en: 'Core Web Vitals', d: 'שלושה מדדים של Google: מהירות הצגת התוכן, תגובה ללחיצה ויציבות העמוד.', href: '/blog/seo-small-business/' },
   { id: 'crm', t: 'ניהול קשרי לקוחות', en: 'CRM', d: 'המקום שבו נשמרים הלידים והלקוחות, עם שלב הטיפול וההיסטוריה של כל אחד.', href: '/features/leads-crm/' },
-  { id: 'mcp', t: 'MCP', en: 'Model Context Protocol', d: 'תקן פתוח שמאפשר לכלי AI להתחבר למערכות אחרות ולפעול בהן בהרשאה.', href: '/features/ai-assistant/' },
+  { id: 'mcp', t: 'MCP', en: 'Model Context Protocol', d: 'תקן פתוח שמאפשר לכלי AI להתחבר למערכות אחרות ולפעול בהן בהרשאה.', href: '/mcp/' },
 ]
