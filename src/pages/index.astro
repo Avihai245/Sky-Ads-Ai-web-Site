@@ -104,3 +104,5 @@ const FOR = [
   <div class="wrap sec"><Faq items={faq} /></div>
   <Cta />
 </Base>
+<!-- the host answers an unknown address with this page: send the visitor to the "not found" page in the language of the address -->
+<script is:inline>{const p=location.pathname,m=p.match(/^\/(en|es|pt|ar)\//);if(!/^\/((en|es|pt|ar)\/?)?(index\.html)?$/.test(p))location.replace((m?'/'+m[1]:'')+'/404.html')}</script>
