@@ -32,7 +32,7 @@ const G = [
 ]
 ---
 <Base title="שאלות נפוצות על Sky Ads Ai" description="תשובות קצרות על המערכת: מתי מתחילה הוצאה, מה ה-AI עושה, איך משלמים, מה עוד לא זמין ומה קורה לקמפיינים אם מפסיקים." crumbs={crumbs} schema={[faqSchema(G.flatMap(g => g.i))]}>
-  <PageHero h1="שאלות נפוצות" lede="תשובות קצרות. לא מצאתם? כתבו לנו." crumbs={crumbs}><div class="btns"><a class="btn" href="/contact/">יצירת קשר</a></div></PageHero>
+  <PageHero h1="שאלות נפוצות" lede="תשובות על המערכת, על תקציב ואישורים, על השימוש ב-AI ועל הנתונים שלכם." crumbs={crumbs}><div class="btns"><a class="btn" href="/contact/">יצירת קשר</a></div></PageHero>
   <div class="wrap"><div class="narrow" style="display:grid;gap:clamp(56px,7vw,140px)">{G.map(g => <Faq items={g.i} title={g.t} id={g.id} />)}</div></div>
   <Cta />
 </Base>

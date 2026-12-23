@@ -1,17 +1,16 @@
 ---
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
-import OneClick from '../components/OneClick.astro'
-import Day from '../components/Day.astro'
-import { Image } from 'astro:assets'
-import Sky from '../components/Sky.astro'
-import Stack from '../components/Stack.astro'
+import Field from '../components/Field.astro'
+import Console from '../components/Console.astro'
+import Tour from '../components/Tour.astro'
+import Streams from '../components/Streams.astro'
+import Modes from '../components/Modes.astro'
 import World from '../components/World.astro'
-import Ticks from '../components/Ticks.astro'
 import Faq from '../components/Faq.astro'
 import Cta from '../components/Cta.astro'
 import PostCard from '../components/PostCard.astro'
-import { FEATURES } from '../data/features'
+import { FEATURES, featureHref } from '../data/features'
 import { SITE, SIGNUP, SOCIAL_LIVE, SOCIAL_NOTE, type QA } from '../data/site'
 import { faqSchema } from '../data/schema'
 import { posts } from '../data/posts'
@@ -27,61 +26,84 @@ const faq: QA[] = [
   { q: 'באילו פלטפורמות היא מפרסמת?', a: 'ב-Facebook, ב-Instagram וב-Google. בנוסף היא עובדת על האתר שלכם, כדי שתופיעו בחיפוש ובתשובות של מנועי AI כמו ChatGPT.' },
 ]
 const app = { '@type': 'SoftwareApplication', '@id': new URL('/#app', Astro.site).href, name: SITE.name, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Marketing automation', operatingSystem: 'Web', url: SITE.app, inLanguage: 'he', description: SITE.description, featureList: FEATURES.map(f => f.nav), publisher: { '@id': new URL('/#org', Astro.site).href }, audience: { '@type': 'BusinessAudience', audienceType: 'בעלי עסקים, סוכנויות פרסום, חברות ונותני שירות בישראל, בארה״ב ובאירופה' } }
-const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.webp', { eager: true })
-const DOORS = [
-  ['/business/', 'יש לי עסק', 'אתם רוצים לקוחות, לא קורס בשיווק. נותנים כתובת ותקציב, ולוחצים.', 'לבעלי עסקים', 'business-leads'],
-  ['/agencies/', 'יש לי סוכנות', 'יותר לקוחות ויותר שירותים עם אותו צוות. המערכת מריצה, אתם מובילים.', 'לסוכנויות', 'agency-home'],
-  ['/companies/', 'יש לי חברה', 'מוסיפים ללקוחות שלכם שיווק מקצה לקצה, בלי להקים מחלקה.', 'לחברות', 'clients'],
-  ['/services/', 'שירותים בחו״ל', 'עסק של שירותים בארה״ב או באירופה, עם שיווק בשפה ובאזור של הלקוחות.', 'לארה״ב ולאירופה', 'business-campaigns'],
+const FLOW = [
+  ['איסוף', 'נתוני הקמפיינים, הלידים והאתר נקראים בכל יום מהחשבונות שלכם.'],
+  ['ניתוח', 'כל קמפיין נבדק מול היעד. פעם בשבוע מושווים 28 הימים האחרונים ל-28 שלפניהם.'],
+  ['ביצוע', 'תקציב, מודעה, דף או תוכן משתנים לבד, או אחרי אישור שלכם. תמיד עד התקרה.'],
+  ['תיעוד', 'הפעולה נרשמת ביומן עם הסיבה שלה, ואפשר לבטל שינוי עד 7 ימים.'],
+]
+const CONTROL = [
+  ['תקרה חודשית', 'סכום אחד שהמערכת לא עוברת. אוטומטי מלא נפתח רק אחרי שבעלים או מנהל אישרו אותו.'],
+  ['סיבה לכל פעולה', 'מה נבדק, באילו ימים ומה השתנה. בלי החלטות שאי אפשר להסביר.'],
+  ['ביטול עד 7 ימים', 'הערך הקודם חוזר בלחיצה מתוך יומן הפעולות.'],
+  ['החשבונות בבעלותכם', 'הקמפיינים נוצרים בחשבונות Meta ו-Google שלכם, ונשארים שם גם אם תפסיקו.'],
+  ['הפרדה בין לקוחות', 'הבידוד נאכף בבסיס הנתונים. כל לקוח וכל איש צוות רואים רק מה ששויך להם.'],
+  ['עדיפות לשינוי ידני', 'שיניתם משהו בעצמכם? המערכת לא נוגעת בו במשך 14 ימים.'],
+]
+const FOR = [
+  ['/business/', 'בעלי עסקים', 'ניהול שיווק מלא בלי צוות פנימי: כתובת אתר, תקציב ומטרה, והמערכת מבצעת.'],
+  ['/agencies/', 'סוכנויות פרסום', 'כל הלקוחות, האישורים, הדוחות והצוות במקום אחד, עם הרשאות לכל תפקיד.'],
+  ['/companies/', 'חברות', 'הוספת שירותי שיווק ללקוחות הקיימים, בלי להקים מחלקה ובלי לגייס.'],
+  ['/services/', 'נותני שירות בחו״ל', 'פרסום ותוכן בשפה, במטבע ובאזור של הלקוחות בארה״ב ובאירופה.'],
 ] as const
 ---
-<Base title="שיווק אוטומטי לעסקים עם AI, מקצה לקצה | Sky Ads Ai" description="לוחצים פעם אחת, והמערכת מנהלת את כל השיווק: קמפיינים בפייסבוק ובגוגל, דפי נחיתה, סושיאל, SEO ו-GEO. אוטומטי מלא, או באישור שלכם." schema={[app, faqSchema(faq)]}>
-  <section class="hero dusk"><Sky hour={.07} horizon={-.68} sun={-.2} rise /><div class="wrap hero-in">
-    <div>
-      <h1><span><span>לוחצים פעם אחת. </span></span><span><span>כל השיווק רץ לבד.</span></span></h1>
-      <p class="lede">קמפיינים, דפי נחיתה, מודעות, סושיאל, SEO ו-GEO. המערכת בונה, מפעילה ומשפרת אותם בכל יום. אתם קובעים תקציב, ועונים ללקוחות שמגיעים.</p>
-      <div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>להפעיל את השיווק שלי</a><a class="btn btn-lg" href="/how-it-works/">איך זה עובד</a></div>
-      <p class="hero-note">פתיחת החשבון חינם. לא צריך להבין בשיווק.</p>
+<Base title="מערכת AI לניהול שיווק מקצה לקצה | Sky Ads Ai" description="Sky Ads Ai בונה, מפעילה ומשפרת קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO לפי נתונים, עד התקרה שקבעתם. אוטומטי מלא, או באישור שלכם." schema={[app, faqSchema(faq)]}>
+  <section class="hero dusk"><Field seed={3} /><div class="wrap">
+    <div class="hero-in">
+      <h1>מערכת AI שמנהלת את השיווק מקצה לקצה</h1>
+      <div><p class="lede">Sky Ads Ai בונה, מפעילה ומשפרת קמפיינים, דפי נחיתה, תוכן, <span class="nb">SEO ו-GEO</span>. כל החלטה מבוססת על הנתונים שלכם, מתועדת עם הסיבה שלה, ונשארת בתוך התקציב שקבעתם.</p>
+        <div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="btn btn-lg" href="/contact/">שיחה עם הצוות</a></div>
+        <p class="hero-note">פתיחת החשבון חינם. תקציב הפרסום משולם ישירות <span class="nb">ל-Meta</span> <span class="nb">ול-Google</span>.</p></div>
     </div>
-    <OneClick />
+    <Console />
   </div></section>
 
-  <section class="big"><strong>$300M+</strong>
-    <div class="wrap"><div class="big-in"><h2>הניסיון הזה כבר בתוך המערכת</h2><p class="lede">Sky Ads Ai נבנתה אחרי יותר מ-300 מיליון דולר בהוצאות שיווק. מה שלמדנו בדרך הפך להחלטות שהיא מקבלת בשבילכם בכל יום.</p></div>
-      <ul class="facts"><li><h3>מתי להגדיל</h3><p>כשקמפיין מביא פניות במחיר טוב, הוא מקבל יותר תקציב.</p></li><li><h3>מתי לעצור</h3><p>מודעה שמוציאה כסף בלי תוצאה נעצרת, ולא מחכה לסוף החודש.</p></li><li><h3>מה גורם לפנות</h3><p>המסר, התמונה וההצעה שגורמים לאנשים להשאיר פרטים.</p></li></ul></div>
+  <section class="spec" aria-label="המערכת במספרים"><dl class="wrap">
+    <div><dt>הוצאות שיווק שמאחורי הניסיון שעליו נבנתה המערכת</dt><dd dir="ltr" style="text-align:right">$300M+</dd></div>
+    <div><dt>תחומי שיווק שעובדים על אותם נתונים</dt><dd>{FEATURES.length}</dd></div>
+    <div><dt>ימים לביטול של כל שינוי בקמפיין</dt><dd>7</dd></div>
+    <div><dt>ימי נתונים מול 28 שלפניהם, בכל ניתוח שבועי</dt><dd>28</dd></div>
+  </dl></section>
+
+  <section class="wrap sec">
+    <div class="sec-head"><h2>כל פעילות השיווק, במערכת אחת</h2><p class="lede">במקום חמש תוכנות וכמה ספקים: בסיס נתונים אחד, תקציב אחד ותמונה אחת של התוצאות.</p></div>
+    <Tour />
   </section>
 
   <section class="wrap sec">
-    <div class="sec-head"><h2>מחלקת שיווק שלמה. בלי לגייס אף אחד.</h2><p class="lede">כל התפקידים עובדים יחד, מכירים את העסק ולא יוצאים לחופש.</p></div>
-    <Stack />
+    <div class="sec-head"><h2>יכולות המערכת</h2><p><a class="go" href="/features/">פירוט מלא <Icon name="arrowLeft" /></a></p></div>
+    <ul class="caps c2">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={19} /></span><h3>{f.nav}</h3><p>{f.short}</p><Icon name="arrowLeft" /></a></li>)}</ul>
   </section>
 
-  <Day />
+  <section class="band dusk"><div class="wrap band-in">
+    <div><h2>איך מתקבלת כל החלטה</h2><p class="lede">ארבעה שלבים קבועים, בכל יום, לכל קמפיין ולכל לקוח.</p>
+      <ol class="flow">{FLOW.map(([h, p]) => <li><b>{h}</b><span>{p}</span></li>)}</ol>
+      <p style="margin-top:20px"><a class="go" href="/how-it-works/">התהליך המלא <Icon name="arrowLeft" /></a></p></div>
+    <Streams from={['Meta Ads', 'Google Ads', 'האתר', 'לידים']} to={[['campaign', 'תקציב'], ['image', 'מודעות'], ['globe', 'דפים'], ['search', 'SEO ו-GEO'], ['reports', 'דוחות']]} />
+  </div></section>
+
+  <section class="wrap sec">
+    <div class="sec-head"><h2>שני מצבי עבודה, ואתם קובעים מי מאשר</h2><p class="lede">אותה מערכת ואותה עבודה. ההבדל הוא רק בשאלה מה קורה לבד ומה מחכה לכם, ואפשר להחליף מצב בכל רגע.</p></div>
+    <Modes />
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec-head"><h2>שליטה, בקרה ואבטחה</h2><p><a class="go" href="/security/">אבטחת מידע ופרטיות <Icon name="arrowLeft" /></a></p></div>
+    <ul class="cells">{CONTROL.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ul>
+  </section>
+
   <World />
 
-  <section class="sec">
-    <div class="wrap sec-head"><h2>לבד לגמרי, או עם המילה האחרונה שלכם</h2><p class="lede">אותה מערכת ואותה עבודה. ההבדל הוא רק מי לוחץ בסוף.</p></div>
-    <div class="split" data-seen>
-      <div class="dusk"><h3>אוטומטי מלא</h3><p>המערכת מנהלת את השיווק לבד. אתם קובעים תקרה חודשית פעם אחת, ומקבלים סיכום.</p><Ticks items={['בונה, מפעילה, מעבירה תקציב ועוצרת', 'לא עוברת את התקרה שקבעתם', 'כל פעולה מוסברת, וניתנת לביטול']} /></div>
-      <div><h3>עם אישור שלי</h3><p>המערכת עושה את אותה עבודה, ועוצרת לפני שמשהו עולה. אתם רק לוחצים אישור.</p><Ticks items={['הכול מגיע אליכם מוכן', 'מאשרים מהטלפון, או כותבים מה לשנות', 'עוברים לאוטומטי מלא מתי שרוצים']} /></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec-head"><h2>למי זה מתאים</h2></div>
-    <div class="doors">{DOORS.map(([href, h, p, go, img]) => <a href={href}><h3>{h}</h3><p>{p}</p><span class="go">{go} <Icon name="arrowLeft" /></span><Image src={shots[`../assets/screens/${img}.webp`].default} alt="" data-decor widths={[700, 1100]} sizes="44vw" /></a>)}</div>
+  <section class="wrap sec">
+    <div class="sec-head"><h2>למי המערכת מיועדת</h2></div>
+    <ul class="cells c4">{FOR.map(([href, h, p]) => <li><a href={href}><h3>{h}</h3><p>{p}</p><span class="go">לעמוד המלא <Icon name="arrowLeft" /></span></a></li>)}</ul>
   </section>
 
   <section class="wrap sec">
-    <div class="sec-head" style="margin-bottom:0"><h2>אוטומטי, עם בלמים</h2><p><a class="go" href="/security/">על אבטחה ושליטה <Icon name="arrowLeft" /></a></p></div>
-    <ul class="facts"><li><h3>תקרה חודשית</h3><p>הסכום שקבעתם הוא הגבול.</p></li><li><h3>הסבר לכל פעולה</h3><p>מה נעשה, ולמה.</p></li><li><h3>ביטול</h3><p>עד 7 ימים אחרי כל שינוי.</p></li><li><h3>החשבונות שלכם</h3><p>הקמפיינים והנתונים נשארים אצלכם.</p></li></ul>
-  </section>
-
-  <section class="wrap sec">
-    <div class="sec-head"><h2>מה קורה מאחורי הקלעים</h2><p><a class="go" href="/blog/">כל המאמרים <Icon name="arrowLeft" /></a></p></div>
+    <div class="sec-head"><h2>מאמרים ומדריכים</h2><p><a class="go" href="/blog/">כל המאמרים <Icon name="arrowLeft" /></a></p></div>
     <div class="posts">{latest.map(p => <PostCard post={p} />)}</div>
   </section>
 
   <div class="wrap sec"><Faq items={faq} /></div>
-  <Cta label="להפעיל את השיווק שלי" />
+  <Cta />
 </Base>

@@ -8,13 +8,13 @@ const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || ''
 const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).href, about: { '@id': new URL('/#org', Astro.site).href } }
 ---
 <Base title="יצירת קשר והצעת מחיר" description="שאלה על Sky Ads Ai, הצעת מחיר לעסק או לסוכנות, או עזרה בחשבון קיים. כתבו לנו ונחזור אליכם." crumbs={crumbs} schema={[page]}>
-  <PageHero h1="דברו איתנו" lede="שאלה לפני שמתחילים, הצעת מחיר או עזרה בחשבון קיים." crumbs={crumbs} />
+  <PageHero h1="יצירת קשר" lede="הצעת מחיר, היכרות עם המערכת או עזרה בחשבון קיים." crumbs={crumbs} />
   <div class="wrap duo" style="align-items:start">
     <div>
-      <h2 style="font-size:26px">אפשר גם ישירות</h2>
+      <h2 >פנייה ישירה</h2>
       <p class="muted">כתבו אל <a class="link" href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></p>
       <p class="muted" style="margin-top:14px">כבר יש לכם חשבון? <a class="link" href={LOGIN}>התחברו</a>, ותוכלו לשאול את העוזר שבתוך המערכת.</p>
-      <p class="muted" style="margin-top:14px">רוצים פשוט לנסות? <a class="link" href={SIGNUP}>פתחו חשבון חינם</a>.</p>
+      <p class="muted" style="margin-top:14px">רוצים להתחיל לבד? <a class="link" href={SIGNUP}>פתחו חשבון חינם</a>.</p>
       <p class="muted" style="margin-top:14px">תשובות מהירות נמצאות ב<a class="link" href="/faq/">שאלות הנפוצות</a>.</p>
     </div>
     <form class="panel pad form" id="contact" data-endpoint={endpoint} data-mail={SITE.email}>

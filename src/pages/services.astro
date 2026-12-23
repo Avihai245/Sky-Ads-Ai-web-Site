@@ -22,45 +22,43 @@ const AD = {
 } as const
 ---
 <Base title="שיווק אוטומטי לנותני שירות בארה״ב ובאירופה" description="אינסטלציה, מיזוג, ניקיון, שיפוצים, מרפאות ועוד: המערכת מפרסמת, בונה דפים וכותבת בשפה ובאזור של הלקוחות שלכם בארה״ב ובאירופה." crumbs={crumbs} schema={[service, faqSchema(SERVICES_FAQ)]}>
-  <section class="world world-top dusk"><div class="wrap world-in">
-    <div><Crumbs items={crumbs} /><h1>שירותים בארה״ב ובאירופה. שיווק שרץ לבד.</h1>
-      <p class="lede">המערכת מפרסמת, בונה דפים וכותבת בשפה של הלקוחות שלכם, רק באזור שאתם מגיעים אליו. אתם עונים לפניות ויוצאים לעבודה.</p>
-      <div class="btns" style="margin-top:34px"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="btn btn-lg" href="/contact/">לשאול על המדינה שלי</a></div></div>
+  <section class="band world-top dusk"><div class="wrap band-in">
+    <div><Crumbs items={crumbs} /><h1>ניהול שיווק לנותני שירות בארה״ב ובאירופה</h1>
+      <p class="lede">המערכת מפרסמת, בונה דפים וכותבת בשפה של הלקוחות שלכם, רק באזור שאתם מגיעים אליו. הפניות נכנסות ללוח אחד, עם המקור של כל אחת.</p>
+      <div class="btns" style="margin-top:34px"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="btn btn-lg" href="/contact/">שיחה עם הצוות</a></div></div>
     <Globe />
   </div></section>
 
-  <section class="wrap sec"><div class="sec-head"><h2>לכל מי שמגיע ללקוח, או מקבל אותו אצלו</h2><p class="lede">המערכת מזהה את התחום מהאתר, ומתאימה אליו את הדף, את המסר ואת סימון ה-SEO.</p></div>
+  <section class="wrap sec"><div class="sec-head"><h2>תחומי שירות</h2><p class="lede">המערכת מזהה את התחום מהאתר, ומתאימה אליו את הדף, את המסר ואת סימון ה-SEO.</p></div>
     <ul class="trade-grid">{TRADES.map(t => <li><b>{t.he}</b><span dir="ltr" lang="en">{t.en}</span></li>)}</ul></section>
 
   <section class="wrap sec duo" style="align-items:center">
-    <div><h2>אתם כותבים בעברית. הלקוח קורא באנגלית.</h2><p class="muted">מתארים את העסק פעם אחת, ובוחרים את שפת הפרסום. המודעה, הדף והפוסטים נכתבים בה מההתחלה, ולא מתורגמים מילה במילה.</p>
+    <div><h2>ניהול בעברית, פרסום בשפת הלקוח</h2><p class="muted">מתארים את העסק פעם אחת, ובוחרים את שפת הפרסום. המודעה, הדף והפוסטים נכתבים בה מההתחלה, ולא מתורגמים מילה במילה.</p>
       <fieldset class="seg bare" style="margin:26px 0 0"><legend class="vh">שפת המודעה</legend>{Object.entries(AD).map(([k, a], i) => <label><input type="radio" name="adlang" value={k} checked={!i} /><span>{a.l}</span></label>)}</fieldset></div>
     <div class="ad-stage">{Object.entries(AD).map(([k, a], i) => <article class="ad" data-ad={k} dir={a.dir} lang={k} hidden={i > 0}><header><span class="ask-av" aria-hidden="true">H</span><div><b>{a.n}</b></div></header><p>{a.b}</p><div class="ad-art" aria-hidden="true">{a.t}</div><footer><b>{a.h}</b><span>{a.c}</span></footer></article>)}<p class="small">מודעה לדוגמה של עסק שהמצאנו.</p></div>
   </section>
 
-  <section class="wrap sec"><div class="sec-head"><h2>מה מותאם למקום</h2></div>
+  <section class="wrap sec"><div class="sec-head"><h2>התאמה למדינה ולאזור</h2></div>
     <ul class="caps c3">{FIT.map(f => <li><div><span class="ico"><Icon name={f.icon} size={22} /></span><h3>{f.h}</h3><p>{f.p}</p></div></li>)}</ul></section>
 
-  <section class="wrap sec"><div class="sec-head"><h2>מהכתובת ועד לפנייה הראשונה</h2></div>
+  <section class="wrap sec"><div class="sec-head"><h2>מהגדרת העסק ועד הפנייה הראשונה</h2></div>
     <Steps items={[{ h: 'מגדירים את העסק', p: 'מדינה, שפת פרסום ואזור שירות.' }, { h: 'המערכת בונה', p: 'דף נחיתה, מודעות וקמפיין לאזור.' }, { h: 'עולים לאוויר', p: 'אוטומטי מלא, או אחרי אישור שלכם.' }, { h: 'הפניות נכנסות', p: 'שם, טלפון ומאיפה הגיעו, בלוח אחד.' }]} /></section>
 
   <div class="wrap sec"><Faq items={SERVICES_FAQ} /></div>
   {read.length > 0 && <section class="wrap sec"><div class="sec-head"><h2>לקריאה בנושא</h2></div><div class="posts">{read.map(p => <PostCard post={p} />)}</div></section>}
-  <Cta title="הלקוח הבא שלכם כבר מחפש" text="פותחים חשבון, בוחרים מדינה ושפה, והמערכת מתחילה." />
+  <Cta title="להתחיל לפרסם באזור שלכם" text="פותחים חשבון, מגדירים מדינה, שפה ואזור שירות, ובוחרים מצב עבודה." />
 </Base>
 <style>
-  .world-top { min-height: 100svh; display: grid; align-items: center; padding-top: calc(var(--bar) + 30px); }
-  .world-top h1 { font-size: clamp(42px, min(5.6vw, 12svh), 132px); }
+  .world-top { margin-top: 0; padding-top: calc(var(--bar) + clamp(34px, 3.4vw, 70px)); }
   .trade-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-strong); }
-  .trade-grid li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: clamp(18px, 1.7vw, 36px) clamp(4px, 1.4vw, 28px); border-bottom: 1px solid var(--border-strong); border-inline-start: 1px solid var(--border-strong); transition: background-color .2s; } .trade-grid li:nth-child(4n + 1) { border-inline-start: 0; }
-  @media (hover: hover) and (pointer: fine) { .trade-grid li:hover { background: color-mix(in srgb, var(--sky) 10%, transparent); } }
-  .trade-grid b { font: 500 clamp(21px, 1.7vw, 36px)/1.2 var(--display); letter-spacing: -.03em; } .trade-grid span { color: var(--text-3); font-size: 16px; }
-  .ad-stage { display: grid; justify-items: center; gap: 14px; padding: clamp(28px, 5vw, 110px) 20px; border-radius: 44px; background: linear-gradient(200deg, #CFE4FD, #7DB6F3 60%, #3E86DF); color: #0A1430; }
-  .ad { width: min(100%, 460px); overflow: hidden; border-radius: 28px; background: #fff; color: #0A0F1C; box-shadow: 0 50px 90px -40px rgba(8,30,80,.6); transition: opacity .2s, transform .3s var(--ease); } @starting-style { .ad { opacity: 0; transform: translateY(12px); } }
-  .ad header { display: flex; align-items: center; gap: 12px; padding: 18px 20px 8px; } .ad > p { padding: 4px 20px 16px; line-height: 1.45; min-height: 5.6em; } .ad :global(.ask-av) { background: #0F4C81; color: #fff; }
-  .ad-art { height: clamp(180px, 15vw, 280px); display: flex; align-items: flex-end; padding: 22px; color: #fff; font: 600 clamp(46px, 3.6vw, 66px)/.95 var(--display); letter-spacing: -.055em; background: radial-gradient(90% 80% at 80% 0, #63B4FF, transparent 70%), linear-gradient(200deg, #1F6FCB, #082450); }
-  .ad footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 20px; background: #F1F4F8; } .ad footer span { padding: 9px 16px; border-radius: 10px; background: #DDE5EF; font-weight: 600; font-size: 15.5px; white-space: nowrap; }
-  @media (max-width: 960px) { .trade-grid { grid-template-columns: 1fr 1fr; } .trade-grid li:nth-child(2n + 1) { border-inline-start: 0; } .trade-grid li { flex-direction: column; gap: 2px; padding-inline: 12px; } .trade-grid li:nth-child(2n + 1) { padding-inline-start: 0; } .ad-stage { border-radius: 30px; padding-inline: 14px; } }
+  .trade-grid li { display: grid; align-content: start; gap: 2px; padding: 16px clamp(14px, 1.4vw, 28px); border-bottom: 1px solid var(--border); border-inline-start: 1px solid var(--border); } .trade-grid li:nth-child(4n + 1) { border-inline-start: 0; padding-inline-start: 0; }
+  .trade-grid b { font: 600 clamp(17.5px, 1.2vw, 22px)/1.35 var(--display); } .trade-grid span { color: var(--text-3); font-size: 14.5px; text-align: right; }
+  .ad-stage { display: grid; justify-items: center; gap: 14px; padding: clamp(26px, 4vw, 80px) 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-2); } .ad-stage .small { color: var(--text-3); }
+  .ad { width: min(100%, 430px); overflow: hidden; border-radius: 10px; border: 1px solid #C6CDD6; background: #fff; color: #0B0E14; } @starting-style { .ad { opacity: 0; } } .ad { transition: opacity .2s; }
+  .ad header { display: flex; align-items: center; gap: 12px; padding: 16px 18px 8px; } .ad > p { padding: 4px 18px 16px; line-height: 1.45; min-height: 5.6em; } .ask-av { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #17324F; color: #fff; font-weight: 600; }
+  .ad-art { height: clamp(170px, 13vw, 250px); display: flex; align-items: flex-end; padding: 20px; color: #fff; font: 600 clamp(36px, 2.8vw, 52px)/1 var(--display); letter-spacing: -.03em; background: #17324F; }
+  .ad footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 18px; background: #F5F6F8; } .ad footer span { padding: 8px 14px; border-radius: 6px; background: #DDE3EA; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  @media (max-width: 960px) { .trade-grid { grid-template-columns: 1fr 1fr; } .trade-grid li:nth-child(2n + 1) { border-inline-start: 0; padding-inline-start: 0; } .ad-stage { padding-inline: 14px; } }
 </style>
 <script>
   document.querySelectorAll<HTMLInputElement>('input[name=adlang]').forEach(i => i.addEventListener('change', () => document.querySelectorAll<HTMLElement>('[data-ad]').forEach(a => (a.hidden = a.dataset.ad !== i.value))))

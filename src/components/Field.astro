@@ -1,0 +1,11 @@
+---
+interface Props { seed?: number }
+const { seed = 1 } = Astro.props
+---
+<div class="field" aria-hidden="true"><canvas data-seed={seed}></canvas></div>
+<script>
+  import { field } from '../scripts/field'
+  const start = () => document.querySelectorAll<HTMLCanvasElement>('.field > canvas').forEach(field)
+  // after the text is up: the ground never delays it
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 900 }); else setTimeout(start, 200)
+</script>

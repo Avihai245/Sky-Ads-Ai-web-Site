@@ -21,9 +21,9 @@ export const GOOGLE_ABROAD: boolean = false
 
 /** Who it is for: the header's second menu, the footer and the home page. */
 export const WHO = [
-  { label: 'לבעלי עסקים', href: '/business/', icon: 'user', text: 'יש לכם עסק. השיווק עלינו.' },
-  { label: 'לסוכנויות פרסום', href: '/agencies/', icon: 'agency', text: 'עוד לקוחות ועוד שירותים, עם אותו צוות.' },
-  { label: 'לחברות', href: '/companies/', icon: 'building', text: 'מוסיפים שיווק למה שאתם כבר מוכרים.' },
+  { label: 'לבעלי עסקים', href: '/business/', icon: 'user', text: 'ניהול שיווק מלא, בלי צוות שיווק.' },
+  { label: 'לסוכנויות פרסום', href: '/agencies/', icon: 'agency', text: 'ניהול כל הלקוחות, האישורים והדוחות.' },
+  { label: 'לחברות', href: '/companies/', icon: 'building', text: 'הוספת שירותי שיווק להיצע הקיים.' },
   { label: 'לנותני שירות בארה״ב ובאירופה', href: '/services/', icon: 'globe', text: 'פרסום ותוכן בשפה ובאזור של הלקוחות.' },
 ] as const
 export const NAV = [

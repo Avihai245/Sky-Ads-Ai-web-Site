@@ -11,7 +11,7 @@ export function skyCloud(cv: HTMLCanvasElement) {
     if (!cw || !ch) return // hidden: nothing to draw
     const ctx = cv.getContext('2d')
     if (!ctx) return
-    const sc = Math.min(1.3, 560 / cw), W = cv.width = Math.round(cw * sc), H = cv.height = Math.round(ch * sc), N = W * H
+    const sc = Math.min(1.3, 740 / cw), W = cv.width = Math.round(cw * sc), H = cv.height = Math.round(ch * sc), N = W * H
     const img = ctx.createImageData(W, H), d = img.data
     const E = new Float32Array(N), NX = new Float32Array(N), NY = new Float32Array(N), NZ = new Float32Array(N), CV = new Float32Array(N)
     const u = Math.min(W / 2.95, H / 2.1), K = 5
@@ -70,11 +70,11 @@ export function skyCloud(cv: HTMLCanvasElement) {
             const l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l
             const dif = Math.max(0, nx * lx + ny * ly + nz * lz), up = .5 - .5 * ny, fres = Math.pow(1 - Math.max(0, nz), 2.6)
             const sh = Math.max(0, nx * hx + ny * hy + nz * hz), spec = Math.pow(sh, 64) * .9, soft = Math.pow(sh, 12) * .22
-            if (inner) { d[o] = 236; d[o + 1] = 244; d[o + 2] = 255; d[o + 3] = 255 * Math.min(1, .03 + .34 * fres + spec * .55) * CV[k]; continue }
+            if (inner) { d[o] = 190; d[o + 1] = 216; d[o + 2] = 255; d[o + 3] = 255 * Math.min(1, .03 + .34 * fres + spec * .55) * CV[k]; continue }
             const cau = Math.pow(Math.max(0, -(nx * lx + ny * ly)) * (1 - nz * .4), 5) * .5, edge = Math.exp(-(nz - .3) * (nz - .3) / .014) * .18
             let lt = .3 + .34 * up + .45 * dif + soft; lt = lt < 0 ? 0 : lt > 1 ? 1 : lt; lt = lt * lt * (3 - 2 * lt)
             const hi = Math.min(1, spec + cau + fres * up * .45), m = (1 - edge) * (1 - hi), a = Math.min(1, .06 + .52 * fres + hi * .82 + edge * .42) * CV[k]
-            const R = (206 + 49 * lt) * m + 255 * hi, G = (223 + 32 * lt) * m + 255 * hi, B = (246 + 9 * lt) * m + 255 * hi
+            const R = (118 + 96 * lt) * m + 255 * hi, G = (164 + 66 * lt) * m + 255 * hi, B = (246 + 9 * lt) * m + 255 * hi
             const da = d[o + 3] / 255, oa = a + da * (1 - a)
             if (oa > 0) { d[o] = (R * a + d[o] * da * (1 - a)) / oa; d[o + 1] = (G * a + d[o + 1] * da * (1 - a)) / oa; d[o + 2] = (B * a + d[o + 2] * da * (1 - a)) / oa }
             d[o + 3] = 255 * oa

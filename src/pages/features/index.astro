@@ -9,10 +9,10 @@ const crumbs = [{ name: 'יכולות', href: '/features/' }]
 const list = { '@type': 'ItemList', itemListElement: FEATURES.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.nav, url: new URL(featureHref(f), Astro.site).href })) }
 ---
 <Base title="כל היכולות של המערכת" description="שיווק אוטומטי מקצה לקצה: קמפיינים, דפי נחיתה, מודעות, סושיאל, SEO ו-GEO, לידים ודוחות. כל מה ש-Sky Ads Ai עושה בשבילכם." crumbs={crumbs} schema={[list]}>
-  <PageHero h1="מחלקת שיווק שלמה, במערכת אחת" lede="מהאסטרטגיה ועד הליד: קמפיינים, דפים, מודעות, סושיאל, SEO ו-GEO. כל חלק מכיר את האחרים, והמערכת מפעילה את כולם יחד." crumbs={crumbs} />
+  <PageHero h1="כל יכולות המערכת" lede="עשרה תחומים שעובדים על אותם נתונים: מהאסטרטגיה והקמפיין, דרך הדף והתוכן, ועד הליד והדוח." crumbs={crumbs} />
   <div class="wrap">
-    <ul class="caps panel c2">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={20} /></span><h2>{f.nav}</h2><p>{f.short}</p><Icon name="chevronLeft" /></a></li>)}</ul>
-    <div class="sec"><Shot name="campaigns" alt="רשימת קמפיינים ב-Meta וב-Google במסך אחד" sizes="(max-width: 640px) 150vw, 94vw" /></div>
+    <ul class="caps panel c2">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={20} /></span><h2>{f.nav}</h2><p>{f.short}</p><Icon name="arrowLeft" /></a></li>)}</ul>
+    <div class="sec"><Shot name="campaigns" alt="רשימת קמפיינים ב-Meta וב-Google במסך אחד" sizes="94vw" /></div>
   </div>
   <Cta />
 </Base>

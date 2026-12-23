@@ -1,10 +1,11 @@
 ---
 import Crumbs from './Crumbs.astro'
-import Sky from './Sky.astro'
-interface Props { h1: string; lede?: string; crumbs: { name: string; href: string }[]; hour?: number }
+import Field from './Field.astro'
+interface Props { h1: string; lede?: string; crumbs: { name: string; href: string }[] }
 const { h1, lede, crumbs } = Astro.props
-// every page has its own hour of the day, always the same one
-const HOURS = [0, .1, .24, .36, .58, .74]
-const { hour = HOURS[[...Astro.url.pathname].reduce((a, c) => a + c.charCodeAt(0), 0) % HOURS.length] } = Astro.props
+// the same field on every page, seen at another place in it
+const seed = ([...Astro.url.pathname].reduce((a, c) => a + c.charCodeAt(0), 0) % 40) + 1
+// "ו-GEO" stays on one line
+const say = lede?.replace(/([\u05D0-\u05EA]{1,2}-[A-Za-z]+)/g, '<span class="nb">$1</span>')
 ---
-<div class="page-hero dusk"><Sky hour={hour} horizon={-.73} sun={-.42} still /><div class="wrap"><Crumbs items={crumbs} /><h1>{h1.split(/(?<=\.) /).map((s, i) => <>{i > 0 && ' '}<span>{s}</span></>)}</h1>{lede && <p class="lede">{lede}</p>}<slot /></div></div>
+<div class="page-hero dusk"><Field seed={seed} /><div class="wrap"><Crumbs items={crumbs} /><div class="page-hero-in"><h1>{h1}</h1>{(lede || Astro.slots.has('default')) && <div>{lede && <p class="lede" set:html={say} />}<slot /></div>}</div></div></div>

@@ -11,7 +11,7 @@ import { SIGNUP_AGENCY } from '../data/site'
 import { faqSchema } from '../data/schema'
 const crumbs = [{ name: 'לחברות', href: '/companies/' }]
 const WHO = [
-  ['בוני אתרים וסטודיו לעיצוב', 'הלקוח קיבל אתר יפה ושואל איך מביאים אליו אנשים. עכשיו יש לכם תשובה.'],
+  ['בוני אתרים וסטודיו לעיצוב', 'הלקוח קיבל אתר, והשלב הבא הוא להביא אליו תנועה ופניות.'],
   ['חברות תוכנה ושירות לעסקים', 'ללקוחות שלכם חסר שיווק. הוסיפו אותו להצעה הקיימת.'],
   ['רשתות וזכיינים', 'לכל סניף קמפיין, דף ותקציב משלו. למטה, מסך אחד על כולם.'],
   ['יועצים עסקיים', 'אתם נותנים את הכיוון. המערכת מבצעת אותו בכל יום.'],
@@ -25,16 +25,16 @@ const faq = [
 ]
 ---
 <Base title="להוסיף שיווק מקצה לקצה לחברה שלכם, עם AI" description="חברות מוסיפות ללקוחות שלהן קמפיינים, דפי נחיתה, סושיאל, SEO ו-GEO שרצים אוטומטית. בלי להקים מחלקת שיווק ובלי לגייס." crumbs={crumbs} schema={[faqSchema(faq)]}>
-  <PageHero h1="הוסיפו שיווק למה שאתם מוכרים" lede="ללקוחות שלכם כבר יש אמון בכם. עכשיו אפשר להציע להם גם קמפיינים, דפי נחיתה, סושיאל, SEO ו-GEO, והמערכת היא זו שעושה את העבודה." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href="/contact/">לדבר על שיתוף פעולה</a><a class="btn btn-lg" href={SIGNUP_AGENCY}>לפתוח חשבון ולנסות</a></div></PageHero>
+  <PageHero h1="שירותי שיווק ללקוחות שלכם, בלי להקים מחלקה" lede="הוסיפו להיצע הקיים קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO. המערכת מבצעת את העבודה, והקשר, ההסכם והמחיר מול הלקוח נשארים שלכם." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href="/contact/">שיחה על שיתוף פעולה</a><a class="btn btn-lg" href={SIGNUP_AGENCY}>פתיחת חשבון</a></div></PageHero>
   <div class="wrap">
-    <Shot name="clients" alt="כל הלקוחות של החברה במסך אחד, עם מצב ותוצאות" eager sizes="(max-width: 640px) 150vw, 94vw" />
-    <section class="sec"><div class="sec-head"><h2>שירות חדש, בלי מחלקה חדשה</h2></div>
-      <Steps items={[{ h: 'פותחים לקוח', p: 'שם, כתובת אתר ותקציב.' }, { h: 'שולחים שאלון', p: 'הלקוח עונה פעם אחת, מהטלפון.' }, { h: 'המערכת בונה', p: 'אסטרטגיה, דף, מודעות וקמפיין.' }, { h: 'זה רץ', p: 'אוטומטי מלא, או באישור הלקוח.' }, { h: 'הלקוח רואה תוצאות', p: 'בלוח חי שמתעדכן לבד.' }]} /></section>
-    <section class="sec"><div class="sec-head"><h2>מי מרוויח מזה הכי הרבה</h2></div><dl class="gloss panel" style="margin:0">{WHO.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>
-    <section class="sec"><div class="proof"><strong>$300M+</strong><div><h2>לא צריך להביא את הניסיון. הוא כבר כאן.</h2><p>המערכת נבנתה אחרי יותר מ-300 מיליון דולר בהוצאות שיווק. אתם מביאים את הלקוחות ואת הקשר איתם.</p></div></div></section>
-    <section class="sec duo"><div><h2>אתם רואים את כל התמונה</h2><p class="muted">כמה לקוחות פעילים, מי צריך תשומת לב, אילו הסכמים מתחדשים וכמה זה מכניס.</p><Ticks items={['הכנסה חודשית לפי ההסכמים', 'הרשאות לכל איש צוות', 'יומן של כל פעולה']} /></div><Shot name="owner" alt="מבט על להנהלה: הכנסות, חידושים ולקוחות" /></section>
-    <section class="sec"><div class="sec-head"><h2>כל לקוח בוחר כמה להיות מעורב</h2></div><Modes /></section>
+    <Shot name="clients" alt="כל הלקוחות של החברה במסך אחד, עם מצב ותוצאות" eager sizes="94vw" />
+    <section class="sec"><div class="sec-head"><h2>איך השירות פועל</h2></div>
+      <Steps items={[{ h: 'פותחים לקוח', p: 'שם, כתובת אתר ותקציב.' }, { h: 'שולחים שאלון', p: 'הלקוח עונה פעם אחת, מהטלפון.' }, { h: 'המערכת בונה', p: 'אסטרטגיה, דף, מודעות וקמפיין.' }, { h: 'הפעלה', p: 'אוטומטי מלא, או באישור הלקוח.' }, { h: 'הלקוח רואה תוצאות', p: 'בלוח חי שמתעדכן לבד.' }]} /></section>
+    <section class="sec"><div class="sec-head"><h2>לאילו חברות זה מתאים</h2></div><dl class="gloss panel" style="margin:0">{WHO.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>
+    <section class="sec faq"><h2><span dir="ltr">$300M+</span><br />בהוצאות שיווק</h2><div><h3>הניסיון השיווקי כבר בתוך המערכת</h3><p class="lede" style="margin-top:8px">המערכת נבנתה אחרי יותר מ-300 מיליון דולר בהוצאות שיווק. אתם מביאים את הלקוחות ואת הקשר איתם.</p></div></section>
+    <section class="sec duo"><div><h2>תמונת מצב להנהלה</h2><p class="muted">כמה לקוחות פעילים, מי צריך תשומת לב, אילו הסכמים מתחדשים וכמה זה מכניס.</p><Ticks items={['הכנסה חודשית לפי ההסכמים', 'הרשאות לכל איש צוות', 'יומן של כל פעולה']} /></div><Shot name="owner" alt="מבט על להנהלה: הכנסות, חידושים ולקוחות" /></section>
+    <section class="sec"><div class="sec-head"><h2>מצב עבודה נפרד לכל לקוח</h2></div><Modes /></section>
     <div class="sec"><div class="narrow"><Faq items={faq} title="שאלות של חברות" /></div></div>
   </div>
-  <Cta title="לקוח אחד לניסיון, ואז כולם" text="בחרו לקוח שסומך עליכם, הפעילו לו את המערכת ותראו מה קורה." href="/contact/" label="לדבר איתנו" />
+  <Cta title="להוסיף שיווק להיצע של החברה" text="ספרו לנו כמה לקוחות יש לכם ומה אתם מציעים היום, ונחזור עם הצעה מסודרת." href="/contact/" label="קביעת שיחה" />
 </Base>

@@ -7,7 +7,8 @@ const { post, level = 3 } = Astro.props
 const H = `h${level}` as 'h2'
 const d = post.data
 ---
-<a class="post" href={`/blog/${post.id}/`} style={`--c:${d.tint[0]};--d:${d.tint[1]}`}>
-  <div class="post-art" aria-hidden="true"><span><Icon name={d.icon as any} size={28} /></span></div>
-  <div class="post-b"><H>{d.title}</H><p>{d.description}</p><span class="meta">{d.category}, {minutes(post.body)} דקות קריאה</span></div>
+<a class="post" href={`/blog/${post.id}/`}>
+  <span class="post-cat">{d.category}</span>
+  <H>{d.title}</H><p>{d.description}</p>
+  <span class="meta">{minutes(post.body)} דקות קריאה <Icon name="arrowLeft" size={17} /></span>
 </a>

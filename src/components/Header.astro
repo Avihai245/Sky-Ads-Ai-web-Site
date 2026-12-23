@@ -16,19 +16,19 @@ const TABS = [
 <i class="top-mark" aria-hidden="true"></i>
 <header class="top dusk clear" id="top">
   <div class="top-in">
-    <a href="/" aria-label="Sky Ads Ai, דף הבית"><Brand size={28} /></a>
+    <a href="/" aria-label="Sky Ads Ai, דף הבית"><Brand size={25} /></a>
     <nav class="top-nav" aria-label="ראשי"><ul>
       <li>
         <button class="top-link" type="button" aria-expanded="false" aria-controls="mega-can">יכולות <Icon name="chevronDown" size={15} /></button>
         <div class="mega" id="mega-can"><div class="mega-in">
-          <div><p class="mega-t">מחלקת שיווק שלמה, במערכת אחת</p><a class="go" href="/features/">כל היכולות <Icon name="arrowLeft" /></a></div>
+          <div><p class="mega-t">כל תחומי השיווק במערכת אחת</p><a class="go" href="/features/">כל היכולות <Icon name="arrowLeft" /></a></div>
           <ul class="mega-l">{FEATURES.map(f => <li><a href={featureHref(f)} aria-current={on(featureHref(f)) ? 'page' : undefined}><span class="ico"><Icon name={f.icon} size={19} /></span><b>{f.nav}</b><small>{f.short}</small></a></li>)}</ul>
         </div></div>
       </li>
       <li>
         <button class="top-link" type="button" aria-expanded="false" aria-controls="mega-who">למי זה מתאים <Icon name="chevronDown" size={15} /></button>
         <div class="mega" id="mega-who"><div class="mega-in">
-          <div><p class="mega-t">אותה מערכת, לכל מי שצריך לקוחות</p><a class="go" href="/contact/">לשאול אותנו <Icon name="arrowLeft" /></a></div>
+          <div><p class="mega-t">פתרון לכל סוג של ארגון</p><a class="go" href="/contact/">לשאול אותנו <Icon name="arrowLeft" /></a></div>
           <ul class="mega-l four">{WHO.map(w => <li><a href={w.href} aria-current={on(w.href) ? 'page' : undefined}><span class="ico"><Icon name={w.icon} size={19} /></span><b>{w.label}</b><small>{w.text}</small></a></li>)}</ul>
         </div></div>
       </li>
@@ -63,7 +63,7 @@ const TABS = [
   document.getElementById('menu-open')?.addEventListener('click', () => menu.showModal())
   document.getElementById('menu-close')?.addEventListener('click', () => menu.close())
   menu?.addEventListener('click', e => { if (e.target === menu) menu.close() })
-  // clear over the sky, solid once the page moved or a menu is open
+  // clear over the dark ground, solid once the page moved or a menu is open
   const top = document.getElementById('top')!, menus = [...top.querySelectorAll<HTMLButtonElement>('button[aria-expanded]')]
   let atTop = true, timer = 0
   const under = new Set<Element>() // the dark parts of the page that are right behind the header
@@ -87,7 +87,6 @@ const TABS = [
   document.querySelectorAll('.theme').forEach(b => b.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#02040C' : '#0B1638')
     try { localStorage.setItem('sky-site-theme', next) } catch {}
   }))
 </script>

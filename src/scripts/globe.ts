@@ -14,22 +14,22 @@ export function globe(root: HTMLElement) {
     const r = w * .46, m = w / 2, sy = Math.sin(lon), cy = Math.cos(lon), sx = Math.sin(lat), cx = Math.cos(lat)
     const at = (x: number, y: number, z: number) => { const X = x * cy - z * sy, Z = x * sy + z * cy; return [X, y * cx - Z * sx, y * sx + Z * cx] }
     c.clearRect(0, 0, w, w)
-    let g = c.createRadialGradient(m - r * .3, m - r * .5, r * .1, m, m, r); g.addColorStop(0, '#1C4C9C'); g.addColorStop(.6, '#0C2560'); g.addColorStop(1, '#081842')
+    let g = c.createRadialGradient(m - r * .3, m - r * .5, r * .1, m, m, r); g.addColorStop(0, '#1A2438'); g.addColorStop(.6, '#121927'); g.addColorStop(1, '#0C1018')
     c.fillStyle = g; c.beginPath(); c.arc(m, m, r, 0, 7); c.fill()
-    g = c.createRadialGradient(m, m, r * .97, m, m, r * 1.085); g.addColorStop(0, 'rgba(120,185,255,.55)'); g.addColorStop(1, 'rgba(120,185,255,0)')
+    g = c.createRadialGradient(m, m, r * .97, m, m, r * 1.085); g.addColorStop(0, 'rgba(120,165,255,.22)'); g.addColorStop(1, 'rgba(120,165,255,0)')
     c.fillStyle = g; c.beginPath(); c.arc(m, m, r * 1.085, 0, Math.PI * 2); c.arc(m, m, r * .995, 0, Math.PI * 2); c.fill('evenodd')
     for (let i = 0; i < dots.length; i += 3) {
       const [X, Y, Z] = at(dots[i], dots[i + 1], dots[i + 2])
       if (Z < .04) continue
-      c.globalAlpha = .2 + .75 * Z; c.fillStyle = '#CFE5FF'
+      c.globalAlpha = .2 + .75 * Z; c.fillStyle = '#8FA6CC'
       const s = r * .0082 * (.45 + .55 * Z); c.beginPath(); c.arc(m + X * r, m - Y * r, s, 0, 7); c.fill()
     }
     city.forEach((p, n) => {
       const [X, Y, Z] = at(p.x, p.y, p.z)
       if (Z < .05) return
       const x = m + X * r, y = m - Y * r, k = n === on ? 1 : .55
-      if (n === on) for (const o of [0, .5]) { const f = still ? .5 : (t / 2200 + o) % 1; c.globalAlpha = (1 - f) * .8; c.strokeStyle = '#FFC98A'; c.lineWidth = r * .006; c.beginPath(); c.arc(x, y, r * (.02 + .1 * f), 0, 7); c.stroke() }
-      c.globalAlpha = 1; c.fillStyle = n === on ? '#FFB877' : '#FFFFFF'; c.beginPath(); c.arc(x, y, r * .017 * k, 0, 7); c.fill()
+      if (n === on) for (const o of [0, .5]) { const f = still ? .5 : (t / 2200 + o) % 1; c.globalAlpha = (1 - f) * .8; c.strokeStyle = '#84AEFF'; c.lineWidth = r * .006; c.beginPath(); c.arc(x, y, r * (.02 + .1 * f), 0, 7); c.stroke() }
+      c.globalAlpha = 1; c.fillStyle = n === on ? '#5B93FF' : '#FFFFFF'; c.beginPath(); c.arc(x, y, r * .017 * k, 0, 7); c.fill()
     })
     c.globalAlpha = 1
   }

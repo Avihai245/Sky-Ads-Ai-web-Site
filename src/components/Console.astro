@@ -1,0 +1,88 @@
+---
+// The control room: the system at work, with sample data. The page carries it finished; the script only makes it run.
+import Icon from './Icon.astro'
+const COST = [98, 95, 97, 92, 94, 90, 86, 88, 83, 85, 80, 82, 78, 75, 77, 74, 76, 72, 70, 73, 69, 71, 67, 68, 66, 68, 64, 66, 63, 65]
+const GOAL = 80, LO = 50, HI = 105, ACTS: Record<number, string> = { 4: 'הוקטן תקציב של קמפיין יקר', 11: 'הושהתה מודעה בלי פניות', 19: 'הועבר תקציב לקמפיין יעיל', 25: 'עלתה מודעה חדשה' }
+const X = (i: number) => (i / (COST.length - 1)) * 100, Y = (v: number) => 100 - ((v - LO) / (HI - LO)) * 100
+const line = COST.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(2)} ${Y(v).toFixed(2)}`).join(' ')
+const DO = [
+  { icon: 'campaign', t: 'העברת ₪40 ליום לקמפיין יישור שיניים', why: 'עלות לפנייה נמוכה ב-22% מהממוצע ב-14 הימים האחרונים', b: [220, 168, 50] },
+  { icon: 'optimization', t: 'השהיית מודעה 3 בקמפיין ערכת הלבנה', why: 'הוצאה של ₪310 בלי אף פנייה', b: [220, 168, 50] },
+  { icon: 'search', t: 'תיקון כותרת ותיאור ב-3 עמודים באתר', why: 'העמודים מופיעים בחיפוש, וכמעט לא נלחצים', b: [220, 168, 50] },
+  { icon: 'image', t: 'הכנת פוסט על יישור שיניים ליום חמישי', why: 'לא עלה תוכן בנושא הזה כבר שבועיים', b: [220, 168, 50] },
+  { icon: 'campaign', t: 'הקטנת תקציב בחיפוש גוגל, מ-₪168 ל-₪128', why: 'עלות לפנייה גבוהה ב-18% מהיעד', b: [220, 128, 90] },
+] as const
+const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני 3 שעות', 'אתמול']
+const SPEND = [['השתלות, לידים פייסבוק', 220], ['יישור שיניים, חיפוש גוגל', 168], ['ערכת הלבנה, מכירות', 50]] as const
+---
+<div class="con" data-cost={COST.join()} data-acts={JSON.stringify(ACTS)} data-budgets={JSON.stringify(DO.map(d => d.b))} role="group" aria-label="הדגמה של המערכת בעבודה">
+  <div class="con-top">
+    <p><b>מרפאת שיניים סמייל</b><span>נתוני הדגמה</span></p>
+    <fieldset class="seg"><legend class="vh">מצב עבודה בהדגמה</legend><label><input type="radio" name="con-mode" value="auto" checked /><span>אוטומטי מלא</span></label><label><input type="radio" name="con-mode" value="ask" /><span>עם אישור שלי</span></label></fieldset>
+  </div>
+  <div class="con-in">
+    <div class="con-data">
+      <dl class="con-kpi">
+        <div><dt>הוצאה החודש</dt><dd>₪12,069</dd><dd class="sub">תקרה: ₪15,000</dd><dd class="meter" aria-hidden="true"><i style="width:80.5%"></i></dd></div>
+        <div><dt>פניות</dt><dd>159</dd><dd class="sub">30 הימים האחרונים</dd></div>
+        <div><dt>עלות לפנייה</dt><dd>₪76</dd><dd class="sub">יעד: ₪80</dd></div>
+      </dl>
+      <figure class="con-chart">
+        <figcaption>עלות לפנייה, לפי יום<span><i></i>החלטה של המערכת</span></figcaption>
+        <div class="plot" dir="ltr">
+          {[100, 80, 60].map(v => <span class:list={['grid', v === GOAL && 'goal']} style={`top:${Y(v)}%`}><small>₪{v}{v === GOAL && ' יעד'}</small></span>)}
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="עלות לפנייה ירדה מ-98 ל-65 שקל ב-30 ימים, בנתוני הדגמה"><path class="area" d={`${line} L100 100 L0 100Z`} /><path class="line" d={line} /></svg>
+          {Object.keys(ACTS).map(k => <i class="pt" style={`left:${X(+k)}%;top:${Y(COST[+k])}%`}></i>)}
+          <i class="cross" hidden></i><div class="tip" dir="rtl" hidden></div>
+        </div>
+        <p class="con-x" dir="ltr" aria-hidden="true"><span>לפני 30 יום</span><span>היום</span></p>
+      </figure>
+      <ul class="con-spend" aria-label="תקציב יומי לפי קמפיין">{SPEND.map(([n, v]) => <li><span>{n}</span><span class="meter" aria-hidden="true"><i style={`width:${v / 2.4}%`}></i></span><b>₪{v} ליום</b></li>)}</ul>
+    </div>
+    <div class="con-log">
+      <p class="con-h">יומן החלטות<span>כל פעולה, עם הסיבה שלה</span></p>
+      <ol>{DO.map((d, i) => <li data-i={i}><span class="con-i"><Icon name={d.icon as any} size={16} /></span><div><b>{d.t}</b><p>{d.why}</p></div><div class="con-s"><time>{WHEN[i]}</time><span class="tag ok">בוצע</span></div></li>)}</ol>
+    </div>
+  </div>
+</div>
+<script>
+  const el = document.querySelector<HTMLElement>('.con')
+  if (el) {
+    // the line answers to the pointer
+    const cost = el.dataset.cost!.split(',').map(Number), acts = JSON.parse(el.dataset.acts!), plot = el.querySelector<HTMLElement>('.plot')!, tip = plot.querySelector<HTMLElement>('.tip')!, cross = plot.querySelector<HTMLElement>('.cross')!
+    plot.addEventListener('pointermove', e => {
+      const b = plot.getBoundingClientRect(), i = Math.max(0, Math.min(cost.length - 1, Math.round((e.clientX - b.left) / b.width * (cost.length - 1)))), x = i / (cost.length - 1)
+      const ago = cost.length - 1 - i; cross.hidden = tip.hidden = false; cross.style.left = `${x * 100}%`
+      tip.innerHTML = ''; const v = document.createElement('b'), s = document.createElement('span'); v.textContent = `₪${cost[i]}`; s.textContent = `${ago ? `לפני ${ago} ימים` : 'היום'}${acts[i] ? `. ${acts[i]}` : ''}`; tip.append(v, s)
+      tip.style.left = `${x * 100}%`; tip.style.translate = x > .5 ? 'calc(-100% - 12px) 0' : '12px 0'
+    })
+    plot.addEventListener('pointerleave', () => { cross.hidden = tip.hidden = true })
+
+    // the log: one decision at a time, checked and then done. With approval it stops and waits for the press
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, list = el.querySelector('ol')!, budgets = JSON.parse(el.dataset.budgets!), when = [...list.querySelectorAll('time')].map(t => t.textContent!)
+    const bars = [...el.querySelectorAll<HTMLElement>('.con-spend li')]
+    let ask = false, seen = false, timer = 0
+    const put = (li: HTMLElement, cls: string, text: string) => { const t = li.querySelector('.tag, button')!; const n = document.createElement('span'); n.className = `tag ${cls}`; n.textContent = text; t.replaceWith(n) }
+    const done = (li: HTMLElement) => { put(li, 'ok', 'בוצע'); li.classList.remove('now'); (budgets[Number(li.dataset.i)] as number[]).forEach((v, i) => { bars[i].querySelector<HTMLElement>('i')!.style.width = `${v / 2.4}%`; bars[i].querySelector('b')!.textContent = `₪${v} ליום` }); next(3400) }
+    const judge = (li: HTMLElement) => {
+      if (!ask) return done(li)
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-primary btn-sm'; b.textContent = 'אישור'; b.setAttribute('aria-label', `אישור: ${li.querySelector('b')!.textContent}`); b.onclick = () => { done(li) }
+      li.querySelector('.tag')!.replaceWith(b)
+    }
+    const step = () => {
+      const li = list.lastElementChild as HTMLElement, h = li.offsetHeight
+      put(li, 'wait', 'בבדיקה'); li.classList.add('now'); list.prepend(li)
+      ;[...list.querySelectorAll('time')].forEach((t, i) => (t.textContent = when[i]))
+      if (!still) { [...list.children].forEach(x => x.animate([{ transform: `translateY(${-h}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.75,.2,1)' })); li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520 }) }
+      timer = window.setTimeout(() => judge(li), still ? 0 : 1500)
+    }
+    const next = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(() => { if (seen && !document.hidden) step(); else next(1200) }, ms) }
+    el.querySelectorAll<HTMLInputElement>('[name=con-mode]').forEach(r => r.addEventListener('change', () => {
+      ask = r.value === 'ask' && r.checked; clearTimeout(timer)
+      const now = list.querySelector<HTMLElement>('.now'); if (now) done(now)
+      clearTimeout(timer); if (ask || !still) next(250)
+    }))
+    new IntersectionObserver(e => { seen = e[0].isIntersecting }, { threshold: .2 }).observe(list)
+    if (!still) next(2600)
+  }
+</script>

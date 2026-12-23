@@ -1,12 +1,11 @@
 ---
 import Globe from './Globe.astro'
-import Icon from './Icon.astro'
 import { TRADES } from '../data/services'
 ---
-<section class="world dusk"><div class="wrap world-in">
-  <div><h2>נותני שירות בארה״ב ובאירופה? המערכת מדברת עם הלקוחות שלכם.</h2>
-    <p class="lede">אותו שיווק אוטומטי, מותאם למקום: המודעות, הדפים והפוסטים בשפה של הלקוחות, באזור שאתם מגיעים אליו ובמטבע שלהם.</p>
-    <ul class="trades">{TRADES.slice(0, 10).map(t => <li>{t.he}</li>)}</ul>
-    <a class="btn btn-primary btn-lg" href="/services/">שירותים בארה״ב ובאירופה</a></div>
+<section class="band dusk"><div class="wrap band-in">
+  <div><h2>פעילות בישראל, בארה״ב ובאירופה</h2>
+    <p class="lede">לכל עסק מגדירים מדינה, שפת פרסום, מטבע ואזור שירות. המודעות, הדפים והתוכן נכתבים בשפה של הלקוחות ומוצגים רק באזור שבו אתם עובדים.</p>
+    <ul class="trades" aria-label="תחומי שירות לדוגמה">{TRADES.slice(0, 10).map(t => <li>{t.he}</li>)}</ul>
+    <a class="btn btn-lg" href="/services/">לנותני שירות בארה״ב ובאירופה</a></div>
   <Globe />
 </div></section>

@@ -23,18 +23,18 @@ const tpl = f.slug === 'landing-pages' ? Object.entries(import.meta.glob<{ defau
 const TPL: Record<string, string> = { clinic: 'מרפאה', law: 'משרד עורכי דין', trattoria: 'מסעדה', fitness: 'סטודיו כושר', realestate: 'נדל"ן', salon: 'מספרה', renovation: 'שיפוצים', academy: 'קורסים' }
 ---
 <Base title={f.title} description={f.description} crumbs={crumbs} schema={[faqSchema(f.faq)]}>
-  <PageHero h1={f.h1} lede={f.lede} crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="btn btn-lg" href="#how">איך זה עובד</a></div></PageHero>
+  <PageHero h1={f.h1} lede={f.lede} crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="btn btn-lg" href="#how">איך זה פועל</a></div></PageHero>
   <div class="wrap">
     {f.shots.map((s, i) => <section class:list={['duo', i % 2 === 1 && 'flip']}>
       <div><h2>{s.h}</h2><p class="muted">{s.p}</p><Ticks items={s.ticks} /></div>
       <Shot name={s.name} alt={s.alt} phone={s.phone} eager={i === 0} />
     </section>)}
     {tpl.length > 0 && <section class="sec"><div class="sec-head"><h2>תבניות לפי תחום</h2><p class="lede">כמה מהן. הטקסט והתמונות מתחלפים לפי העסק.</p></div><div class="strip" tabindex="0" role="region" aria-label="תבניות לדפי נחיתה">{tpl.map(([k, m]) => { const n = k.split('/').pop()!.replace('.webp', ''); return <Image src={m.default} alt={`תבנית דף נחיתה: ${TPL[n]}`} widths={[400, 720]} sizes="400px" /> })}</div></section>}
-    {f.slug === 'autopilot' && <section class="sec duo" style="align-items:start"><div><h2>כמה חופש לתת לה</h2><p class="muted">בחרו רמה וראו מה היה קורה לבד ומה היה מחכה לכם. הרמה נקבעת לכל עסק בנפרד, ומחליפים אותה מתי שרוצים.</p></div><Levels /></section>}
-    <section class="sec" id="how"><div class="sec-head"><h2>איך זה עובד</h2></div><Steps items={f.steps} /></section>
-    <section class="sec"><div class="panel pad narrow"><h2 style="font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px">מה חשוב לדעת</h2><p class="muted">{f.limits}</p></div></section>
+    {f.slug === 'autopilot' && <section class="sec duo" style="align-items:start"><div><h2>רמות האוטומציה</h2><p class="muted">בחרו רמה וראו מה היה קורה לבד ומה היה מחכה לכם. הרמה נקבעת לכל עסק בנפרד, ומחליפים אותה מתי שרוצים.</p></div><Levels /></section>}
+    <section class="sec" id="how"><div class="sec-head"><h2>איך זה פועל</h2></div><Steps items={f.steps} /></section>
+    <section class="sec faq"><h2>מגבלות ומה חשוב לדעת</h2><p class="lede" style="max-width:78ch">{f.limits}</p></section>
     <div class="sec"><div class="narrow"><Faq items={f.faq} /></div></div>
-    <section class="sec"><div class="sec-head"><h2>מתחבר עם</h2></div><ul class="caps panel c3">{f.related.map(s => feature(s)).map(r => <li><a href={featureHref(r)}><span class="ico"><Icon name={r.icon} size={20} /></span><h3>{r.nav}</h3><p>{r.short}</p><Icon name="chevronLeft" /></a></li>)}</ul></section>
+    <section class="sec"><div class="sec-head"><h2>יכולות משלימות</h2></div><ul class="caps panel c3">{f.related.map(s => feature(s)).map(r => <li><a href={featureHref(r)}><span class="ico"><Icon name={r.icon} size={20} /></span><h3>{r.nav}</h3><p>{r.short}</p><Icon name="arrowLeft" /></a></li>)}</ul></section>
     <section class="sec"><div class="sec-head"><h2>לקריאה בנושא</h2></div><div class="posts">{read.map(p => <PostCard post={p} />)}</div></section>
   </div>
   <Cta />

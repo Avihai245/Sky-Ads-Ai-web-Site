@@ -1,12 +1,14 @@
 ---
 import { Image } from 'astro:assets'
 interface Props { name: string; alt: string; caption?: string; phone?: boolean; eager?: boolean; sizes?: string }
-const { name, alt, caption = 'צילום מהמערכת, עם נתוני הדגמה', phone, eager, sizes = '(max-width: 640px) 150vw, (max-width: 900px) 68vw' } = Astro.props
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.webp', { eager: true })
-const src = files[`../assets/screens/${name}.webp`]?.default
+const { name, alt, caption = 'צילום מהמערכת, עם נתוני הדגמה', phone, eager, sizes = '(max-width: 960px) 94vw, 60vw' } = Astro.props
+const full = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.webp', { eager: true })
+// the working area of the screen, cut so that it can be read (scripts/panels.mjs)
+const cut = import.meta.glob<{ default: ImageMetadata }>('../assets/panels/*.webp', { eager: true })
+const src = (cut[`../assets/panels/${name}.webp`] ?? full[`../assets/screens/${name}.webp`])?.default
 if (!src) throw new Error(`Missing screenshot ${name}`)
 ---
-<figure class:list={['shot', phone && 'shot-phone', src.width === 2160 && 'shot-full']}>
-  <div class="shot-frame"><Image src={src} alt={alt} widths={phone ? [390, 640] : [480, 800, 1200, 1700, 2160].filter(w => w <= src.width)} sizes={phone ? '(max-width: 900px) 70vw, 300px' : sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} quality={78} /></div>
+<figure class:list={['shot', phone && 'shot-phone']}>
+  <div class="shot-frame"><Image src={src} alt={alt} widths={phone ? [390, 640] : [480, 800, 1200, 1700].filter(w => w <= src.width)} sizes={phone ? '(max-width: 900px) 70vw, 280px' : sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} quality={82} /></div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

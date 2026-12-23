@@ -22,19 +22,19 @@ const faq = [
 const read = (await posts()).filter(p => ['facebook-instagram-ads-cost', 'meta-or-google-ads', 'lead-response-time'].includes(p.id))
 ---
 <Base title="שיווק אוטומטי לעסקים, בלי להבין בשיווק" description="נותנים כתובת אתר ותקציב, והמערכת עושה את כל השיווק: קמפיינים, דף נחיתה, מודעות, פוסטים ו-SEO. לא צריך להבין בפרסום." crumbs={crumbs} schema={[faqSchema(faq)]}>
-  <PageHero h1="יש לכם עסק. השיווק עלינו." lede="לא צריך להבין בקמפיינים, בגוגל או ב-SEO. עונים על שלוש שאלות, קובעים תקציב ולוחצים. המערכת בונה, מפעילה ומשפרת, ואתם עונים לפניות." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP_BUSINESS}>פתיחת חשבון לעסק</a><a class="btn btn-lg" href="/blog/facebook-instagram-ads-cost/">כמה עולה לפרסם</a></div></PageHero>
+  <PageHero h1="ניהול שיווק מלא לעסק, בלי צוות שיווק" lede="עונים על שלוש שאלות, קובעים תקציב ומפעילים. המערכת בונה את הקמפיינים, הדף והתוכן, משפרת אותם בכל יום ומרכזת את הפניות. לא נדרש ידע בפרסום." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP_BUSINESS}>פתיחת חשבון לעסק</a><a class="btn btn-lg" href="/blog/facebook-instagram-ads-cost/">כמה עולה לפרסם</a></div></PageHero>
   <div class="wrap">
-    <Shot name="business-campaigns" alt="מסך הקמפיינים של בעל עסק ב-Sky Ads Ai" eager sizes="(max-width: 640px) 150vw, 94vw" />
-    <section class="sec"><div class="sec-head"><h2>שלוש שאלות, ואז זה עובד</h2></div>
+    <Shot name="business-campaigns" alt="מסך הקמפיינים של בעל עסק ב-Sky Ads Ai" eager sizes="94vw" />
+    <section class="sec"><div class="sec-head"><h2>מהגדרת העסק ועד הפנייה הראשונה</h2></div>
       <Steps items={[{ h: 'שלוש שאלות', p: 'מה מוכרים, למי, וכמה רוצים להוציא.' }, { h: 'המערכת בונה', p: 'דף נחיתה, מודעות, קמפיינים ופוסטים.' }, { h: 'לחיצה אחת', p: 'אוטומטי מלא, או אישור שלכם לפני שעולים.' }, { h: 'פניות', p: 'שם, טלפון ומאיפה הגיעו. מתקשרים בלחיצה.' }]} /></section>
     <section class="sec">
-      <div class="duo"><div><h2>אף פנייה לא מתפספסת</h2><p class="muted">מי שהשאיר פרטים מופיע בלוח מיד עם שלב הטיפול. רואים למי חזרתם ומי עוד מחכה.</p><Ticks items={['פניות מפייסבוק, מגוגל ומהאתר', 'שיחה או WhatsApp בלחיצה', 'רואים איזו מודעה הביאה כל פנייה']} /></div><Shot name="business-leads" alt="לוח הפניות של עסק קטן לפי שלבי טיפול" /></div>
-      <div class="duo flip"><div><h2>מודעות מהצילומים שלכם</h2><p class="muted">מעלים תמונה מהטלפון, או מתארים מה רוצים. הסטודיו מוסיף לוגו, צבעים וטקסט בעברית.</p><Ticks items={['כמה גרסאות להשוואה', 'מידות לפיד, לסטורי ולריל', 'מחיר של יצירה מוצג לפני שלוחצים']} /></div><Shot name="studio" alt="יצירת מודעה בסטודיו של Sky Ads Ai" /></div>
+      <div class="duo"><div><h2>כל הפניות, עם מקור ושלב טיפול</h2><p class="muted">מי שהשאיר פרטים מופיע בלוח מיד עם שלב הטיפול. רואים למי חזרתם ומי עוד מחכה.</p><Ticks items={['פניות מפייסבוק, מגוגל ומהאתר', 'שיחה או WhatsApp בלחיצה', 'רואים איזו מודעה הביאה כל פנייה']} /></div><Shot name="business-leads" alt="לוח הפניות של עסק קטן לפי שלבי טיפול" /></div>
+      <div class="duo flip"><div><h2>מודעות לפי המותג שלכם</h2><p class="muted">מעלים תמונה מהטלפון, או מתארים מה רוצים. הסטודיו מוסיף לוגו, צבעים וטקסט בעברית.</p><Ticks items={['כמה גרסאות להשוואה', 'מידות לפיד, לסטורי ולריל', 'מחיר של יצירה מוצג לפני שלוחצים']} /></div><Shot name="studio" alt="יצירת מודעה בסטודיו של Sky Ads Ai" /></div>
     </section>
-    <section class="sec"><div class="sec-head"><h2>כמה אתם רוצים להיות מעורבים?</h2></div><Modes /></section>
-    <section class="sec"><div class="panel pad duo"><h2>אתם שולטים בכסף</h2><Ticks items={['<b>אתם בוחרים מצב.</b> אוטומטי מלא, או אישור לפני כל עלייה.', '<b>תקרה חודשית.</b> קובעים סכום שהמערכת לא עוברת.', '<b>תשלום ישיר.</b> התקציב משולם ל-Meta ול-Google, לא דרכנו.', '<b>עצירה בלחיצה.</b> אפשר להשהות קמפיין בכל רגע.']} /></div></section>
+    <section class="sec"><div class="sec-head"><h2>שני מצבי עבודה</h2></div><Modes /></section>
+    <section class="sec"><div class="panel pad duo"><h2>שליטה מלאה בתקציב</h2><Ticks items={['<b>אתם בוחרים מצב.</b> אוטומטי מלא, או אישור לפני כל עלייה.', '<b>תקרה חודשית.</b> קובעים סכום שהמערכת לא עוברת.', '<b>תשלום ישיר.</b> התקציב משולם ל-Meta ול-Google, לא דרכנו.', '<b>עצירה בלחיצה.</b> אפשר להשהות קמפיין בכל רגע.']} /></div></section>
     <div class="sec"><div class="narrow"><Faq items={faq} title="שאלות של בעלי עסקים" /></div></div>
-    <section class="sec"><div class="sec-head"><h2>לקרוא לפני הקמפיין הראשון</h2></div><div class="posts">{read.map(p => <PostCard post={p} />)}</div></section>
+    <section class="sec"><div class="sec-head"><h2>לקריאה לפני הקמפיין הראשון</h2></div><div class="posts">{read.map(p => <PostCard post={p} />)}</div></section>
   </div>
   <Cta href={SIGNUP_BUSINESS} label="פתיחת חשבון לעסק" />
 </Base>
