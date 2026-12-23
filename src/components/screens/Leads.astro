@@ -10,6 +10,6 @@ const B: { h: string; c: string; q: number; l: C[] }[] = [
 ]
 ---
 <Head icon="leads" t="לוח הלידים" p="כל פנייה עם המקור, השלב והערך שלה" on="25% יותר מהחודש הקודם" />
-<div class="s-board">{B.map((b, k) => <div class={`s-lane ${b.c}`}><p><i></i><b>{b.h}</b><span>{b.q}</span></p>
+<div class="s-board" tabindex="0">{B.map((b, k) => <div class={`s-lane ${b.c}`}><p><i></i><b>{b.h}</b><span>{b.q}</span></p>
   {b.l.map(c => <div class:list={['s-lead', c.fly && 'fly']} style={`--k:${k}`}><div><b>{c.n}</b>{c.tag && <em>{c.tag}</em>}</div><p>{c.w}</p><div class="s-meta"><span class={`s-src ${c.s === 'Meta' ? 'm' : c.s === 'Google' ? 'g' : 'w'}`}>{c.s}</span><small>{c.t}</small><strong>{c.v}</strong></div></div>)}</div>)}</div>
 <div class="s-card s-row s-leadrow"><p><b>המענה הבא מוכן</b></p><span><Icon name="whatsapp" size={14} />הודעה בלחיצה</span><span><Icon name="phone" size={14} />שיחה בלחיצה</span><p class="s-end">גוררים כרטיס לשלב הבא</p></div>

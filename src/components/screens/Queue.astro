@@ -1,0 +1,9 @@
+---
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+import Kpis from './Kpis.astro'
+const Q = [['image', 'מודעת השתלות, גרסה 3', 'מרפאת שיניים סמייל', 'אצל הלקוח', 'שעה'], ['campaign', 'תקציב לקמפיין החורף', 'שיפוצי הגליל', 'אצל הלקוח', '3 שעות'], ['calendar', 'פוסטים לשבועיים', 'סטודיו יוגה נשימה', 'אצלכם', '20 דקות'], ['globe', 'דף נחיתה חדש', 'השכרת רכב ספיד', 'אצלכם', '10 דקות']] as const
+---
+<Head icon="approvals" t="אישורים" p="מה ממתין, אצל מי וכמה זמן" on="הכול במקום אחד" />
+<Kpis items={[{ k: 'אושרו החודש', v: '184', up: '32%', note: 'מהחודש הקודם' }, { k: 'זמן אישור ממוצע', v: '2 דקות', up: 'מהיר פי 9', note: 'מאז ההתחלה' }, { k: 'אושרו מהטלפון', v: '91%', up: '18%', note: 'מהחודש הקודם' }]} />
+<div class="s-card s-queue"><p class="s-t"><b>ממתינים עכשיו</b><span class="s-yes"><Icon name="check" size={14} />לאשר את כל התוכן</span></p><ol>{Q.map(([i, t, c, w, h]) => <li><span class="s-i"><Icon name={i} size={16} /></span><div><b>{t}</b><small>{c}</small></div><span class:list={['s-src', w === 'אצלכם' ? 'm' : 'g']}>{w}</span><small>{h}</small><span class="s-ok"><Icon name="check" size={14} />אישור</span></li>)}</ol></div>

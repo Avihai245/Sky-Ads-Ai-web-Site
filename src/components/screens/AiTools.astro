@@ -1,0 +1,10 @@
+---
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+import { SITE } from '../../data/site'
+const T = [['Claude', 'נועה, בעלים', '18 פעולות החודש'], ['ChatGPT', 'עידו, מנהל קמפיינים', '11 פעולות החודש'], ['Claude Code', 'תמר, צוות', '6 פעולות החודש']]
+---
+<Head icon="robot" t="חיבור כלי AI" p="כל אחד בצוות מחבר את הכלי שלו, בהרשאות שלו" on="3 מחוברים" />
+<div class="s-card s-ask"><Icon name="integrations" size={18} /><p dir="ltr">{SITE.mcp}</p><span>העתקה</span></div>
+<div class="s-two s-even"><div class="s-card s-feed"><p class="s-t"><b>מי מחובר</b></p><ol>{T.map(([n, w, d]) => <li><span class="s-i"><Icon name="robot" size={16} /></span><div><b><bdi>{n}</bdi></b><small>{w}</small></div><small>{d}</small></li>)}</ol></div>
+<div class="s-card s-feed"><p class="s-t"><b>מה הכלי רשאי לעשות</b></p><ol>{[['check', 'לכתוב פוסטים ומודעות', 'מחכים לאישור'], ['reports', 'לקרוא תוצאות ולידים', 'מיד'], ['lock', 'להוציא כסף או לפרסם', 'רק אחרי לחיצה שלכם']].map(([i, t, p]) => <li><span class="s-i"><Icon name={i as any} size={16} /></span><div><b>{t}</b><small>{p}</small></div></li>)}</ol></div></div>

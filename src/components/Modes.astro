@@ -13,5 +13,5 @@ const kind = (v: string) => (v.startsWith('אוטומטית') || v === 'המער
 ---
 <div class="table-x modes" tabindex="0" role="region" aria-label="השוואה בין מצבי העבודה"><table class="table">
   <thead><tr><th scope="col">פעולה</th><th scope="col"><b>אוטומטי מלא</b><small>קובעים תקרה חודשית פעם אחת, ומקבלים סיכום</small></th><th scope="col"><b>אוטומטי עם אישור שלי</b><small>הכול מגיע מוכן, ואתם מאשרים מהטלפון</small></th></tr></thead>
-  <tbody>{ROWS.map(([a, ...v]) => <tr><th scope="row">{a}</th>{v.map(x => <td><span class:list={['who-does', kind(x)]}>{x}</span></td>)}</tr>)}</tbody>
+  <tbody>{ROWS.map(([a, ...v]) => <tr><th scope="row">{a}</th>{v.map((x, i) => <td data-label={i ? 'עם אישור שלי' : 'אוטומטי מלא'}><span class:list={['who-does', kind(x)]}>{x}</span></td>)}</tr>)}</tbody>
 </table></div>

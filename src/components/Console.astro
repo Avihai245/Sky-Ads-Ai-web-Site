@@ -14,9 +14,10 @@ const DO = [
   { icon: 'calendar', t: 'ברכת חנוכה עלתה לאינסטגרם ולפייסבוק', why: 'נוצרה לבד, עם הלוגו והצבעים של העסק' },
   { icon: 'globe', t: 'גרסה חדשה לדף הנחיתה', why: 'ממירה 9.4% מהכניסות, במקום 6.1%' },
 ] as const
+const T = { sum: '₪{v} הכנסות', ago: 'לפני {n} שבועות', one: 'לפני שבוע', two: 'לפני שבועיים', now: 'היום', done: 'בוצע', ok: 'אישור', check: 'בבדיקה' }
 const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני 3 שעות', 'אתמול']
 ---
-<div class="con" data-rev={REV.join()} data-acts={JSON.stringify(ACTS)} role="group" aria-label="הדגמה של המערכת בעבודה">
+<div class="con" data-rev={REV.join()} data-acts={JSON.stringify(ACTS)} data-t={JSON.stringify(T)} role="group" aria-label="הדגמה של המערכת בעבודה">
   <div class="con-top">
     <p><b>מרפאת שיניים סמייל</b><span>{DEMO}</span></p>
     <fieldset class="seg"><legend class="vh">מצב עבודה בהדגמה</legend><label><input type="radio" name="con-mode" value="auto" checked /><span>אוטומטי מלא</span></label><label><input type="radio" name="con-mode" value="ask" /><span>עם אישור שלי</span></label></fieldset>
@@ -46,11 +47,11 @@ const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני
   const el = document.querySelector<HTMLElement>('.con')
   if (el) {
     // the line answers to the pointer
-    const rev = el.dataset.rev!.split(',').map(Number), acts = JSON.parse(el.dataset.acts!), plot = el.querySelector<HTMLElement>('.plot')!, tip = plot.querySelector<HTMLElement>('.tip')!, cross = plot.querySelector<HTMLElement>('.cross')!
+    const rev = el.dataset.rev!.split(',').map(Number), acts = JSON.parse(el.dataset.acts!), T = JSON.parse(el.dataset.t!) as Record<string, string>, plot = el.querySelector<HTMLElement>('.plot')!, tip = plot.querySelector<HTMLElement>('.tip')!, cross = plot.querySelector<HTMLElement>('.cross')!
     plot.addEventListener('pointermove', e => {
       const b = plot.getBoundingClientRect(), i = Math.max(0, Math.min(rev.length - 1, Math.round((e.clientX - b.left) / b.width * (rev.length - 1)))), x = i / (rev.length - 1)
       const ago = rev.length - 1 - i; cross.hidden = tip.hidden = false; cross.style.left = `${x * 100}%`
-      tip.innerHTML = ''; const v = document.createElement('b'), s = document.createElement('span'); v.textContent = `₪${Math.round(rev[i] * 1000).toLocaleString('en-US')} הכנסות`; s.textContent = `${ago ? `לפני ${ago} שבועות` : 'היום'}${acts[i] ? `. ${acts[i]}` : ''}`; tip.append(v, s)
+      tip.innerHTML = ''; const v = document.createElement('b'), s = document.createElement('span'); v.textContent = T.sum.replace('{v}', Math.round(rev[i] * 1000).toLocaleString(document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US')); s.textContent = `${ago > 2 ? T.ago.replace('{n}', String(ago)) : [T.now, T.one, T.two][ago]}${acts[i] ? `. ${acts[i]}` : ''}`; tip.append(v, s)
       tip.style.left = `${x * 100}%`; tip.style.translate = x > .5 ? 'calc(-100% - 12px) 0' : '12px 0'
     })
     plot.addEventListener('pointerleave', () => { cross.hidden = tip.hidden = true })
@@ -59,15 +60,15 @@ const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches, list = el.querySelector('ol')!, when = [...list.querySelectorAll('time')].map(t => t.textContent!)
     let ask = false, seen = false, timer = 0
     const put = (li: HTMLElement, cls: string, text: string) => { const t = li.querySelector('.tag, button')!; const n = document.createElement('span'); n.className = `tag ${cls}`; n.textContent = text; t.replaceWith(n) }
-    const done = (li: HTMLElement) => { put(li, 'ok', 'בוצע'); li.classList.remove('now'); next(3400) }
+    const done = (li: HTMLElement) => { put(li, 'ok', T.done); li.classList.remove('now'); next(3400) }
     const judge = (li: HTMLElement) => {
       if (!ask) return done(li)
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-primary btn-sm'; b.textContent = 'אישור'; b.setAttribute('aria-label', `אישור: ${li.querySelector('b')!.textContent}`); b.onclick = () => { done(li) }
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-primary btn-sm'; b.textContent = T.ok; b.setAttribute('aria-label', `${T.ok}: ${li.querySelector('b')!.textContent}`); b.onclick = () => { done(li) }
       li.querySelector('.tag')!.replaceWith(b)
     }
     const step = () => {
       const li = list.lastElementChild as HTMLElement, h = (list.firstElementChild as HTMLElement).offsetHeight
-      put(li, 'wait', 'בבדיקה'); li.classList.add('now'); list.prepend(li)
+      put(li, 'wait', T.check); li.classList.add('now'); list.prepend(li)
       ;[...list.querySelectorAll('time')].forEach((t, i) => (t.textContent = when[i]))
       if (!still) { [...list.children].forEach(x => x.animate([{ transform: `translateY(${-h}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.75,.2,1)' })); li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520 }) }
       timer = window.setTimeout(() => judge(li), still ? 0 : 1500)

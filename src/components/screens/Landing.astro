@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets'
 import Head from './Head.astro'
 import Kpis from './Kpis.astro'
-import page from '../../assets/templates/dental.webp'
+import Icon from '../Icon.astro'
+import doctor from '../../assets/posts/doctor.webp'
 ---
 <Head icon="globe" t="דף נחיתה" p="נבנה לפי העסק, ומחובר לקמפיין וללידים" on="באוויר" />
 <Kpis items={[
@@ -10,4 +11,4 @@ import page from '../../assets/templates/dental.webp'
   { k: 'לידים מהדף', v: '640', up: '25%', note: 'מהחודש הקודם' },
   { k: 'זמן טעינה', v: '0.9 שנ׳', up: 'מהיר', note: 'גם בנייד' },
 ]} />
-<div class="s-web"><p dir="ltr"><i></i><i></i><i></i><span>smile-clinic.example</span></p><Image src={page} alt="דף נחיתה של מרפאת שיניים, מתבנית של המערכת" width={720} loading="lazy" /></div>
+<div class="s-web"><p dir="ltr"><i></i><i></i><i></i><span>smile-clinic.example</span></p><div class="s-page"><div><span class="s-logo">סמייל</span><b>השתלת שיניים ביום אחד, בלי לפחד</b><span>בדיקה, צילום ותוכנית טיפול בפגישה אחת. מחיר ברור לפני שמתחילים.</span><i>{['רופאה מומחית', 'חניה בחינם', 'פתוח גם בשישי'].map(t => <u><Icon name="check" size={13} />{t}</u>)}</i></div><div class="s-form"><b>קובעים בדיקה</b><u>שם</u><u>טלפון</u><strong>חזרו אליי היום</strong></div><Image src={doctor} alt="" data-decor width={420} loading="lazy" /></div></div>

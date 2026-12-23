@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets'
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+import doctor from '../../assets/posts/doctor.webp'
+import tools from '../../assets/posts/tools.webp'
+const F = [{ i: doctor, t: 'הצוות שלנו', k: 'צולם אצלכם' }, { c: 1, t: 'השתלות ביום אחד', k: 'נוצר ב-AI' }, { i: tools, t: 'בדיקה מקרוב', k: 'סרטון, 15 שניות', v: 1 }, { c: 2, t: 'יישור שקוף', k: 'נוצר ב-AI' }, { c: 3, t: 'ערכת הלבנה', k: 'נוצר ב-AI' }, { i: doctor, t: 'שאלות לרופאה', k: 'סרטון, 30 שניות', v: 1 }, { c: 1, t: 'טיפול בלי לחץ', k: 'נשלח מהלקוח' }, { i: tools, t: 'הטכנולוגיה שלנו', k: 'צולם אצלכם' }]
+---
+<Head icon="image" t="ספריית הקבצים" p="כל התמונות, הסרטונים והמודעות של העסק" on="48 קבצים" />
+<div class="s-card s-row"><p><b>הכול</b></p><span>תמונות 31</span><span>סרטונים 9</span><span>לוגו 3</span><span>מסמכים 5</span><p class="s-end">חיפוש לפי שם</p></div>
+<div class="s-lib">{F.map(f => <div><div class:list={['s-post', f.i ? 'photo' : 'text', f.c && `c${f.c}`]}>{f.i && <Image src={f.i} alt="" data-decor width={300} loading="lazy" />}{f.v && <i class="s-play"><Icon name="play" size={12} /></i>}<b>{f.t}</b></div><small>{f.k}</small></div>)}</div>

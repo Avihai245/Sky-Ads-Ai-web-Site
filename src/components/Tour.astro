@@ -36,7 +36,7 @@ const T: [string, string, string, string][] = all ? FEATURES.map(f => [f.slug, f
     new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); t.querySelectorAll('img').forEach(i => (i.loading = 'eager')) } }, { rootMargin: '300px' }).observe(t)
     tabs.forEach((b, i) => {
       b.addEventListener('click', () => { pick(i); show() })
-      b.addEventListener('keydown', e => { const d = ({ ArrowDown: 1, ArrowLeft: 1, ArrowUp: -1, ArrowRight: -1 } as Record<string, number>)[e.key]; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true) } })
+      b.addEventListener('keydown', e => { const side = document.documentElement.dir === 'rtl' ? 1 : -1, d = ({ ArrowDown: 1, ArrowLeft: side, ArrowUp: -1, ArrowRight: -side } as Record<string, number>)[e.key]; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true) } })
     })
   })
 </script>

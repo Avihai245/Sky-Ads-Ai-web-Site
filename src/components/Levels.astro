@@ -5,20 +5,21 @@ const LEVELS = [
   { id: 'full', name: 'מלא', say: 'המערכת פועלת לבד עד התקרה החודשית שאישרתם. תמונה חדשה שה-AI יצר עדיין עוברת דרככם.', acts: [1, 1, 1, 0] },
 ]
 const ACTS = ['השהיית מודעה שמוציאה כסף בלי פניות', 'הורדה קטנה בתקציב של קמפיין יקר', 'העברת תקציב לקמפיין שמביא פניות', 'העלאת תמונה חדשה שה-AI יצר']
+const SAY = ['מחכה לאישור', 'מתבצע לבד']
 ---
-<div class="levels" data-levels={JSON.stringify(LEVELS)}>
+<div class="levels" data-levels={JSON.stringify(LEVELS)} data-say={JSON.stringify(SAY)}>
   <fieldset class="seg" style="border:0;margin:0"><legend class="vh">כמה המערכת עושה לבד</legend>{LEVELS.map((l, i) => <label><input type="radio" name="level" value={l.id} checked={i === 2} /><span>{l.name}</span></label>)}</fieldset>
   <p class="muted" style="margin-top:14px;min-height:3.3em" aria-live="polite">{LEVELS[2].say}</p>
-  <ul class="acts panel">{ACTS.map((a, i) => <li><span>{a}</span><span class={`tag ${LEVELS[2].acts[i] ? 'ok' : 'wait'}`}>{LEVELS[2].acts[i] ? 'מתבצע לבד' : 'מחכה לאישור'}</span></li>)}</ul>
+  <ul class="acts panel">{ACTS.map((a, i) => <li><span>{a}</span><span class={`tag ${LEVELS[2].acts[i] ? 'ok' : 'wait'}`}>{SAY[LEVELS[2].acts[i]]}</span></li>)}</ul>
 </div>
 <style>.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }</style>
 <script>
   document.querySelectorAll<HTMLElement>('.levels').forEach(el => {
-    const levels = JSON.parse(el.dataset.levels!)
+    const levels = JSON.parse(el.dataset.levels!), say = JSON.parse(el.dataset.say!)
     el.addEventListener('change', e => {
       const l = levels.find((x: any) => x.id === (e.target as HTMLInputElement).value)
       el.querySelector('p')!.textContent = l.say
-      el.querySelectorAll('.tag').forEach((t, i) => { t.textContent = l.acts[i] ? 'מתבצע לבד' : 'מחכה לאישור'; t.className = `tag ${l.acts[i] ? 'ok' : 'wait'}` })
+      el.querySelectorAll('.tag').forEach((t, i) => { t.textContent = say[l.acts[i]]; t.className = `tag ${l.acts[i] ? 'ok' : 'wait'}` })
     })
   })
 </script>

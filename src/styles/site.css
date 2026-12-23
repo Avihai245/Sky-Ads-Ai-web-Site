@@ -166,7 +166,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .duo { display: grid; grid-template-columns: minmax(0, .56fr) minmax(0, 1fr); gap: clamp(28px, 4.4vw, 100px); align-items: center; }
 .duo.flip { grid-template-columns: minmax(0, 1fr) minmax(0, .56fr); }
 /* a picture is as wide as its height allows, so the text and the whole picture are on the screen together */
-@media (min-width: 961px) { .duo:has(> .shot:not(.shot-phone)) { grid-template-columns: minmax(0, 1fr) auto; } .duo.flip:has(> .shot:not(.shot-phone)) { grid-template-columns: auto minmax(0, 1fr); } .duo > .shot:not(.shot-phone) { width: min(58vw, calc((var(--free) - 34px) * var(--ar))); } .duo > .shot-phone { width: min(280px, calc((var(--free) - 34px) * var(--ar))); } }
+@media (min-width: 961px) { .duo:has(> .shot) { grid-template-columns: minmax(0, 1fr) auto; } .duo.flip:has(> .shot) { grid-template-columns: auto minmax(0, 1fr); } .duo > .shot { width: min(58vw, calc((var(--free) - 34px) * var(--ar))); } .duo > .shot-phone { width: min(280px, calc((var(--free) - 34px) * var(--ar))); } }
 .duo.flip > :first-child { order: 2; }
 .duo + .duo { margin-top: var(--gap); }
 .duo h2 { margin-bottom: 14px; font-size: clamp(25px, 2.1vw, 42px); }
@@ -186,10 +186,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .shot-frame { border-radius: var(--r); border: 1px solid var(--border-strong); overflow: hidden; background: #EEF1F6; }
 .shot img { width: 100%; }
 .shot figcaption { margin-top: 10px; font-size: 13.5px; color: var(--text-3); }
-.shot-phone { width: min(280px, 74%); margin-inline: auto; }
-.shot-phone .shot-frame { padding: 7px; border-radius: 34px; background: #0B0E14; border-color: #384254; }
-.shot-phone img { border-radius: 27px; }
-.shot-phone figcaption { text-align: center; }
 .page-hero + .wrap > .shot:first-child { margin-top: 0; }
 
 /* the product, area by area */
@@ -424,8 +420,6 @@ main:has(> .cta-band:last-of-type) + .foot { margin-top: 0; border-top: 1px soli
   .posts, .three, .cells, .cells.c4 { grid-template-columns: 1fr; } .post:nth-child(n), .posts-all > .post:nth-child(n), .cells:not(.c4) > :nth-child(n), .cells.c4 > :nth-child(n) { border-inline-start: 0; padding-inline: 0; }
   .cells:not(.c4) > :nth-child(n), .cells.c4 > :nth-child(n) { padding-block: 18px; } .field canvas.up { opacity: .55; }
   /* a screenshot keeps its size, so it can be read, and slides sideways. A drawn screen fits by itself */
-  .shot:not(.shot-phone, .shot-live) .shot-frame { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .shot:not(.shot-phone) .shot-frame > img { width: 640px; max-width: none; height: auto; }
-  .shot:not(.shot-phone, .shot-live) figcaption::after { content: " · אפשר להזיז לצדדים"; }
   .con-log li:nth-child(n+4) { display: none; } .con-log li:nth-child(3) { border-bottom: 0; }
   .gloss > div { grid-template-columns: 1fr; gap: 6px; padding: 16px 18px; }
   .con { margin-inline: -8px; } .con-top { flex-direction: column; align-items: stretch; padding: 12px 14px; } .con-top p { justify-content: space-between; } .seg { display: flex; } .seg label { flex: 1; } .seg span { padding: 0 10px; } .con-kpi { grid-template-columns: 1fr 1fr; } .con-kpi > div { padding: 14px; } .con-kpi > div:nth-child(odd) { border: 0; } .con-kpi > div:nth-child(n+3) { border-top: 1px solid var(--border); } .con-kpi .s-up small { width: 100%; }
@@ -435,7 +429,7 @@ main:has(> .cta-band:last-of-type) + .foot { margin-top: 0; border-top: 1px soli
   .flow li { grid-template-columns: 1fr; } .lanes .three > div { padding: 0; border: 0; } .lanes .three { gap: 26px; }
   .prose { font-size: 17px; } .prose th, .prose td { min-width: 88px; padding-inline: 8px; } .acts li { padding-inline: 14px; }
   /* the comparison as cards: every line with its two answers */
-  .modes thead { position: absolute; clip-path: inset(50%); } .modes tbody tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); } .modes tbody tr:last-child { border: 0; } .modes tbody th { grid-column: 1 / -1; padding: 14px 14px 4px; border: 0; font-weight: 600; } .modes tbody td { padding: 4px 14px 14px; border: 0; font-size: 15px; } .modes tbody td + td { border: 0; } .modes tbody td::before { display: block; font-size: 13.5px; color: var(--text-3); content: "אוטומטי מלא"; } .modes tbody td + td::before { content: "עם אישור שלי"; } .who-does { gap: 7px; align-items: baseline; }
+  .modes thead { position: absolute; clip-path: inset(50%); } .modes tbody tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); } .modes tbody tr:last-child { border: 0; } .modes tbody th { grid-column: 1 / -1; padding: 14px 14px 4px; border: 0; font-weight: 600; } .modes tbody td { padding: 4px 14px 14px; border: 0; font-size: 15px; } .modes tbody td + td { border: 0; } .modes tbody td::before { display: block; font-size: 13.5px; color: var(--text-3); content: attr(data-label); } .who-does { gap: 7px; align-items: baseline; }
   .addr { flex-direction: column; } .addr input { min-height: 44px; text-align: center; } .codebox { flex-direction: column; align-items: stretch; } .bare span { white-space: nowrap; }
 }
 @media (max-width: 380px) { .top .theme { display: none; } .top .btn { padding-inline: 12px; font-size: 14.5px; } }

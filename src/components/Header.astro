@@ -1,6 +1,7 @@
 ---
 import Brand from './Brand.astro'
 import Icon from './Icon.astro'
+import Lang from './Lang.astro'
 import { NAV, WHO, LOGIN, SIGNUP } from '../data/site'
 import { FEATURES, featureHref } from '../data/features'
 const path = Astro.url.pathname
@@ -35,6 +36,7 @@ const TABS = [
       {NAV.map(n => <li><a class="top-link" href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
     </ul></nav>
     <div class="top-end">
+      <div class="lang"><button class="icon-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="שפת האתר"><Icon name="globe" size={18} /><span data-code translate="no" aria-hidden="true">HE</span></button><div class="lang-m" id="lang-list"><Lang /></div></div>
       <button class="icon-btn theme" type="button" aria-label="מעבר בין מצב בהיר לכהה"><Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" /></button>
       <a class="btn btn-ghost top-login" href={LOGIN}>התחברות</a>
       <a class="btn btn-primary" href={SIGNUP}>פתיחת חשבון</a>
@@ -55,6 +57,8 @@ const TABS = [
     <div class="sheet-grid">{FEATURES.map(f => <a href={featureHref(f)}><Icon name={f.icon} size={16} />{f.nav}</a>)}</div>
     <p class="sheet-t">עוד</p>
     <div class="sheet-grid"><a href="/integrations/">חיבורים</a><a href="/security/">אבטחה</a><a href="/faq/">שאלות נפוצות</a><a href="/glossary/">מילון מושגים</a><a href="/about/">אודות</a><a href="/contact/">יצירת קשר</a></div>
+    <p class="sheet-t">שפת האתר</p>
+    <div class="sheet-grid"><Lang /></div>
   </nav>
   <div class="sheet-foot"><a class="btn" href={LOGIN}>התחברות</a><a class="btn btn-primary" href={SIGNUP}>פתיחת חשבון</a></div>
 </dialog>

@@ -5,6 +5,7 @@ import { SITE, SIGNUP, LOGIN } from '../data/site'
 const crumbs = [{ name: 'יצירת קשר', href: '/contact/' }]
 // Set PUBLIC_LEAD_ENDPOINT to post the form as JSON. Without it the form opens a ready e-mail.
 const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || ''
+const T = { name: 'שם', email: 'אימייל', phone: 'טלפון', none: 'לא נמסר', kind: 'מי אנחנו', subject: 'פנייה מהאתר', opened: 'פתחנו הודעה מוכנה בתוכנת המייל שלכם. נשאר ללחוץ על שליחה. לא נפתח? כתבו אל {mail}', sending: 'שולח...', sent: 'ההודעה נשלחה. נחזור אליכם.', failed: 'ההודעה לא נשלחה. נסו שוב, או כתבו אל {mail}' }
 const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).href, about: { '@id': new URL('/#org', Astro.site).href } }
 ---
 <Base title="יצירת קשר והצעת מחיר" description="שאלה על Sky Ads Ai, הצעת מחיר לעסק או לסוכנות, או עזרה בחשבון קיים. כתבו לנו ונחזור אליכם." crumbs={crumbs} schema={[page]}>
@@ -17,7 +18,7 @@ const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).hre
       <p class="muted" style="margin-top:14px">רוצים להתחיל לבד? <a class="link" href={SIGNUP}>פתחו חשבון חינם</a>.</p>
       <p class="muted" style="margin-top:14px">תשובות מהירות נמצאות ב<a class="link" href="/faq/">שאלות הנפוצות</a>.</p>
     </div>
-    <form class="panel pad form" id="contact" data-endpoint={endpoint} data-mail={SITE.email}>
+    <form class="panel pad form" id="contact" data-endpoint={endpoint} data-mail={SITE.email} data-t={JSON.stringify(T)}>
       <label>שם<input name="name" autocomplete="name" required maxlength="80" /></label>
       <label>אימייל<input name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr" /></label>
       <label>טלפון (לא חובה)<input name="phone" type="tel" autocomplete="tel" maxlength="20" dir="ltr" /></label>
@@ -37,18 +38,18 @@ const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).hre
     const d = Object.fromEntries(new FormData(form)) as Record<string, string>
     if (d.website) return
     delete d.website
-    const { endpoint, mail } = form.dataset
+    const { endpoint, mail } = form.dataset, T = JSON.parse(form.dataset.t!), lang = document.documentElement.lang
     if (!endpoint) {
-      const body = `שם: ${d.name}\nאימייל: ${d.email}\nטלפון: ${d.phone || 'לא נמסר'}\nמי אנחנו: ${d.kind}\n\n${d.message}`
-      location.href = `mailto:${mail}?subject=${encodeURIComponent('פנייה מהאתר: ' + d.kind)}&body=${encodeURIComponent(body)}`
-      state.textContent = `פתחנו הודעה מוכנה בתוכנת המייל שלכם. נשאר ללחוץ על שליחה. לא נפתח? כתבו אל ${mail}`
+      const body = `${T.name}: ${d.name}\n${T.email}: ${d.email}\n${T.phone}: ${d.phone || T.none}\n${T.kind}: ${d.kind}\n\n${d.message}`
+      location.href = `mailto:${mail}?subject=${encodeURIComponent(`${T.subject}: ${d.kind}`)}&body=${encodeURIComponent(body)}`
+      state.textContent = T.opened.replace('{mail}', mail)
       return
     }
-    const b = form.querySelector('button')!; b.disabled = true; state.textContent = 'שולח...'
+    const b = form.querySelector('button')!; b.disabled = true; state.textContent = T.sending
     try {
-      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, source: 'website' }) })
+      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, source: 'website', lang }) })
       if (!r.ok) throw new Error(String(r.status))
-      form.reset(); state.textContent = 'ההודעה נשלחה. נחזור אליכם.'
-    } catch { state.textContent = `ההודעה לא נשלחה. נסו שוב, או כתבו אל ${mail}` } finally { b.disabled = false }
+      form.reset(); state.textContent = T.sent
+    } catch { state.textContent = T.failed.replace('{mail}', mail) } finally { b.disabled = false }
   })
 </script>

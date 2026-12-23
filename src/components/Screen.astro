@@ -13,9 +13,16 @@ import Approve from './screens/Approve.astro'
 import Mcp from './screens/Mcp.astro'
 import Agency from './screens/Agency.astro'
 import Clients from './screens/Clients.astro'
+import NewCampaign from './screens/NewCampaign.astro'
+import Library from './screens/Library.astro'
+import Board from './screens/Board.astro'
+import Connect from './screens/Connect.astro'
+import Queue from './screens/Queue.astro'
+import Portal from './screens/Portal.astro'
+import AiTools from './screens/AiTools.astro'
 import type { ScreenName } from '../data/screens'
 interface Props { name: ScreenName; label: string }
 const { name, label } = Astro.props
-const S = { campaigns: Campaigns, autopilot: Autopilot, organic: Organic, social: Social, leads: Leads, reports: Reports, studio: Studio, landing: Landing, approve: Approve, mcp: Mcp, agency: Agency, clients: Clients }[name]
+const S = { campaigns: Campaigns, autopilot: Autopilot, organic: Organic, social: Social, leads: Leads, reports: Reports, studio: Studio, landing: Landing, approve: Approve, mcp: Mcp, agency: Agency, clients: Clients, newcampaign: NewCampaign, library: Library, board: Board, connect: Connect, queue: Queue, portal: Portal, aitools: AiTools }[name]
 ---
 <div class="scr-box"><div class={`scr scr-${name}`} role="group" aria-label={label}><S /></div></div>

@@ -27,7 +27,7 @@ const TPL: Record<string, string> = { clinic: 'מרפאה', law: 'משרד עו�
   <div class="wrap">
     {f.shots.map((s, i) => <section class:list={['duo', i % 2 === 1 && 'flip']}>
       <div><h2>{s.h}</h2><p class="muted">{s.p}</p><Ticks items={s.ticks} /></div>
-      <Shot name={s.name} alt={s.alt} phone={s.phone} eager={i === 0} />
+      <Shot name={s.name} alt={s.alt} />
     </section>)}
     {tpl.length > 0 && <section class="sec"><div class="sec-head"><h2>תבניות לפי תחום</h2><p class="lede">כמה מהן. הטקסט והתמונות מתחלפים לפי העסק.</p></div><div class="strip" tabindex="0" role="region" aria-label="תבניות לדפי נחיתה">{tpl.map(([k, m]) => { const n = k.split('/').pop()!.replace('.webp', ''); return <Image src={m.default} alt={`תבנית דף נחיתה: ${TPL[n]}`} widths={[400, 720]} sizes="400px" /> })}</div></section>}
     {f.slug === 'autopilot' && <section class="sec duo" style="align-items:start"><div><h2>רמות האוטומציה</h2><p class="muted">בחרו רמה וראו מה היה קורה לבד ומה היה מחכה לכם. הרמה נקבעת לכל עסק בנפרד, ומחליפים אותה מתי שרוצים.</p></div><Levels /></section>}

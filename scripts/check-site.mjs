@@ -4,14 +4,21 @@ import { join } from 'node:path'
 const bad = [], D = 'dist', files = readdirSync(D, { recursive: true }).filter(f => f.endsWith('.html'))
 const html = new Map(files.map(f => [f, readFileSync(join(D, f), 'utf8')]))
 const seen = { title: new Map(), desc: new Map() }
+const LANG = /^(en|es|pt|ar)\//, HEBREW = /[\u05d0-\u05ea]/
 const un = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
 for (const [f, h] of html) {
   const say = m => bad.push(`${f}: ${m}`), one = (re) => un(h.match(re)?.[1] ?? '')
-  const title = one(/<title>(.*?)<\/title>/), desc = one(/<meta name="description" content="(.*?)"/), is404 = f.startsWith('404')
+  const title = one(/<title>(.*?)<\/title>/), desc = one(/<meta name="description" content="(.*?)"/), is404 = f.endsWith('404.html'), lang = f.match(LANG)?.[1]
   if (title.length < 15 || title.length > 70) say(`title ${title.length}: ${title}`)
   if (!is404 && (desc.length < 70 || desc.length > 165)) say(`description ${desc.length}`)
   for (const [k, v] of [['title', title], ['desc', desc]]) { if (seen[k].has(v)) say(`same ${k} as ${seen[k].get(v)}`); seen[k].set(v, f) }
   if ((h.match(/<h1[\s>]/g) ?? []).length !== 1) say('needs exactly one h1')
+  if (lang) {
+    const rest = h.replace(/<(\w+)[^>]*\stranslate="no"[^>]*>[\s\S]*?<\/\1>/g, '').replace(/"alternateName":\[[^\]]*\]/g, ''), left = rest.match(/[^<>"]*[\u05d0-\u05ea][^<>"]*/g)
+    if (left) say(`${left.length} texts still in Hebrew, for example: ${left[0].trim().slice(0, 70)}`)
+    if (!h.includes(`<html lang="${lang}`)) say('wrong lang')
+  }
+  for (const [, u] of h.matchAll(/hreflang="[^"]+" href="https?:\/\/[^/]+(\/[^"]*)"/g)) if (!existsSync(join(D, u, 'index.html'))) say(`hreflang to a missing page ${u}`)
   const levels = [...h.replace(/<dialog[\s\S]*?<\/dialog>/g, '').matchAll(/<h([1-6])[\s>]/g)].map(m => +m[1])
   levels.forEach((l, i) => { if (i && l > levels[i - 1] + 1) say(`heading jumps h${levels[i - 1]} to h${l}`) })
   if (!is404 && !h.includes('rel="canonical"')) say('no canonical')
@@ -36,5 +43,7 @@ for (const f of readdirSync('src/content/blog')) {
   for (let i = 1; i <= src; i++) if (!cited.has(i)) bad.push(`${f}: source ${i} is never cited`)
   for (const c of cited) if (c > src) bad.push(`${f}: cites missing source ${c}`)
 }
+for (const l of ['en', 'es', 'pt', 'ar']) for (const x of ['llms.txt', 'rss.xml']) { const p = join(D, l, x); if (!existsSync(p)) bad.push(`missing ${l}/${x}`); else if (HEBREW.test(readFileSync(p, 'utf8'))) bad.push(`${l}/${x}: still in Hebrew`) }
+if (bad.some(b => b.includes('in Hebrew'))) bad.push('The missing sentences are listed in .astro/i18n-missing.json. Add them to src/i18n/<language>.json')
 for (const x of ['robots.txt', 'llms.txt', 'rss.xml', 'sitemap-index.xml']) if (!existsSync(join(D, x))) bad.push(`missing ${x}`)
 console.log(`\n${files.length} pages`); if (bad.length) { console.error(bad.join('\n')); process.exit(1) } console.log('All checks passed')

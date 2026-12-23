@@ -14,6 +14,7 @@ import { posts } from '../data/posts'
 import { WHO, TOOLS, CAN, HOW, DEMO, LANES, SAFE, MCP_FAQ } from '../data/mcp'
 const crumbs = [{ name: 'חיבור MCP', href: '/mcp/' }]
 const read = (await posts()).filter(p => ['ai-in-advertising', 'geo-ai-search', 'agency-many-clients'].includes(p.id))
+const T = { ok: 'הועתק', fail: 'ההעתקה נכשלה. סמנו את הטקסט והעתיקו ידנית', again: 'להתחיל מחדש', note: '(הדגמה, לא בוצע כלום)', demo: 'הדגמה. שום דבר לא מתבצע באמת.' }
 const SCREEN = `${SITE.app}/agency?tab=ai`
 ---
 <Base title="חיבור MCP: לנהל את השיווק מתוך Claude ו-ChatGPT" description="מחברים את Claude, ChatGPT או כלי AI אחר ל-Sky Ads Ai דרך MCP, ומנהלים קמפיינים, פוסטים, לידים ולקוחות מתוך השיחה. שלושה צעדים, בלי תכנות." crumbs={crumbs} schema={[faqSchema(MCP_FAQ)]}>
@@ -73,15 +74,16 @@ const SCREEN = `${SITE.app}/agency?tab=ai`
   </div>
 
   <section class="cta-band dusk"><Field seed={14} /><div class="wrap cta-in"><div><h2>חיבור כלי ה-AI שלכם למערכת</h2><p>מעתיקים את הכתובת, מחברים ומתחילים לעבוד. שמות הכלים שייכים לחברות שלהם.</p></div><div class="btns"><button class="btn btn-primary btn-lg" type="button" data-copy={SITE.mcp}>העתקת הכתובת</button><a class="btn btn-lg" href={SIGNUP}>עוד אין לי חשבון</a></div></div></section>
-  <div class="toast" id="toast" role="status"></div>
+  <div class="toast" id="toast" role="status" data-t={JSON.stringify(T)}></div>
 </Base>
 <script>
   const all = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)]
   const toast = document.getElementById('toast')!
+  const T = JSON.parse(toast.dataset.t!)
   let hide = 0
   const tell = (t: string) => { toast.textContent = t; toast.classList.add('on'); clearTimeout(hide); hide = window.setTimeout(() => toast.classList.remove('on'), 2200) }
   all('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy!); tell('הועתק') } catch { tell('ההעתקה נכשלה. סמנו את הטקסט והעתיקו ידנית') }
+    try { await navigator.clipboard.writeText(b.dataset.copy!); tell(T.ok) } catch { tell(T.fail) }
   }))
   const pick = (r: HTMLInputElement) => all(`[data-show^="${r.dataset.group}-"]`).forEach(x => (x.hidden = x.dataset.show !== `${r.dataset.group}-${r.value}`))
   // a page that comes back from history keeps the old choice: show what is really checked
@@ -90,6 +92,6 @@ const SCREEN = `${SITE.app}/agency?tab=ai`
   addEventListener('pageshow', sync)
   all('.addr input').forEach(i => i.addEventListener('focus', () => (i as HTMLInputElement).select()))
   all('[data-demo]').forEach(b => { const say = b.nextElementSibling!; b.addEventListener('click', () => {
-    const done = b.classList.toggle('done'); b.textContent = done ? 'להתחיל מחדש' : b.dataset.label!; say.textContent = done ? `${b.dataset.done} (הדגמה, לא בוצע כלום)` : 'הדגמה. שום דבר לא מתבצע באמת.'
+    const done = b.classList.toggle('done'); b.textContent = done ? T.again : b.dataset.label!; say.textContent = done ? `${b.dataset.done} ${T.note}` : T.demo
   }) })
 </script>

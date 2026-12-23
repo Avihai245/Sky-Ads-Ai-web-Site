@@ -1,0 +1,9 @@
+---
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+const C = [['target', 'Meta Ads'], ['search', 'Google Ads'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['reports', 'Google Analytics'], ['globe', 'Search Console']] as const
+---
+<Head icon="integrations" t="חיבור חשבונות" p="מתחברים פעם אחת, בעמוד הרשמי של כל חברה" on="6 מחוברים" />
+<div class="s-conn">{C.map(([i, n]) => <div class="s-card"><span class="s-i"><Icon name={i} size={20} /></span><b><bdi>{n}</bdi></b><span class="s-ok"><Icon name="check" size={14} />מחובר</span></div>)}</div>
+<div class="s-two s-even"><div class="s-card s-feed"><p class="s-t"><b>Meta Ads</b><span>סונכרן לפני 4 דקות</span></p><ol><li><div><small>חשבון מודעות</small><b>מרפאת שיניים סמייל</b></div><span class="s-ok"><Icon name="check" size={14} />תקין</span></li><li><div><small>תוצאות ולידים</small><b>נכנסים לבד</b></div><span class="s-ok"><Icon name="check" size={14} />תקין</span></li></ol></div>
+<div class="s-card s-feed"><p class="s-t"><b>Google Ads</b><span>סונכרן לפני 7 דקות</span></p><ol><li><div><small>חשבון מודעות</small><b>מרפאת שיניים סמייל</b></div><span class="s-ok"><Icon name="check" size={14} />תקין</span></li><li><div><small>סיסמה</small><b>לא נשמרת אצלנו</b></div><span class="s-ok"><Icon name="lock" size={14} />מאובטח</span></li></ol></div></div>

@@ -30,12 +30,12 @@ const AD = {
   </div></section>
 
   <section class="wrap sec"><div class="sec-head"><h2>תחומי שירות</h2><p class="lede">המערכת מזהה את התחום מהאתר, ומתאימה אליו את הדף, את המסר ואת סימון ה-SEO.</p></div>
-    <ul class="trade-grid">{TRADES.map(t => <li><b>{t.he}</b><span dir="ltr" lang="en">{t.en}</span></li>)}</ul></section>
+    <ul class="trade-grid">{TRADES.map(t => <li><b>{t.he}</b><span dir="ltr" lang="en" data-only="he">{t.en}</span></li>)}</ul></section>
 
   <section class="wrap sec duo" style="align-items:center">
     <div><h2>ניהול בעברית, פרסום בשפת הלקוח</h2><p class="muted">מתארים את העסק פעם אחת, ובוחרים את שפת הפרסום. המודעה, הדף והפוסטים נכתבים בה מההתחלה, ולא מתורגמים מילה במילה.</p>
       <fieldset class="seg bare" style="margin:26px 0 0"><legend class="vh">שפת המודעה</legend>{Object.entries(AD).map(([k, a], i) => <label><input type="radio" name="adlang" value={k} checked={!i} /><span>{a.l}</span></label>)}</fieldset></div>
-    <div class="ad-stage">{Object.entries(AD).map(([k, a], i) => <article class="ad" data-ad={k} dir={a.dir} lang={k} hidden={i > 0}><header><span class="ask-av" aria-hidden="true">H</span><div><b>{a.n}</b></div></header><p>{a.b}</p><div class="ad-art" aria-hidden="true">{a.t}</div><footer><b>{a.h}</b><span>{a.c}</span></footer></article>)}<p class="small">מודעה לדוגמה של עסק שהמצאנו.</p></div>
+    <div class="ad-stage">{Object.entries(AD).map(([k, a], i) => <article class="ad" data-ad={k} translate="no" dir={a.dir} lang={k} hidden={i > 0}><header><span class="ask-av" aria-hidden="true">H</span><div><b>{a.n}</b></div></header><p>{a.b}</p><div class="ad-art" aria-hidden="true">{a.t}</div><footer><b>{a.h}</b><span>{a.c}</span></footer></article>)}<p class="small">מודעה לדוגמה של עסק שהמצאנו.</p></div>
   </section>
 
   <section class="wrap sec"><div class="sec-head"><h2>התאמה למדינה ולאזור</h2></div>

@@ -1,0 +1,11 @@
+---
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+import Up from './Up.astro'
+import { LEADS } from '../../data/demo'
+---
+<Head icon="phone" t="האזור האישי של הלקוח" p="הלקוח נכנס מהטלפון ורואה את התוצאות" on="מתעדכן בכל יום" />
+<div class="s-two s-appr">
+  <div class="s-phone"><p>שלום, נועה<small>מרפאת שיניים סמייל</small></p><div class="s-mini"><div><small>לידים החודש</small><b>1,000</b><Up>25%</Up></div><div><small>עלות לליד</small><b>₪7.9</b><Up>87%</Up></div></div><div class="s-bars" dir="ltr">{LEADS.map((v, i) => <span style={`--v:${v / 10};--i:${i}`}><i></i></span>)}</div><span class="s-yes"><Icon name="chat" size={16} />לכתוב לצוות</span></div>
+  <div class="s-card s-feed"><p class="s-t"><b>מה נעשה החודש</b><span>42 שיפורים</span></p><ol>{[['campaign', 'התקציב עבר לקמפיין המוביל', '31% יותר פניות'], ['studio', '3 מודעות חדשות', '24% יותר קליקים'], ['globe', 'כותרת חדשה בדף הנחיתה', '54% יותר המרות'], ['calendar', '12 פוסטים עלו', 'כולל ברכה לחג']].map(([i, t, p]) => <li><span class="s-i"><Icon name={i as any} size={16} /></span><div><b>{t}</b><small>{p}</small></div><span class="s-ok"><Icon name="check" size={14} />בוצע</span></li>)}</ol></div>
+</div>

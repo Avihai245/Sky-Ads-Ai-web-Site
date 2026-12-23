@@ -22,9 +22,9 @@ const faq = [
   { q: 'צריך להתקין משהו?', a: 'לא. המערכת עובדת בדפדפן, במחשב ובטלפון.' },
 ]
 ---
-<Base title="איך עובד שיווק אוטומטי מקצה לקצה" description="נותנים כתובת ותקציב, והמערכת בונה, מעלה ומשפרת: קמפיינים, דפים, פוסטים ו-SEO. חמישה שלבים, עם צילומי מסך מהמערכת." crumbs={crumbs} schema={[faqSchema(faq)]}>
-  <PageHero h1="מכתובת האתר ועד ניהול שוטף, בחמישה שלבים" lede="מה אתם מגדירים, מה המערכת מבצעת ואיפה אתם מאשרים. כל שלב עם המסך שלו מתוך המערכת." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a></div></PageHero>
-  <div class="wrap">{S.map((s, i) => <section class:list={['duo', i % 2 && 'flip']}><div><h2>{s.h}</h2><p class="muted">{s.p}</p><Ticks items={s.t} /></div><Shot name={s.s} alt={s.a} eager={i === 0} /></section>)}
+<Base title="איך עובד שיווק אוטומטי מקצה לקצה" description="נותנים כתובת ותקציב, והמערכת בונה, מעלה ומשפרת: קמפיינים, דפים, פוסטים ו-SEO. חמישה שלבים, עם מסך לדוגמה בכל שלב." crumbs={crumbs} schema={[faqSchema(faq)]}>
+  <PageHero h1="מכתובת האתר ועד ניהול שוטף, בחמישה שלבים" lede="מה אתם מגדירים, מה המערכת מבצעת ואיפה אתם מאשרים. כל שלב עם מסך לדוגמה." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a></div></PageHero>
+  <div class="wrap">{S.map((s, i) => <section class:list={['duo', i % 2 && 'flip']}><div><h2>{s.h}</h2><p class="muted">{s.p}</p><Ticks items={s.t} /></div><Shot name={s.s} alt={s.a} /></section>)}
   <div class="sec"><div class="narrow"><Faq items={faq} /></div></div></div>
   <Cta />
 </Base>

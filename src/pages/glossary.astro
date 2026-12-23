@@ -9,6 +9,6 @@ const set = { '@type': 'DefinedTermSet', '@id': `${url}#set`, name: 'מילון 
 ---
 <Base title="מילון מושגים בפרסום דיגיטלי, בעברית פשוטה" description="CPC, CPL, ROAS, שלב הלמידה, ציון איכות, GEO ועוד: מושגים בפרסום ובקידום אתרים, כל אחד במשפט או שניים עם דוגמה." crumbs={crumbs} schema={[set]}>
   <PageHero h1="מילון מושגים בפרסום דיגיטלי" lede={`${GLOSSARY.length} מושגים שתפגשו בקמפיין, בדוח או בשיחה עם מנהל פרסום.`} crumbs={crumbs} />
-  <div class="wrap"><dl class="gloss panel" style="margin:0">{GLOSSARY.map(g => <div id={g.id}><dt>{g.t}{g.en && <small dir="ltr" style="text-align:right">{g.en}</small>}</dt><dd>{g.d}{g.href && <> <a class="link" href={g.href} aria-label={`הרחבה על ${g.t}`}>הרחבה</a></>}</dd></div>)}</dl></div>
+  <div class="wrap"><dl class="gloss panel" style="margin:0">{GLOSSARY.map(g => <div id={g.id}><dt>{g.t}{g.en && <small dir="ltr" data-only={/^[A-Z]+$/.test(g.en) ? undefined : 'he es pt ar'} style="text-align:right">{g.en}</small>}</dt><dd>{g.d}{g.href && <> <a class="link" href={g.href} aria-label={`הרחבה על ${g.t}`}>הרחבה</a></>}</dd></div>)}</dl></div>
   <Cta />
 </Base>

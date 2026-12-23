@@ -1,0 +1,10 @@
+---
+import Icon from '../Icon.astro'
+import Head from './Head.astro'
+const DONE = [['target', 'מטרה', 'לידים להשתלות שיניים'], ['globe', 'אזור', '15 ק״מ סביב המרפאה'], ['reports', 'תקציב', '₪120 ליום, בתוך התקרה'], ['studio', 'מודעות', '3 גרסאות, אחת מהן סרטון'], ['search', 'דף נחיתה', 'מוכן, עם טופס ומדידה']] as const
+---
+<Head icon="campaign" t="קמפיין חדש" p="כותבים מה רוצים, והמערכת בונה את השאר" on="מוכן תוך דקות" />
+<div class="s-two s-new">
+  <div class="s-chat"><p class="me">אני רוצה עוד פניות להשתלות, רק מאזור המרפאה</p><div class="it"><p>מעולה. בניתי קמפיין שלם לפי האתר שלכם: קהל, מודעות, תקציב ודף נחיתה.</p></div><p class="me">תוסיף גם סרטון</p><div class="it"><p>נוסף. הכול מוכן, ואפשר לשנות כל שדה.</p></div></div>
+  <div class="s-card s-feed"><p class="s-t"><b>הקמפיין שלכם</b><span>5 מתוך 5</span></p><ol>{DONE.map(([i, k, v]) => <li><span class="s-i"><Icon name={i} size={16} /></span><div><small>{k}</small><b>{v}</b></div><span class="s-ok"><Icon name="check" size={14} /></span></li>)}</ol><span class="s-yes"><Icon name="check" size={16} />מעלים לאוויר</span></div>
+</div>

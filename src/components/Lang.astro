@@ -1,0 +1,6 @@
+---
+// The same page in the other languages. On a translated page the build marks the right one (src/i18n/translate.mjs)
+import { LANGS, inLang } from '../i18n/langs.mjs'
+const path = Astro.url.pathname.startsWith('/404') ? '/' : Astro.url.pathname
+---
+{LANGS.map(l => <a href={inLang(path, l.code)} hreflang={l.tag} lang={l.tag} dir={l.dir} data-lang={l.code} translate="no" aria-current={l.code === 'he' ? 'true' : undefined}>{l.name}</a>)}
