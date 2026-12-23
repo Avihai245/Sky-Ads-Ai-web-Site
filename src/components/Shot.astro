@@ -8,7 +8,7 @@ const cut = import.meta.glob<{ default: ImageMetadata }>('../assets/panels/*.web
 const src = (cut[`../assets/panels/${name}.webp`] ?? full[`../assets/screens/${name}.webp`])?.default
 if (!src) throw new Error(`Missing screenshot ${name}`)
 ---
-<figure class:list={['shot', phone && 'shot-phone']}>
+<figure class:list={['shot', phone && 'shot-phone']} style={`--ar:${(src.width / src.height).toFixed(3)}`}>
   <div class="shot-frame"><Image src={src} alt={alt} widths={phone ? [390, 640] : [480, 800, 1200, 1700].filter(w => w <= src.width)} sizes={phone ? '(max-width: 900px) 70vw, 280px' : sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} quality={82} /></div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

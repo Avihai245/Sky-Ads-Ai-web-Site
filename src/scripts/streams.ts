@@ -8,7 +8,7 @@ const IN = 1100, THINK = 700, OUT = 1000, REST = 700, TAIL = 22
 const ease = (t: number) => t * t * (3 - 2 * t)
 
 export function streams(box: HTMLElement) {
-  const cv = box.querySelector<HTMLCanvasElement>('.streams-c')!, c = cv.getContext('2d'), cloud = box.querySelector<HTMLElement>('.sky-cloud')!
+  const cv = box.querySelector<HTMLCanvasElement>('.streams-c')!, c = cv.getContext('2d')
   if (!c) return
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   const ins = [...box.querySelectorAll<HTMLElement>('.port.in')], outs = [...box.querySelectorAll<HTMLElement>('.port.out')]
@@ -26,6 +26,7 @@ export function streams(box: HTMLElement) {
   let w = 0, h = 0, k = 1, cx = 0, cy = 0, u = 1, A: Curve[] = [], B: Curve[] = [], ink: CanvasGradient[][] = []
   // offsets, not rectangles: the scene is still rising into place when it is first measured
   const measure = () => {
+    const cloud = box.querySelector<HTMLElement>('.sky-cloud')!
     w = box.clientWidth; h = box.clientHeight; k = Math.min(2, devicePixelRatio || 1)
     cv.width = Math.round(w * k); cv.height = Math.round(h * k)
     u = Math.min(cloud.offsetWidth / 2.95, cloud.offsetHeight / 2.1); cx = cloud.offsetLeft + cloud.offsetWidth / 2; cy = cloud.offsetTop + cloud.offsetHeight / 2 + u * .1

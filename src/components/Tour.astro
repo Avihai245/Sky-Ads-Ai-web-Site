@@ -16,7 +16,8 @@ const T = [
 const SUM = [['הוצאה', '₪12,069'], ['קליקים', '25,476'], ['לידים', '159'], ['עלות לליד', '₪75.91']]
 ---
 <div class="tour">
-  <div class="tour-tabs" role="tablist" aria-label="אזורים במערכת" aria-orientation="vertical">{T.map(([, , h, p], i) => <button type="button" role="tab" id={`tour-t${i}`} aria-controls={`tour-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><b>{h}</b><span>{p}</span></button>)}</div>
+  <div class="tour-side"><div class="tour-say"><slot /></div>
+  <div class="tour-tabs" role="tablist" aria-label="אזורים במערכת" aria-orientation="vertical">{T.map(([, , h, p], i) => <button type="button" role="tab" id={`tour-t${i}`} aria-controls={`tour-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><b>{h}</b><span>{p}</span></button>)}</div></div>
   <div class="tour-view">{T.map(([slug, img, , , alt], i) => { const f = feature(slug), src = cut[`../assets/${img}.webp`].default
     return <div role="tabpanel" id={`tour-p${i}`} aria-labelledby={`tour-t${i}`} hidden={i > 0}><div class:list={['tour-pic', slug === 'reports' && 'wide']}>{slug === 'reports' && <dl class="tour-sum">{SUM.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}<Image src={src} alt={alt} widths={[600, 1000, 1700]} sizes="(max-width: 960px) 94vw, 66vw" quality={82} loading="lazy" /></div><p class="tour-foot"><span>צילום מהמערכת, עם נתוני הדגמה</span><a class="go" href={featureHref(f)}>{f.nav}: העמוד המלא <Icon name="arrowLeft" /></a></p></div> })}</div>
 </div>

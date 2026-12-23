@@ -15,3 +15,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   items.forEach((el, i) => { if (at[i] > fold && !el.parentElement!.closest('[data-seen]')) { el.style.opacity = '0'; io.observe(el) } })
   addEventListener('beforeprint', () => items.forEach(el => (el.style.opacity = '')))
 }
+
+// where a picture slides sideways, the keyboard can slide it too
+const slide = document.querySelectorAll<HTMLElement>('.shot-frame, .tour-pic')
+const set = () => slide.forEach(f => { if (f.scrollWidth > f.clientWidth + 2) f.tabIndex = 0; else f.removeAttribute('tabindex') })
+addEventListener('load', set); addEventListener('resize', set); document.addEventListener('click', () => requestAnimationFrame(set))

@@ -70,7 +70,7 @@ const SPEND = [['השתלות, לידים פייסבוק', 220], ['יישור ש
       li.querySelector('.tag')!.replaceWith(b)
     }
     const step = () => {
-      const li = list.lastElementChild as HTMLElement, h = li.offsetHeight
+      const li = list.lastElementChild as HTMLElement, h = (list.firstElementChild as HTMLElement).offsetHeight
       put(li, 'wait', 'בבדיקה'); li.classList.add('now'); list.prepend(li)
       ;[...list.querySelectorAll('time')].forEach((t, i) => (t.textContent = when[i]))
       if (!still) { [...list.children].forEach(x => x.animate([{ transform: `translateY(${-h}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.75,.2,1)' })); li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520 }) }

@@ -66,13 +66,12 @@ const FOR = [
   </dl></section>
 
   <section class="wrap sec">
-    <div class="sec-head"><h2>כל פעילות השיווק, במערכת אחת</h2><p class="lede">במקום חמש תוכנות וכמה ספקים: בסיס נתונים אחד, תקציב אחד ותמונה אחת של התוצאות.</p></div>
-    <Tour />
+    <Tour><h2>כל פעילות השיווק, במערכת אחת</h2><p>במקום חמש תוכנות וכמה ספקים: בסיס נתונים אחד, תקציב אחד ותמונה אחת של התוצאות.</p></Tour>
   </section>
 
   <section class="wrap sec">
     <div class="sec-head"><h2>יכולות המערכת</h2><p><a class="go" href="/features/">פירוט מלא <Icon name="arrowLeft" /></a></p></div>
-    <ul class="caps c2">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={19} /></span><h3>{f.nav}</h3><p>{f.short}</p><Icon name="arrowLeft" /></a></li>)}</ul>
+    <ul class="caps c2 brief">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={19} /></span><h3>{f.nav}</h3><p>{f.short}</p><Icon name="arrowLeft" /></a></li>)}</ul>
   </section>
 
   <section class="band"><div class="wrap band-in">

@@ -12,7 +12,7 @@ const list = { '@type': 'ItemList', itemListElement: FEATURES.map((f, i) => ({ '
   <PageHero h1="כל יכולות המערכת" lede="עשרה תחומים שעובדים על אותם נתונים: מהאסטרטגיה והקמפיין, דרך הדף והתוכן, ועד הליד והדוח." crumbs={crumbs} />
   <div class="wrap">
     <ul class="caps panel c2">{FEATURES.map(f => <li><a href={featureHref(f)}><span class="ico"><Icon name={f.icon} size={20} /></span><h2>{f.nav}</h2><p>{f.short}</p><Icon name="arrowLeft" /></a></li>)}</ul>
-    <div class="sec"><Shot name="campaigns" alt="רשימת קמפיינים ב-Meta וב-Google במסך אחד" sizes="94vw" /></div>
+    <section class="sec duo"><div><h2>כך זה נראה במערכת</h2><p class="muted">הקמפיינים ב-Meta וב-Google מופיעים ברשימה אחת, עם הוצאה, תוצאות ועלות לתוצאה.</p></div><Shot name="campaigns" alt="רשימת קמפיינים ב-Meta וב-Google במסך אחד" /></section>
   </div>
   <Cta />
 </Base>
