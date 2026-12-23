@@ -1,7 +1,7 @@
 ---
 import Brand from './Brand.astro'
 import Icon from './Icon.astro'
-import { NAV, LOGIN, SIGNUP } from '../data/site'
+import { NAV, WHO, LOGIN, SIGNUP } from '../data/site'
 import { FEATURES, featureHref } from '../data/features'
 const path = Astro.url.pathname
 const on = (href: string) => path === href || (href !== '/' && path.startsWith(href))
@@ -13,12 +13,27 @@ const TABS = [
 ] as const
 ---
 <a class="skip" href="#main">דילוג לתוכן</a>
-<header class="top">
-  <div class="wrap top-in">
-    <a href="/" aria-label="Sky Ads Ai, דף הבית"><Brand size={26} /></a>
-    <nav class="top-nav" aria-label="ראשי">
-      {NAV.map(n => <a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
-    </nav>
+<i class="top-mark" aria-hidden="true"></i>
+<header class="top dusk clear" id="top">
+  <div class="top-in">
+    <a href="/" aria-label="Sky Ads Ai, דף הבית"><Brand size={28} /></a>
+    <nav class="top-nav" aria-label="ראשי"><ul>
+      <li>
+        <button class="top-link" type="button" aria-expanded="false" aria-controls="mega-can">יכולות <Icon name="chevronDown" size={15} /></button>
+        <div class="mega" id="mega-can"><div class="mega-in">
+          <div><p class="mega-t">מחלקת שיווק שלמה, במערכת אחת</p><a class="go" href="/features/">כל היכולות <Icon name="arrowLeft" /></a></div>
+          <ul class="mega-l">{FEATURES.map(f => <li><a href={featureHref(f)} aria-current={on(featureHref(f)) ? 'page' : undefined}><span class="ico"><Icon name={f.icon} size={19} /></span><b>{f.nav}</b><small>{f.short}</small></a></li>)}</ul>
+        </div></div>
+      </li>
+      <li>
+        <button class="top-link" type="button" aria-expanded="false" aria-controls="mega-who">למי זה מתאים <Icon name="chevronDown" size={15} /></button>
+        <div class="mega" id="mega-who"><div class="mega-in">
+          <div><p class="mega-t">אותה מערכת, לכל מי שצריך לקוחות</p><a class="go" href="/contact/">לשאול אותנו <Icon name="arrowLeft" /></a></div>
+          <ul class="mega-l four">{WHO.map(w => <li><a href={w.href} aria-current={on(w.href) ? 'page' : undefined}><span class="ico"><Icon name={w.icon} size={19} /></span><b>{w.label}</b><small>{w.text}</small></a></li>)}</ul>
+        </div></div>
+      </li>
+      {NAV.map(n => <li><a class="top-link" href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+    </ul></nav>
     <div class="top-end">
       <button class="icon-btn theme" type="button" aria-label="מעבר בין מצב בהיר לכהה"><Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" /></button>
       <a class="btn btn-ghost top-login" href={LOGIN}>התחברות</a>
@@ -35,7 +50,7 @@ const TABS = [
 <dialog class="sheet" id="menu" aria-label="תפריט">
   <div class="sheet-head"><Brand size={24} /><span style="display:flex;gap:8px"><button class="icon-btn theme" type="button" aria-label="מעבר בין מצב בהיר לכהה"><Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" /></button><button class="icon-btn" id="menu-close" type="button" aria-label="סגירת התפריט"><Icon name="x" /></button></span></div>
   <nav aria-label="תפריט מלא">
-    {NAV.map(n => <a class="sheet-main" href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    {[...WHO, ...NAV].map(n => <a class="sheet-main" href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
     <p class="sheet-t">היכולות</p>
     <div class="sheet-grid">{FEATURES.map(f => <a href={featureHref(f)}><Icon name={f.icon} size={16} />{f.nav}</a>)}</div>
     <p class="sheet-t">עוד</p>
@@ -48,10 +63,31 @@ const TABS = [
   document.getElementById('menu-open')?.addEventListener('click', () => menu.showModal())
   document.getElementById('menu-close')?.addEventListener('click', () => menu.close())
   menu?.addEventListener('click', e => { if (e.target === menu) menu.close() })
+  // clear over the sky, solid once the page moved or a menu is open
+  const top = document.getElementById('top')!, menus = [...top.querySelectorAll<HTMLButtonElement>('button[aria-expanded]')]
+  let atTop = true, timer = 0
+  const under = new Set<Element>() // the dark parts of the page that are right behind the header
+  const paint = () => { const menu = menus.some(m => m.ariaExpanded === 'true'); top.classList.toggle('clear', atTop && !menu); top.classList.toggle('dusk', (atTop || under.size > 0) && !menu) }
+  const dark = new IntersectionObserver(es => { es.forEach(e => under[e.isIntersecting ? 'add' : 'delete'](e.target)); paint() }, { rootMargin: '-38px 0px -92% 0px' })
+  document.querySelectorAll('main > .dusk, .foot').forEach(x => dark.observe(x))
+  new IntersectionObserver(e => { atTop = e[0].isIntersecting; paint() }).observe(document.querySelector('.top-mark')!)
+  const open = (which: HTMLButtonElement | null) => { clearTimeout(timer); menus.forEach(m => { m.ariaExpanded = String(m === which); (m.nextElementSibling as HTMLElement).inert = m !== which }); paint() }
+  open(null)
+  menus.forEach(m => {
+    const li = m.parentElement!
+    // a mouse opens by standing on it, and a click right after that does not close it again
+    let since = 0
+    m.addEventListener('click', () => { if (m.ariaExpanded !== 'true') open(m); else if (Date.now() - since > 400) open(null) })
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(timer); timer = window.setTimeout(() => { since = Date.now(); open(m) }, menus.some(x => x.ariaExpanded === 'true') ? 0 : 90) } })
+    li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(timer); timer = window.setTimeout(() => open(null), 220) } })
+    li.addEventListener('focusout', e => { if (e.relatedTarget && !li.contains(e.relatedTarget as Node)) open(null) })
+    li.addEventListener('keydown', e => { if (e.key === 'Escape' && m.ariaExpanded === 'true') { open(null); m.focus() } })
+  })
+  document.addEventListener('click', e => { if (!top.contains(e.target as Node)) open(null) })
   document.querySelectorAll('.theme').forEach(b => b.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#000000' : '#ECEFF3')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#02040C' : '#0B1638')
     try { localStorage.setItem('sky-site-theme', next) } catch {}
   }))
 </script>

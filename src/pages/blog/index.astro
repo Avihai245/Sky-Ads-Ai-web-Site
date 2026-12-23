@@ -10,6 +10,6 @@ const blog = { '@type': 'Blog', '@id': new URL('/blog/#blog', Astro.site).href, 
 ---
 <Base title="מאמרים על פרסום ממומן, SEO, GEO ולידים" description="מדריכים בעברית על פרסום בפייסבוק ובגוגל, קידום אורגני, הופעה בתשובות של AI, דפי נחיתה ולידים. עם מקורות ושאלות ותשובות." crumbs={crumbs} schema={[blog]}>
   <PageHero h1="מאמרים שאפשר לעבוד לפיהם" lede="תשובה קצרה בהתחלה, הסבר מלא אחריה, ומקור לכל נתון." crumbs={crumbs} />
-  <div class="wrap posts">{all.map(p => <PostCard post={p} level={2} />)}</div>
+  <div class="wrap posts posts-all">{all.map(p => <PostCard post={p} level={2} />)}</div>
   <Cta />
 </Base>

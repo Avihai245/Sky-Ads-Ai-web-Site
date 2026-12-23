@@ -26,14 +26,9 @@ const faq = [
 <Base title="אבטחת מידע ופרטיות ב-Sky Ads Ai" description="איך Sky Ads Ai שומרת על החשבונות והנתונים: חיבור בלי סיסמה, מפתחות מוצפנים, הפרדה בין לקוחות, יומן פעולות ותקרת הוצאה מאושרת." crumbs={crumbs} schema={[faqSchema(faq)]}>
   <PageHero h1="החשבונות שלכם. ההחלטות שלכם." lede="מה נשמר, איפה, מי רואה ומה אף אחד לא יכול לעשות בלי הרשאה." crumbs={crumbs} />
   <div class="wrap">
-    <ul class="caps panel sec-rows">{R.map(([i, h, p]) => <li><div><span class="ico"><Icon name={i} size={20} /></span><h2>{h}</h2><p>{p}</p></div></li>)}</ul>
+    <ul class="caps panel">{R.map(([i, h, p]) => <li><div><span class="ico"><Icon name={i} size={22} /></span><h2>{h}</h2><p>{p}</p></div></li>)}</ul>
     <p class="muted" style="margin-top:22px">הפירוט המלא נמצא ב<a class="link" href={APP_PRIVACY}>מדיניות הפרטיות של המערכת</a>.</p>
     <div class="sec"><div class="narrow"><Faq items={faq} /></div></div>
   </div>
   <Cta />
 </Base>
-<style>
-  .sec-rows div { display: grid; grid-template-columns: 44px minmax(150px, .7fr) 1.7fr; gap: 18px; align-items: start; padding: 22px 24px; border-bottom: 1px solid var(--border); }
-  .sec-rows li:last-child div { border: 0; } .sec-rows h2 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; padding-top: 9px; } .sec-rows p { padding-top: 8px; }
-  @media (max-width: 640px) { .sec-rows div { grid-template-columns: 44px 1fr; padding: 18px; gap: 4px 14px; } .sec-rows p { grid-column: 2; } }
-</style>

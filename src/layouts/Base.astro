@@ -1,8 +1,9 @@
 ---
-import '@fontsource-variable/rubik/index.css'
+import '@fontsource/ibm-plex-sans-hebrew/500.css'
+import '@fontsource/ibm-plex-sans-hebrew/600.css'
 import '@fontsource-variable/heebo/index.css'
 import '../styles/site.css'
-import rubik from '@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2?url'
+import plex from '@fontsource/ibm-plex-sans-hebrew/files/ibm-plex-sans-hebrew-hebrew-500-normal.woff2?url'
 import heebo from '@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.woff2?url'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
@@ -20,7 +21,7 @@ const full = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`
 const org = {
   '@type': 'Organization', '@id': abs('/#org'), name: SITE.name, alternateName: ['Sky Ads AI', 'סקיי אדס'], url: abs('/'),
   logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 },
-  description: SITE.description, email: SITE.email, areaServed: { '@type': 'Country', name: 'Israel' }, knowsLanguage: ['he', 'en'],
+  description: SITE.description, email: SITE.email, areaServed: [{ '@type': 'Country', name: 'Israel' }, { '@type': 'Country', name: 'United States' }, { '@type': 'Continent', name: 'Europe' }], knowsLanguage: ['he', 'en'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.email, availableLanguage: ['Hebrew', 'English'] },
 }
 const graph: object[] = [
@@ -43,7 +44,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     {!noindex && <link rel="canonical" href={url} />}
     {!noindex && <link rel="alternate" hreflang="he-IL" href={url} />}
     {!noindex && <link rel="alternate" hreflang="x-default" href={url} />}
-    <meta name="theme-color" content="#ECEFF3" />
+    <meta name="theme-color" content="#0B1638" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content="he_IL" />
     <meta property="og:type" content={type} />
@@ -62,14 +63,16 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}, מאמרים`} href="/rss.xml" />
-    <link rel="preload" href={rubik} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plex} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={heebo} as="font" type="font/woff2" crossorigin />
-    <script is:inline>try{if(localStorage.getItem('sky-site-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#000000'}}catch(e){}</script>
+    <script is:inline>try{if(localStorage.getItem('sky-site-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#02040C'}}catch(e){}</script>
+    <noscript><style is:inline>.top.clear::before{opacity:1}</style></noscript>
     <script is:inline type="application/ld+json" set:html={ld} />
   </head>
   <body>
     <Header />
     <main id="main"><slot /></main>
     <Footer />
+    <script>import '../scripts/motion'</script>
   </body>
 </html>

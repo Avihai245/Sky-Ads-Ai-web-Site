@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import Sky from '../components/Sky.astro'
 import Crumbs from '../components/Crumbs.astro'
 import Icon from '../components/Icon.astro'
 import SkyCloud from '../components/SkyCloud.astro'
@@ -16,7 +17,7 @@ const read = (await posts()).filter(p => ['ai-in-advertising', 'geo-ai-search', 
 const SCREEN = `${SITE.app}/agency?tab=ai`
 ---
 <Base title="חיבור MCP: לנהל את השיווק מתוך Claude ו-ChatGPT" description="מחברים את Claude, ChatGPT או כלי AI אחר ל-Sky Ads Ai דרך MCP, ומנהלים קמפיינים, פוסטים, לידים ולקוחות מתוך השיחה. שלושה צעדים, בלי תכנות." crumbs={crumbs} schema={[faqSchema(MCP_FAQ)]}>
-  <section class="hero mcp-hero"><div class="wrap"><Crumbs items={crumbs} /><div class="hero-in">
+  <section class="hero mcp-hero dusk"><Sky hour={1} horizon={-.78} live /><div class="wrap"><Crumbs items={crumbs} /><div class="hero-in">
     <div>
       <p class="kick"><i></i>חיבור MCP פעיל</p>
       <h1>השיווק שלכם, מתוך Claude ו-ChatGPT</h1>
@@ -76,7 +77,7 @@ const SCREEN = `${SITE.app}/agency?tab=ai`
     <section class="sec"><div class="sec-head"><h2>לקרוא עוד</h2></div><div class="posts">{read.map(p => <PostCard post={p} />)}</div></section>
   </div>
 
-  <section class="wrap"><div class="cta"><h2>מתחילים מהשיחה הבאה</h2><p>מעתיקים את הכתובת, מחברים ומבקשים.</p><div class="btns"><button class="btn btn-lg" type="button" data-copy={SITE.mcp}>העתקת הכתובת</button><a class="btn btn-lg btn-line" href={SIGNUP}>עוד אין לי חשבון</a></div><p class="small" style="margin:22px auto 0">שמות הכלים שייכים לחברות שלהם.</p></div></section>
+  <section class="cta-band dusk"><Sky hour={.76} horizon={-.5} /><div class="wrap"><h2>מתחילים מהשיחה הבאה</h2><p>מעתיקים את הכתובת, מחברים ומבקשים.</p><div class="btns"><button class="btn btn-primary btn-lg" type="button" data-copy={SITE.mcp}>העתקת הכתובת</button><a class="btn btn-lg" href={SIGNUP}>עוד אין לי חשבון</a></div><p class="small" style="margin:22px auto 0">שמות הכלים שייכים לחברות שלהם.</p></div></section>
   <div class="toast" id="toast" role="status"></div>
 </Base>
 <script>

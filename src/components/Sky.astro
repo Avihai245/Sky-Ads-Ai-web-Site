@@ -1,0 +1,11 @@
+---
+interface Props { hour?: number; horizon?: number; sun?: number; rise?: boolean; still?: boolean; live?: boolean }
+const { hour = .35, horizon = -.1, sun, rise, still, live } = Astro.props
+---
+<div class="sky" aria-hidden="true"><canvas data-hour={hour} data-horizon={horizon} data-sun={sun} data-rise={rise ? '' : undefined} data-still={still ? '' : undefined} data-theme={live ? undefined : ''}></canvas></div>
+<script>
+  import { sky } from '../scripts/sky'
+  const start = () => { document.querySelectorAll<HTMLCanvasElement>('.sky > canvas').forEach(c => { (c as any).sky = sky(c) }); dispatchEvent(new Event('sky-ready')) }
+  // after the text is up: the sky never delays it
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 900 }); else setTimeout(start, 200)
+</script>

@@ -1,11 +1,10 @@
 ---
+import Sky from './Sky.astro'
 import { SIGNUP } from '../data/site'
 interface Props { title?: string; text?: string; href?: string; label?: string }
 const { title = 'לחיצה אחת, וכל השיווק עובד', text = 'פתיחת החשבון חינם. נותנים את כתובת האתר, קובעים תקציב, והמערכת מתחילה.', href = SIGNUP, label = 'פתיחת חשבון' } = Astro.props
 ---
-<section class="wrap">
-  <div class="cta">
-    <h2>{title}</h2><p>{text}</p>
-    <div class="btns"><a class="btn btn-lg" href={href}>{label}</a><a class="btn btn-lg btn-line" href="/contact/">שאלה לפני שמתחילים</a></div>
-  </div>
+<section class="cta-band dusk"><Sky hour={.76} horizon={-.5} />
+  <div class="wrap"><h2>{title}</h2><p>{text}</p>
+    <div class="btns"><a class="btn btn-primary btn-lg" href={href}>{label}</a><a class="btn btn-lg" href="/contact/">שאלה לפני שמתחילים</a></div></div>
 </section>

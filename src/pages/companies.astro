@@ -27,7 +27,7 @@ const faq = [
 <Base title="להוסיף שיווק מקצה לקצה לחברה שלכם, עם AI" description="חברות מוסיפות ללקוחות שלהן קמפיינים, דפי נחיתה, סושיאל, SEO ו-GEO שרצים אוטומטית. בלי להקים מחלקת שיווק ובלי לגייס." crumbs={crumbs} schema={[faqSchema(faq)]}>
   <PageHero h1="הוסיפו שיווק למה שאתם מוכרים" lede="ללקוחות שלכם כבר יש אמון בכם. עכשיו אפשר להציע להם גם קמפיינים, דפי נחיתה, סושיאל, SEO ו-GEO, והמערכת היא זו שעושה את העבודה." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href="/contact/">לדבר על שיתוף פעולה</a><a class="btn btn-lg" href={SIGNUP_AGENCY}>לפתוח חשבון ולנסות</a></div></PageHero>
   <div class="wrap">
-    <Shot name="clients" alt="כל הלקוחות של החברה במסך אחד, עם מצב ותוצאות" eager sizes="(max-width: 640px) 150vw, (max-width: 1220px) 94vw, 1160px" />
+    <Shot name="clients" alt="כל הלקוחות של החברה במסך אחד, עם מצב ותוצאות" eager sizes="(max-width: 640px) 150vw, 94vw" />
     <section class="sec"><div class="sec-head"><h2>שירות חדש, בלי מחלקה חדשה</h2></div>
       <Steps items={[{ h: 'פותחים לקוח', p: 'שם, כתובת אתר ותקציב.' }, { h: 'שולחים שאלון', p: 'הלקוח עונה פעם אחת, מהטלפון.' }, { h: 'המערכת בונה', p: 'אסטרטגיה, דף, מודעות וקמפיין.' }, { h: 'זה רץ', p: 'אוטומטי מלא, או באישור הלקוח.' }, { h: 'הלקוח רואה תוצאות', p: 'בלוח חי שמתעדכן לבד.' }]} /></section>
     <section class="sec"><div class="sec-head"><h2>מי מרוויח מזה הכי הרבה</h2></div><dl class="gloss panel" style="margin:0">{WHO.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>

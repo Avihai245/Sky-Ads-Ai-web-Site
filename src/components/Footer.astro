@@ -1,27 +1,28 @@
 ---
-import Brand from './Brand.astro'
-import { SITE, LOGIN, SIGNUP } from '../data/site'
+import Icon from './Icon.astro'
+import { SITE, WHO, LOGIN, SIGNUP } from '../data/site'
 import { FEATURES, featureHref } from '../data/features'
 ---
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <Brand size={28} />
-        <p>{SITE.tagline}. לבעלי עסקים, לסוכנויות ולחברות.</p>
-        <a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>
-      </div>
-      <nav aria-label="יכולות"><p class="foot-h">יכולות</p><ul>{FEATURES.map(f => <li><a href={featureHref(f)}>{f.nav}</a></li>)}</ul></nav>
-      <nav aria-label="המערכת"><p class="foot-h">המערכת</p><ul>
-        <li><a href="/agencies/">לסוכנויות פרסום</a></li><li><a href="/companies/">לחברות</a></li><li><a href="/business/">לבעלי עסקים</a></li><li><a href="/how-it-works/">איך זה עובד</a></li><li><a href="/integrations/">חיבורים</a></li><li><a href="/pricing/">מחירים</a></li><li><a href="/security/">אבטחה</a></li><li><a href={SIGNUP}>פתיחת חשבון</a></li><li><a href={LOGIN}>התחברות</a></li>
-      </ul></nav>
-      <nav aria-label="ידע ועזרה"><p class="foot-h">ידע ועזרה</p><ul>
-        <li><a href="/blog/">מאמרים</a></li><li><a href="/glossary/">מילון מושגים</a></li><li><a href="/faq/">שאלות נפוצות</a></li><li><a href="/about/">אודות</a></li><li><a href="/contact/">יצירת קשר</a></li>
-      </ul></nav>
+<footer class="foot dusk">
+  <div class="foot-grid">
+    <div class="foot-about">
+      <p class="foot-say">{SITE.tagline}</p>
+      <div class="btns"><a class="btn btn-primary" href={SIGNUP}>פתיחת חשבון</a><a class="btn" href={LOGIN}>התחברות</a></div>
+      <a class="foot-mail" href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>
     </div>
-    <div class="foot-end">
-      <span>© {new Date().getFullYear()} {SITE.name}</span>
-      <a href="/privacy/">מדיניות פרטיות</a><a href="/terms/">תנאי שימוש</a><a href="/accessibility/">הצהרת נגישות</a>
-    </div>
+    <nav class="foot-wide" aria-label="יכולות"><p class="foot-h">יכולות</p><ul class="foot-two">{FEATURES.map(f => <li><a href={featureHref(f)}>{f.href === '/mcp/' ? 'חיבור MCP' : f.nav}</a></li>)}</ul></nav>
+    <nav aria-label="למי זה מתאים"><p class="foot-h">למי זה מתאים</p><ul>{WHO.map(w => <li><a href={w.href}>{w.href === '/services/' ? 'ארה״ב ואירופה' : w.label}</a></li>)}</ul></nav>
+    <nav aria-label="המערכת"><p class="foot-h">המערכת</p><ul>
+      <li><a href="/how-it-works/">איך זה עובד</a></li><li><a href="/integrations/">חיבורים</a></li><li><a href="/pricing/">מחירים</a></li><li><a href="/security/">אבטחה</a></li>
+    </ul></nav>
+    <nav aria-label="ידע ועזרה"><p class="foot-h">ידע ועזרה</p><ul>
+      <li><a href="/blog/">מאמרים</a></li><li><a href="/glossary/">מילון מושגים</a></li><li><a href="/faq/">שאלות נפוצות</a></li><li><a href="/about/">אודות</a></li><li><a href="/contact/">יצירת קשר</a></li>
+    </ul></nav>
   </div>
+  <div class="foot-end">
+    <span>© {new Date().getFullYear()} {SITE.name}</span>
+    <a href="/privacy/">מדיניות פרטיות</a><a href="/terms/">תנאי שימוש</a><a href="/accessibility/">הצהרת נגישות</a>
+    <button class="icon-btn theme" type="button" aria-label="מעבר בין מצב בהיר לכהה"><Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" /></button>
+  </div>
+  <span class="foot-word" aria-hidden="true">Sky Ads Ai</span>
 </footer>

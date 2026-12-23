@@ -16,7 +16,7 @@ for (const [f, h] of html) {
   levels.forEach((l, i) => { if (i && l > levels[i - 1] + 1) say(`heading jumps h${levels[i - 1]} to h${l}`) })
   if (!is404 && !h.includes('rel="canonical"')) say('no canonical')
   if (h.includes('—')) say('em dash')
-  for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\salt="[^"]+"/.test(m[0])) say(`img without alt`)
+  for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\salt="[^"]+"/.test(m[0]) && !/\sdata-decor\b/.test(m[0])) say(`img without alt`)
   for (const m of h.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)) try { JSON.parse(m[1]) } catch { say('bad JSON-LD') }
   const og = one(/og:image" content="(.*?)"/); if (og && !existsSync(join(D, new URL(og).pathname))) say(`no og image ${og}`)
   for (const [, raw] of h.matchAll(/\s(?:href|src)="([^"]+)"/g)) {

@@ -1,6 +1,10 @@
 ---
 import Crumbs from './Crumbs.astro'
-interface Props { h1: string; lede?: string; crumbs: { name: string; href: string }[] }
+import Sky from './Sky.astro'
+interface Props { h1: string; lede?: string; crumbs: { name: string; href: string }[]; hour?: number }
 const { h1, lede, crumbs } = Astro.props
+// every page has its own hour of the day, always the same one
+const HOURS = [0, .1, .24, .36, .58, .74]
+const { hour = HOURS[[...Astro.url.pathname].reduce((a, c) => a + c.charCodeAt(0), 0) % HOURS.length] } = Astro.props
 ---
-<div class="wrap page-hero"><Crumbs items={crumbs} /><h1>{h1}</h1>{lede && <p class="lede">{lede}</p>}<slot /></div>
+<div class="page-hero dusk"><Sky hour={hour} horizon={-.73} sun={-.42} still /><div class="wrap"><Crumbs items={crumbs} /><h1>{h1.split(/(?<=\.) /).map((s, i) => <>{i > 0 && ' '}<span>{s}</span></>)}</h1>{lede && <p class="lede">{lede}</p>}<slot /></div></div>

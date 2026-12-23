@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro'
-import SkyCloud from './SkyCloud.astro'
 import type { IconName } from '../data/icons'
 const JOBS: [IconName, string, string][] = [
   ['globe', 'קוראת את האתר ובונה אסטרטגיה', 'קהל, מסר ותקציב'],
@@ -13,7 +12,6 @@ const JOBS: [IconName, string, string][] = [
 ]
 ---
 <div class="stage" id="run" data-state="idle">
-  <SkyCloud />
   <div class="run" role="group" aria-label="הדגמה: מה קורה אחרי לחיצה אחת">
     <div class="run-head"><span class="ask-av" aria-hidden="true">נ</span><div><b>סטודיו פילאטיס נוגה</b><small>₪120 ביום, תקרה של ₪3,600 בחודש</small></div></div>
     <fieldset class="seg run-seg"><legend class="vh">מצב העבודה</legend>
