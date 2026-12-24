@@ -9,12 +9,12 @@ float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
 float fbm(vec3 p, int oct){ float a = .5, s = 0.; for (int i = 0; i < 6; i++){ if (i >= oct) break; s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= .5; } return s; }
 // a sea of clouds: a slab between y = 0 and y = 3, taller where the wide noise says so
 float dens(vec3 p, int oct){
-  vec3 q = p; q.z += T * .85; q.x += T * .14;
+  vec3 q = p; q.z += T * 2.0; q.x += T * .7;
   float big = noise(q * .085 + vec3(0., 0., 4.));
   float top = .55 + 2.9 * big * big * 1.35;
   float h = p.y / top;
   float shape = smoothstep(0., .18, h) * smoothstep(1., .30, h);
-  float n = fbm(q * .36 + vec3(0., T * .025, 0.), oct);
+  float n = fbm(q * .36 + vec3(0., T * .05, 0.), oct);
   return clamp((n - .57 + .40 * big) * 7.5, 0., 1.) * shape;
 }
 void main(){
@@ -29,19 +29,27 @@ void main(){
   // sky
   float up = clamp(rd.y * 2.6, 0., 1.);
   vec3 skyN = mix(vec3(.030, .060, .180), vec3(.020, .027, .043), pow(up, .5));
-  skyN += vec3(.10, .26, .95) * halo * .85 + vec3(.34, .22, .90) * band * .22 * (1. - .6 * halo) + vec3(.55, .78, 1.) * core * .9 + vec3(.14, .42, 1.) * band * halo * .9;
+  skyN += vec3(.08, .22, .90) * halo * .50 + vec3(.34, .22, .90) * band * .20 * (1. - .6 * halo) + vec3(.40, .62, 1.) * core * .28 + vec3(.14, .42, 1.) * band * halo * .75;
   vec3 skyD = mix(vec3(.62, .78, 1.), vec3(.925, .95, .985), pow(up, .5)) + vec3(1., .97, .92) * halo * .16;
   vec3 col = mix(skyN, skyD, DAY);
   // stars
+  vec3 star = vec3(0.);
   if (DAY < .5) { vec2 g = rd.xy / (rd.z + .2) * 170.; vec2 id = floor(g); float s = hash(vec3(id, 7.)); float tw = .55 + .45 * sin(T * 1.1 + s * 40.);
-    col += vec3(.78, .87, 1.) * smoothstep(.988, 1., s) * smoothstep(.34, .0, length(fract(g) - .5)) * tw * smoothstep(.03, .25, rd.y) * (.35 + .65 * fract(s * 91.)); }
+    star = vec3(.78, .87, 1.) * smoothstep(.988, 1., s) * smoothstep(.34, .0, length(fract(g) - .5)) * tw * smoothstep(.03, .25, rd.y) * (.35 + .65 * fract(s * 91.)); }
+  // high thin clouds that pass overhead: what is above moves fast, what is far moves slowly, and that is the flight
+  float wisp = 0.;
+  if (rd.y > .015) { float tu = 7. / rd.y; vec3 pu = ro + rd * tu; vec2 w = pu.xz + vec2(T * .7, T * 2.0);
+    float c1 = fbm(vec3(w.x * .050, 0., w.y * .090) + vec3(3., T * .04, 7.), 5);
+    wisp = smoothstep(.44, .76, c1) * smoothstep(150., 26., tu) * smoothstep(.015, .10, rd.y) * .80; }
+  col = mix(col, mix(vec3(.060, .105, .270) + vec3(.16, .34, 1.) * halo * .30, vec3(.97, .98, 1.), DAY), wisp * mix(1., .75, DAY));
+  col += star * (1. - wisp * 1.5 > 0. ? 1. - wisp * 1.5 : 0.);
   // clouds, lit from behind: thin edges glow, thick bodies stay dark
   vec4 sum = vec4(0.);
   float t0 = rd.y < 0. ? (3.2 - ro.y) / rd.y : 1e5, t1 = rd.y < 0. ? (0. - ro.y) / rd.y : 1e5;
   float t = t0 + hash(vec3(gl_FragCoord.xy, 1.)) * .05;
-  vec3 fogN = vec3(.030, .075, .27) + vec3(.10, .26, .95) * halo * .55, fogD = vec3(.80, .88, 1.);
+  vec3 fogN = vec3(.028, .068, .25) + vec3(.09, .24, .90) * halo * .34, fogD = vec3(.80, .88, 1.);
   vec3 L = normalize(vec3(0., .32, 1.));
-  float ph = .05 + .55 * pow(sd, 8.) + halo * .55;
+  float ph = .05 + .50 * pow(sd, 8.) + halo * .42;
   for (int i = 0; i < 230; i++){
     if (sum.a > .99 || t > min(t1, 110.)) break;
     vec3 p = ro + rd * t;
@@ -50,7 +58,7 @@ void main(){
       float od = dens(p + L * .30, 4) * .30 + dens(p + L * .80, 4) * .55 + dens(p + L * 1.7, 3) * 1.0 + dens(p + L * 3.2, 3) * 1.5;
       float tl = exp(-od * 3.4);
       float hgt = clamp(p.y / 3., 0., 1.);
-      vec3 cN = mix(vec3(.008, .013, .030), vec3(.030, .058, .150), hgt * hgt) + vec3(.20, .42, 1.) * tl * ph + vec3(.70, .85, 1.) * tl * tl * halo * halo * .9;
+      vec3 cN = mix(vec3(.008, .013, .030), vec3(.030, .058, .150), hgt * hgt) + vec3(.20, .42, 1.) * tl * ph + vec3(.62, .80, 1.) * tl * tl * halo * halo * .55;
       vec3 cD = mix(vec3(.50, .62, .86), vec3(.86, .91, .99), hgt) + vec3(1., .99, .97) * tl * .30;
       vec3 c = mix(cN, cD, DAY);
       float fog = 1. - exp(-t * t * .00042);
