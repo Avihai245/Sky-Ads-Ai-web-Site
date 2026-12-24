@@ -289,14 +289,6 @@ main:has(> .cta-band:last-of-type) + .foot { margin-top: 0; border-top: 1px soli
 
 /* footer: edge to edge */
 .hero, .page-hero, .band, .foot { background: var(--ground); }
-.foot { margin-top: var(--gap); padding: clamp(44px, 4vw, 84px) var(--gut) 0; }
-.foot-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.6fr) repeat(3, minmax(0, .8fr)); gap: 40px clamp(24px, 3vw, 72px); }
-.foot-say { margin: 18px 0 14px; max-width: 32ch; color: var(--text-2); }
-.foot-mail { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--border-strong); }
-.foot-h { margin-bottom: 10px; font-size: 14.5px; color: var(--text-3); }
-.foot li a { display: inline-flex; align-items: center; min-height: 34px; font-size: 15.5px; color: var(--text-2); transition: color .16s; }
-.foot-two { columns: 2; column-gap: 24px; } .foot-two li { break-inside: avoid; }
-.foot-end { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; margin-top: clamp(36px, 3.4vw, 70px); padding: 14px 0; border-top: 1px solid var(--border); font-size: 14.5px; color: var(--text-3); } .foot-end a { display: inline-flex; align-items: center; min-height: 34px; } .foot-end .theme { margin-inline-start: auto; }
 
 /* inner pages */
 .page-hero { padding: calc(var(--bar) + clamp(34px, 3.4vw, 70px)) 0 clamp(44px, 4.6vw, 96px); margin-bottom: clamp(48px, 5vw, 100px); }

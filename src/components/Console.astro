@@ -7,6 +7,8 @@ import { CAMPAIGNS, DEMO, REV, SPEND, path } from '../data/demo'
 const HI = 72, ACTS: Record<number, string> = { 3: 'הושהתה מודעה בלי פניות', 9: 'התקציב עבר לקמפיין המוביל', 16: 'הורחבה המודעה המנצחת', 22: 'עלה דף נחיתה חדש' }
 const X = (i: number) => (i / (REV.length - 1)) * 100, Y = (v: number) => 100 - (v / HI) * 100, line = path(REV, 0, HI)
 const KPI = [['הכנסות מפרסום', '₪66,360', 'פי 12', 'מאז ההתחלה'], ['החזר על כל ₪1', '₪8.4', 'פי 12', 'מאז ההתחלה'], ['לידים החודש', '1,000', '25%', 'מהחודש הקודם'], ['עלות לליד', '₪7.9', 'שיפור 87%', 'מאז ההתחלה']] as const
+// with approval every change waits for a press: in the sample the result is 3% lower than fully automatic (value, and the small figure under it where it changes)
+const ASK = [[64430], [8.2], [970, 21], [8.1]]
 const DO = [
   { icon: 'campaign', t: 'עוד ₪27 ליום לקמפיין ההשתלות', why: 'כל שקל שם מחזיר ₪9.2, יותר מכל קמפיין אחר' },
   { icon: 'optimization', t: 'הרחבת המודעה המובילה ל-3 גרסאות', why: 'היא נלחצת פי 2 מהמודעות האחרות' },
@@ -14,17 +16,17 @@ const DO = [
   { icon: 'calendar', t: 'ברכת חנוכה עלתה לאינסטגרם ולפייסבוק', why: 'נוצרה לבד, עם הלוגו והצבעים של העסק' },
   { icon: 'globe', t: 'גרסה חדשה לדף הנחיתה', why: 'ממירה 9.4% מהכניסות, במקום 6.1%' },
 ] as const
-const T = { sum: '₪{v} הכנסות', ago: 'לפני {n} שבועות', one: 'לפני שבוע', two: 'לפני שבועיים', now: 'היום', done: 'בוצע', ok: 'אישור', check: 'בבדיקה' }
+const T = { sum: '₪{v} הכנסות', ago: 'לפני {n} שבועות', one: 'לפני שבוע', two: 'לפני שבועיים', now: 'היום', done: 'בוצע', ok: 'אישור', check: 'בבדיקה', auto: 'שינויים עולים מיד, בלי לחכות לאישור', ask: 'כל שינוי מחכה ללחיצה שלכם. בהדמיה: 3% פחות מאוטומטי מלא' }
 const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני 3 שעות', 'אתמול']
 ---
 <div class="con" data-rev={REV.join()} data-acts={JSON.stringify(ACTS)} data-t={JSON.stringify(T)} role="group" aria-label="הדגמה של המערכת בעבודה">
   <div class="con-top">
-    <p><b>מרפאת שיניים סמייל</b><span>{DEMO}</span></p>
+    <p><b>מרפאת שיניים סמייל</b><span>{DEMO}</span><span class="con-why" aria-live="polite">{T.auto}</span></p>
     <fieldset class="seg"><legend class="vh">מצב עבודה בהדגמה</legend><label><input type="radio" name="con-mode" value="auto" checked /><span>אוטומטי מלא</span></label><label><input type="radio" name="con-mode" value="ask" /><span>עם אישור שלי</span></label></fieldset>
   </div>
   <div class="con-in">
     <div class="con-data">
-      <dl class="con-kpi">{KPI.map(([k, v, up, note]) => <div><dt>{k}</dt><dd>{v}</dd><dd class="sub"><Up note={note}>{up}</Up></dd></div>)}</dl>
+      <dl class="con-kpi">{KPI.map(([k, v, up, note], i) => <div data-ask={ASK[i].join()}><dt>{k}</dt><dd>{v}</dd><dd class="sub"><Up note={note}>{up}</Up></dd></div>)}</dl>
       <figure class="con-chart">
         <figcaption>הכנסות מפרסום, חצי שנה<span class="key"><i class="k-rev"></i>הכנסות <i class="k-sp"></i>הוצאה <i></i>שיפור של המערכת</span></figcaption>
         <div class="plot" dir="ltr">
@@ -51,7 +53,7 @@ const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני
     plot.addEventListener('pointermove', e => {
       const b = plot.getBoundingClientRect(), i = Math.max(0, Math.min(rev.length - 1, Math.round((e.clientX - b.left) / b.width * (rev.length - 1)))), x = i / (rev.length - 1)
       const ago = rev.length - 1 - i; cross.hidden = tip.hidden = false; cross.style.left = `${x * 100}%`
-      tip.innerHTML = ''; const v = document.createElement('b'), s = document.createElement('span'); v.textContent = T.sum.replace('{v}', Math.round(rev[i] * 1000).toLocaleString(document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US')); s.textContent = `${ago > 2 ? T.ago.replace('{n}', String(ago)) : [T.now, T.one, T.two][ago]}${acts[i] ? `. ${acts[i]}` : ''}`; tip.append(v, s)
+      tip.innerHTML = ''; const v = document.createElement('b'), s = document.createElement('span'); v.textContent = T.sum.replace('{v}', Math.round(rev[i] * 1000 / (ask ? 1.03 : 1)).toLocaleString(document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US')); s.textContent = `${ago > 2 ? T.ago.replace('{n}', String(ago)) : [T.now, T.one, T.two][ago]}${acts[i] ? `. ${acts[i]}` : ''}`; tip.append(v, s)
       tip.style.left = `${x * 100}%`; tip.style.translate = x > .5 ? 'calc(-100% - 12px) 0' : '12px 0'
     })
     plot.addEventListener('pointerleave', () => { cross.hidden = tip.hidden = true })
@@ -74,8 +76,17 @@ const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני
       timer = window.setTimeout(() => judge(li), still ? 0 : 1500)
     }
     const next = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(() => { if (seen && !document.hidden) step(); else next(1200) }, ms) }
+    // the four figures follow the mode: the digits are swapped inside the text the page already has, so the sign and the language stay
+    const lang = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US', say = (v: number) => v.toLocaleString(lang, { maximumFractionDigits: 1 }), num = (t: string) => Number(t.replace(lang === 'pt-BR' ? /\./g : /,/g, '').replace(',', '.'))
+    const kpi = [...el.querySelectorAll<HTMLElement>('.con-kpi > div')].map(d => { const v = d.querySelector('dd')!, s = d.querySelector('.sub b')!, [a, b] = d.dataset.ask!.split(',').map(Number); return { v, s, auto: num(v.textContent!.match(/[\d.,]+/)![0]), ask: a, sub: [s.textContent!.match(/\d+/)![0], b ? String(b) : ''] } })
+    const figures = () => kpi.forEach(k => {
+      const from = num(k.v.textContent!.match(/[\d.,]+/)![0]), to = ask ? k.ask : k.auto, t0 = performance.now()
+      const step = (t: number) => { const f = still ? 1 : Math.min(1, (t - t0) / 450), x = from + (to - from) * (1 - (1 - f) ** 3); k.v.textContent = k.v.textContent!.replace(/[\d.,]+/, say(to % 1 ? Math.round(x * 10) / 10 : Math.round(x))); if (f < 1) requestAnimationFrame(step) }
+      requestAnimationFrame(step); if (k.sub[1]) k.s.textContent = k.s.textContent!.replace(/\d+/, ask ? k.sub[1] : k.sub[0])
+    })
     el.querySelectorAll<HTMLInputElement>('[name=con-mode]').forEach(r => r.addEventListener('change', () => {
-      ask = r.value === 'ask' && r.checked; clearTimeout(timer)
+      if (!r.checked) return
+      ask = r.value === 'ask'; clearTimeout(timer); figures(); el.querySelector('.con-why')!.textContent = ask ? T.ask : T.auto
       const now = list.querySelector<HTMLElement>('.now'); if (now) done(now)
       clearTimeout(timer); if (ask || !still) next(250)
     }))

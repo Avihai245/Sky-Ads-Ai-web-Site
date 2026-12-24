@@ -2,15 +2,15 @@
 import Icon from './Icon.astro'
 import Lang from './Lang.astro'
 import Brand from './Brand.astro'
-import { SITE, WHO, LOGIN } from '../data/site'
+import { SITE, WHO, LOGIN, SIGNUP } from '../data/site'
 import { FEATURES, featureHref } from '../data/features'
 ---
 <footer class="foot">
+  <div class="foot-top">
+    <div class="foot-about"><Brand size={30} /><p class="foot-say">מערכת AI לניהול שיווק מקצה לקצה: קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO, לידים ודוחות.</p></div>
+    <div class="foot-act"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="foot-mail" href={`mailto:${SITE.email}`} dir="ltr"><Icon name="mail" size={18} />{SITE.email}</a></div>
+  </div>
   <div class="foot-grid">
-    <div class="foot-about">
-      <Brand size={27} /><p class="foot-say">מערכת AI לניהול שיווק מקצה לקצה: קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO, לידים ודוחות.</p>
-      <a class="foot-mail" href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>
-    </div>
     <nav class="foot-wide" aria-label="יכולות"><p class="foot-h">יכולות</p><ul class="foot-two">{FEATURES.map(f => <li><a href={featureHref(f)}>{f.href === '/mcp/' ? 'חיבור MCP' : f.nav}</a></li>)}</ul></nav>
     <nav aria-label="למי זה מתאים"><p class="foot-h">למי זה מתאים</p><ul>{WHO.map(w => <li><a href={w.href}>{w.href === '/services/' ? 'ארה״ב ואירופה' : w.label}</a></li>)}</ul></nav>
     <nav aria-label="המערכת"><p class="foot-h">המערכת</p><ul>
@@ -20,10 +20,9 @@ import { FEATURES, featureHref } from '../data/features'
       <li><a href="/blog/">מאמרים</a></li><li><a href="/glossary/">מילון מושגים</a></li><li><a href="/faq/">שאלות נפוצות</a></li><li><a href="/about/">אודות</a></li><li><a href="/contact/">יצירת קשר</a></li>
     </ul></nav>
   </div>
-  <nav class="foot-lang" aria-label="שפת האתר"><Lang /></nav>
   <div class="foot-end">
-    <span>© {new Date().getFullYear()} {SITE.name}</span>
-    <a href="/privacy/">מדיניות פרטיות</a><a href="/terms/">תנאי שימוש</a><a href="/accessibility/">הצהרת נגישות</a>
+    <nav class="foot-lang" aria-label="שפת האתר"><Icon name="globe" size={17} /><Lang /></nav>
+    <p class="foot-legal"><span>© {new Date().getFullYear()} {SITE.name}</span><a href="/privacy/">מדיניות פרטיות</a><a href="/terms/">תנאי שימוש</a><a href="/accessibility/">הצהרת נגישות</a></p>
     <button class="icon-btn theme" type="button" aria-label="מעבר בין מצב בהיר לכהה"><Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" /></button>
   </div>
 </footer>

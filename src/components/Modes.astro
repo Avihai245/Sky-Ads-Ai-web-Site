@@ -1,17 +1,19 @@
 ---
-// The two ways of working, line by line
-const ROWS = [
-  ['בניית קמפיין, מודעות ודפים', 'המערכת', 'המערכת'],
-  ['עלייה לאוויר', 'אוטומטית, עד התקרה', 'אחרי אישור שלכם'],
-  ['העברת תקציב בין קמפיינים', 'אוטומטית, עד התקרה', 'אחרי אישור שלכם'],
-  ['עצירת מודעה בלי תוצאות', 'אוטומטית', 'אחרי אישור שלכם'],
-  ['תמונות חדשות שה-AI יצר ומאמרים לאתר', 'אחרי אישור שלכם', 'אחרי אישור שלכם'],
-  ['תחומים מפוקחים, כמו רפואה וכספים', 'אחרי אישור שלכם', 'אחרי אישור שלכם'],
-  ['ביטול שינוי', 'עד 7 ימים', 'עד 7 ימים'],
+// The two ways of working, side by side: what the system does by itself, and what waits for a press
+import Icon from './Icon.astro'
+const BUILD = 'בניית קמפיין, מודעות ודפים', LIVE = ['עלייה לאוויר', 'העברת תקציב בין קמפיינים', 'עצירת מודעה בלי תוצאות'], ALWAYS = ['תמונות חדשות שה-AI יצר ומאמרים לאתר', 'תחומים מפוקחים, כמו רפואה וכספים']
+const MODES = [
+  { name: 'אוטומטי מלא', say: 'קובעים תקרה חודשית פעם אחת, ומקבלים סיכום', alone: [BUILD, ...LIVE], wait: ALWAYS, lead: true },
+  { name: 'אוטומטי עם אישור שלי', say: 'הכול מגיע מוכן, ואתם מאשרים מהטלפון', alone: [BUILD], wait: [...LIVE, ...ALWAYS], lead: false },
 ]
-const kind = (v: string) => (v.startsWith('אוטומטית') || v === 'המערכת' ? 'auto' : v.startsWith('אחרי') ? 'you' : '')
 ---
-<div class="table-x modes" tabindex="0" role="region" aria-label="השוואה בין מצבי העבודה"><table class="table">
-  <thead><tr><th scope="col">פעולה</th><th scope="col"><b>אוטומטי מלא</b><small>קובעים תקרה חודשית פעם אחת, ומקבלים סיכום</small></th><th scope="col"><b>אוטומטי עם אישור שלי</b><small>הכול מגיע מוכן, ואתם מאשרים מהטלפון</small></th></tr></thead>
-  <tbody>{ROWS.map(([a, ...v]) => <tr><th scope="row">{a}</th>{v.map((x, i) => <td data-label={i ? 'עם אישור שלי' : 'אוטומטי מלא'}><span class:list={['who-does', kind(x)]}>{x}</span></td>)}</tr>)}</tbody>
-</table></div>
+<div class="modes-2">
+  {MODES.map(m => <section class:list={['mode', m.lead && 'lead']}>
+    <h3>{m.name}</h3><p class="mode-say">{m.say}</p>
+    <p class="mode-h auto"><Icon name="bolt" size={16} />המערכת עושה לבד</p>
+    <ul class="mode-l auto">{m.alone.map(x => <li><Icon name="check" size={17} />{x}</li>)}</ul>
+    <p class="mode-h wait"><Icon name="clock" size={16} />מחכה לאישור שלכם</p>
+    <ul class="mode-l wait">{m.wait.map(x => <li><Icon name="clock" size={16} />{x}</li>)}</ul>
+  </section>)}
+  <p class="mode-both"><Icon name="lock" size={17} /><span>בשני המצבים: תקרה חודשית שהמערכת לא עוברת, סיבה לכל פעולה, וביטול של כל שינוי עד 7 ימים. מחליפים מצב בכל רגע.</span></p>
+</div>
