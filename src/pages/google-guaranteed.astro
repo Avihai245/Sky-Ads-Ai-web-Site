@@ -1,0 +1,52 @@
+---
+// The Google Guaranteed service: people manage an account that already exists. The facts about Google's programme were read on its own help pages (December 2026)
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Icon from '../components/Icon.astro'
+import Faq from '../components/Faq.astro'
+import Cta from '../components/Cta.astro'
+import PostCard from '../components/PostCard.astro'
+import type { QA } from '../data/site'
+import { faqSchema } from '../data/schema'
+import { posts } from '../data/posts'
+const crumbs = [{ name: 'שירותים בארה״ב ובאירופה', href: '/services/' }, { name: 'Google Guaranteed', href: '/google-guaranteed/' }]
+const IDS = ['google-guaranteed-guide', 'local-services-ads-more-leads', 'google-guaranteed-vs-google-ads', 'seo-geo-service-business-abroad']
+const read = (await posts()).filter(p => IDS.includes(p.id)).slice(0, 4)
+const LEVERS = [
+  ['phone', 'מענה לפניות', 'שיחות שלא נענו עלולות לפגוע בדירוג של המודעה.'],
+  ['checkCircle', 'ביקורות', 'הדירוג, מספר הביקורות וזמן התגובה הם חלק מאיכות הפרופיל.'],
+  ['target', 'אזור וסוגי עבודה', 'רחב מדי מביא פניות לא מתאימות, צר מדי מביא מעט פניות.'],
+  ['reports', 'תקציב והצעת מחיר', 'משלמים על ליד תקף, כמו שיחה או הודעה, ולא על קליק.'],
+  ['image', 'תמונות ופרופיל', 'תמונות איכותיות ופרטים מלאים עוזרים לבלוט ולקבל יותר לידים.'],
+  ['integrations', 'המעבר ל-Google Ads', 'Google מעבירה את החשבונות לתוך Google Ads. בארה״ב זה התחיל באוגוסט 2026, ומחוץ לארה״ב זה מתוכנן ל-2027.'],
+] as const
+const TEAM = ['מנהל חשבון Google Guaranteed שכבר קיים', 'מומחי פרסום בתחום, שעובדים על החשבון עצמו', 'לא פותח חשבונות חדשים'], SYSTEM = ['קמפיינים בפייסבוק ובאינסטגרם', 'דפי נחיתה בשפה של הלקוחות', 'SEO ו-GEO לאתר, ופוסטים', 'לוח אחד ללידים, עם המקור של כל אחד']
+const faq: QA[] = [
+  { q: 'אתם פותחים חשבון Google Guaranteed חדש?', a: 'לא. הצוות מנהל חשבונות שכבר קיימים. אם אין לכם חשבון, אפשר לבדוק התאמה ולהירשם ישירות אצל Google.' },
+  { q: 'המערכת של Sky Ads Ai מנהלת את החשבון?', a: 'לא. את חשבון Google Guaranteed מנהלים אנשי הצוות שלנו. המערכת עובדת לצידם על פייסבוק, אינסטגרם, דפי נחיתה, SEO ו-GEO.' },
+  { q: 'Google Guaranteed ו-Google Verified הם אותו דבר?', a: 'זו אותה תוכנית בשם חדש. באוקטובר 2025 Google החליפה את התגים הקודמים בתג אחד, Google Verified, וביטלה את ההחזר הכספי ללקוחות שהיה חלק מהתג הישן.' },
+  { q: 'על מה משלמים בחשבון כזה?', a: 'על ליד תקף, למשל שיחה או הודעה מלקוח, ולא על קליק. את התשלום גובה Google ישירות מכם.' },
+  { q: 'מה קורה עם המעבר ל-Google Ads?', a: 'Google מעבירה את החשבונות לקמפיין מסוג Performance Max בתשלום לפי ליד. היא שולחת מייל 14 יום לפני. התג וההגדרות עוברים לבד, אבל דוחות הביצועים לא, ולכן כדאי לשמור אותם לפני.' },
+]
+const service = { '@type': 'Service', '@id': new URL('/google-guaranteed/#service', Astro.site).href, name: 'ניהול חשבון Google Guaranteed קיים', alternateName: ['Google Verified', 'Local Services Ads management', 'גוגל גרנטי'], serviceType: 'Local Services Ads account management', provider: { '@id': new URL('/#org', Astro.site).href }, areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Continent', name: 'Europe' }], url: new URL('/google-guaranteed/', Astro.site).href }
+---
+<Base title="ניהול חשבון Google Guaranteed לנותני שירות" description="יש לכם חשבון Google Guaranteed (היום Google Verified) בארה״ב או באירופה? מומחי הפרסום שלנו מנהלים חשבונות קיימים, והמערכת עובדת לצידם." crumbs={crumbs} schema={[service, faqSchema(faq)]}>
+  <PageHero h1={"ניהול חשבון Google\u00a0Guaranteed קיים"} lede="לנותני שירות בארה״ב ובאירופה שכבר יש להם חשבון. מומחי הפרסום שלנו מנהלים אותו, והמערכת עובדת לצידם על כל שאר השיווק." crumbs={crumbs}><div class="btns"><a class="btn btn-primary btn-lg" href="/contact/">כתבו לנו על החשבון שלכם</a></div></PageHero>
+  <section class="wrap sec first"><div class="sec-head"><h2>מי עושה מה</h2><p class="lede">שני חלקים שעובדים יחד, וחשוב להבדיל ביניהם.</p></div>
+    <div class="two">
+      <div class="panel pad gg-who"><h3>הצוות שלנו</h3><p class="muted">אנשים, מומחים בפרסום</p><ul>{TEAM.map((t, i) => <li class={i === 2 ? 'no' : ''}><Icon name={i === 2 ? 'x' : 'check'} size={18} />{t}</li>)}</ul></div>
+      <div class="panel pad gg-who"><h3>המערכת</h3><p class="muted">Sky Ads Ai, אוטומטית או באישור שלכם</p><ul>{SYSTEM.map(t => <li><Icon name="check" size={18} />{t}</li>)}</ul></div>
+    </div></section>
+
+  <section class="wrap sec"><div class="sec-head"><h2>מה קובע כמה לידים מגיעים מהחשבון</h2><p class="lede">לפי עמודי העזרה של Google. אלה הדברים שצריך לנהל לאורך זמן.</p></div>
+    <ul class="caps c3">{LEVERS.map(([i, h, p]) => <li><div><span class="ico"><Icon name={i} size={22} /></span><h3>{h}</h3><p>{p}</p></div></li>)}</ul></section>
+
+  {read.length > 0 && <section class="wrap sec"><div class="sec-head"><h2>מדריכים בנושא</h2></div><div class="posts gg-posts">{read.map(p => <PostCard post={p} />)}</div></section>}
+  <div class="wrap sec"><Faq items={faq} /></div>
+  <Cta title="יש לכם חשבון קיים? נשמח לראות אותו" text="כתבו לנו באיזו מדינה ובאיזה תחום אתם עובדים, ונחזור אליכם." href="/contact/" label="יצירת קשר" />
+</Base>
+<style>
+  .first { padding-top: 0; }
+  .gg-who h3 { font-size: clamp(21px, 1.7vw, 30px); } .gg-who ul { margin-top: 16px; border-top: 1px solid var(--border); } .gg-who li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); } .gg-who li:last-child { border: 0; } .gg-who svg { margin-top: 4px; color: var(--link); } .gg-who .no { color: var(--text-2); } .gg-who .no svg { color: var(--text-3); }
+  .gg-posts { grid-template-columns: 1fr 1fr; } @media (max-width: 640px) { .gg-posts { grid-template-columns: 1fr; } }
+</style>
