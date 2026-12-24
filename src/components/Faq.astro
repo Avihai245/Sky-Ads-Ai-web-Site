@@ -1,9 +1,9 @@
 ---
 import type { QA } from '../data/site'
-interface Props { items: QA[]; title?: string; id?: string }
-const { items, title = 'שאלות ותשובות', id = 'faq' } = Astro.props
+interface Props { items: QA[]; title?: string; id?: string; open?: number }
+const { items, title = 'שאלות ותשובות', id = 'faq', open = 0 } = Astro.props
 ---
 <section class="faq" aria-labelledby={id}>
   <h2 id={id}>{title}</h2>
-  <div class="faq-list">{items.map((x, i) => <details open={i === 0}><summary><h3>{x.q}</h3></summary><p>{x.a}</p></details>)}</div>
+  <div class="faq-list">{items.map((x, i) => <details open={i === open}><summary><h3>{x.q}</h3></summary><p>{x.a}</p></details>)}</div>
 </section>

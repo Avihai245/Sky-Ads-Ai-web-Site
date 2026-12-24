@@ -6,10 +6,10 @@ import Proof from '../components/Proof.astro'
 import Tour from '../components/Tour.astro'
 import Streams from '../components/Streams.astro'
 import Modes from '../components/Modes.astro'
-import World from '../components/World.astro'
+import Globe from '../components/Globe.astro'
+import Steps from '../components/Steps.astro'
 import Faq from '../components/Faq.astro'
 import Cta from '../components/Cta.astro'
-import PostCard from '../components/PostCard.astro'
 import { FEATURES, featureHref } from '../data/features'
 import { SITE, SIGNUP, SOCIAL_LIVE, SOCIAL_NOTE, type QA } from '../data/site'
 import { faqSchema } from '../data/schema'
@@ -33,17 +33,19 @@ const FLOW = [
   ['ביצוע', 'תקציב, מודעה, דף או תוכן משתנים לבד, או אחרי אישור שלכם. תמיד עד התקרה.'],
   ['תיעוד', 'הפעולה נרשמת ביומן עם הסיבה שלה, ואפשר לבטל שינוי עד 7 ימים.'],
 ]
-const CONTROL = [
-  ['תקרה חודשית', 'סכום אחד שהמערכת לא עוברת. אוטומטי מלא נפתח רק אחרי שבעלים או מנהל אישרו אותו.'],
-  ['סיבה לכל פעולה', 'מה נבדק, באילו ימים ומה השתנה. בלי החלטות שאי אפשר להסביר.'],
-  ['ביטול עד 7 ימים', 'הערך הקודם חוזר בלחיצה מתוך יומן הפעולות.'],
-  ['החשבונות בבעלותכם', 'הקמפיינים נוצרים בחשבונות Meta ו-Google שלכם, ונשארים שם גם אם תפסיקו.'],
-  ['הפרדה בין לקוחות', 'הבידוד נאכף בבסיס הנתונים. כל לקוח וכל איש צוות רואים רק מה ששויך להם.'],
-  ['עדיפות לשינוי ידני', 'שיניתם משהו בעצמכם? המערכת לא נוגעת בו במשך 14 ימים.'],
+const KEEP = [
+  ['lock', 'החשבונות בבעלותכם', 'הקמפיינים נוצרים בחשבונות Meta ו-Google שלכם, ונשארים שם גם אם תפסיקו.'],
+  ['clients', 'הפרדה בין לקוחות', 'כל לקוח וכל איש צוות רואים רק מה ששויך להם.'],
+  ['user', 'עדיפות לשינוי ידני', 'שיניתם משהו בעצמכם? המערכת לא נוגעת בו במשך 14 ימים.'],
+] as const
+const START = [
+  { h: 'נותנים כתובת אתר', p: 'עונים על שלוש שאלות, והמערכת בונה את האסטרטגיה, הקהל, המודעות והדף.' },
+  { h: 'קובעים תקרה חודשית', p: 'בוחרים מצב עבודה: אוטומטי מלא, או באישור שלכם.' },
+  { h: 'המודעה הראשונה עולה', p: 'רק מאז נספרים 14 ימי הניסיון. את תקציב הפרסום משלמים ישירות ל-Meta ול-Google.' },
 ]
 const FOR = [
   ['/business/', 'בעלי עסקים', 'ניהול שיווק מלא בלי צוות פנימי: כתובת אתר, תקציב ומטרה, והמערכת מבצעת.'],
-  ['/agencies/', 'סוכנויות פרסום', 'כל הלקוחות, האישורים, הדוחות והצוות במקום אחד, עם הרשאות לכל תפקיד.'],
+  ['/agencies/', 'סוכנויות פרסום', 'הצוות שלכם מאשר, המערכת מבצעת. כל הלקוחות, האישורים והדוחות במקום אחד.'],
   ['/companies/', 'חברות', 'הוספת שירותי שיווק ללקוחות הקיימים, בלי להקים מחלקה ובלי לגייס.'],
   ['/services/', 'נותני שירות בחו״ל', 'פרסום ותוכן בשפה, במטבע ובאזור של הלקוחות בארה״ב ובאירופה.'],
 ] as const
@@ -57,7 +59,7 @@ const FOR = [
         <h1><span>מערכת AI שהופכת</span> <span>תקציב פרסום</span> <span>לרווח</span></h1>
         <p class="lede">קמפיינר AI שעובד 24/7: בונה קמפיינים, דפים ותוכן, בודק מה מכניס כסף ומעביר לשם את התקציב. לפי נתונים, בלי רגש, ותמיד בתוך התקרה שקבעתם.</p>
         <div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a></div>
-        <p class="hero-note">פתיחת החשבון חינם. תקציב הפרסום משולם ישירות <span class="nb">ל-Meta</span> <span class="nb">ול-Google</span>.</p>
+        <p class="hero-note">פתיחת החשבון חינם. 14 ימי הניסיון נספרים רק מהמודעה הראשונה באוויר. תקציב הפרסום משולם ישירות <span class="nb">ל-Meta</span> <span class="nb">ול-Google</span>.</p>
       </div>
       <Console />
       <div class="works"><p>מתחברת לחשבונות ולכלים שלכם</p><ul translate="no" dir="ltr">{WORKS.map(w => <li>{w}</li>)}</ul></div>
@@ -67,10 +69,18 @@ const FOR = [
 
   <section class="spec" aria-label="המערכת במספרים"><dl class="wrap">
     <div><dt>הוצאות שיווק שמאחורי הניסיון שעליו נבנתה המערכת</dt><dd dir="ltr" style="text-align:right">$300M+</dd></div>
-    <div><dt>תחומי שיווק שעובדים על אותם נתונים</dt><dd>{FEATURES.length}</dd></div>
-    <div><dt>ימים לביטול של כל שינוי בקמפיין</dt><dd>7</dd></div>
-    <div><dt>ימי נתונים מול 28 שלפניהם, בכל ניתוח שבועי</dt><dd>28</dd></div>
+    <div><dt>תחומי שיווק במערכת אחת</dt><dd>{FEATURES.length}</dd></div>
+    <div><dt>ימים לביטול כל שינוי</dt><dd>7</dd></div>
+    <div><dt>ימי ניסיון, שנספרים רק מהמודעה הראשונה באוויר</dt><dd>14</dd></div>
   </dl></section>
+
+  <section class="wrap sec" id="control">
+    <div class="sec-head"><h2>השליטה נשארת אצלכם: שני מצבי עבודה ותקרה אחת</h2><p class="lede">ההבדל בשלושה דברים: הפעלת קמפיין, העברת תקציב ועצירת מודעה. באוטומטי מלא המערכת עושה אותם לבד. במצב אישור היא מחכה ללחיצה שלכם.</p></div>
+    <Modes />
+    <h3 class="sub-h">מה לא משתנה באף מצב</h3>
+    <ul class="tiles">{KEEP.map(([i, h, p]) => <li><span class="ico"><Icon name={i} size={19} /></span><div><h4>{h}</h4><p>{p}</p></div></li>)}</ul>
+    <p class="after"><a class="go" href="#start">איך מתחילים <Icon name="arrowLeft" /></a><a class="go" href="/security/">אבטחת מידע ופרטיות <Icon name="arrowLeft" /></a></p>
+  </section>
 
   <Proof />
 
@@ -85,30 +95,27 @@ const FOR = [
     <Streams from={['Meta Ads', 'Google Ads', 'האתר', 'לידים']} to={[['campaign', 'תקציב'], ['image', 'מודעות'], ['globe', 'דפים'], ['search', 'SEO ו-GEO'], ['reports', 'דוחות']]} />
   </div></section>
 
-  <section class="wrap sec">
-    <div class="sec-head"><h2>שני מצבי עבודה, ואתם קובעים מי מאשר</h2><p class="lede">אותה מערכת ואותה עבודה. ההבדל הוא רק בשאלה מה קורה לבד ומה מחכה לכם, ואפשר להחליף מצב בכל רגע.</p></div>
-    <Modes />
+  <section class="wrap sec start" id="start">
+    <div class="sec-head"><h2>איך מתחילים</h2><p class="lede">שלושה צעדים, ולא צריך להבין בשיווק.</p></div>
+    <Steps items={START} />
+    <div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="go" href="/how-it-works/">התהליך המלא <Icon name="arrowLeft" /></a></div>
   </section>
 
-  <section class="wrap sec">
-    <div class="sec-head"><h2>שליטה, בקרה ואבטחה</h2><p><a class="go" href="/security/">אבטחת מידע ופרטיות <Icon name="arrowLeft" /></a></p></div>
-    <ul class="cells">{CONTROL.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ul>
-  </section>
+  <section class="band who"><div class="wrap">
+    <div class="sec-head"><h2>למי זה מתאים</h2></div>
+    <ul class="aud">{FOR.map(([href, h, p]) => <li><a href={href}><h3>{h}</h3><p>{p}</p><span class="go">לעמוד המלא <Icon name="arrowLeft" /></span></a></li>)}</ul>
+    <div class="band-in abroad"><div><h3>מפרסמים בשפה, במטבע ובאזור של הלקוחות שלכם</h3>
+      <p class="lede">לכל עסק מגדירים מדינה, שפת פרסום, מטבע ואזור שירות. המודעות, הדפים והתוכן נכתבים בשפה של הלקוחות ומוצגים רק באזור שבו אתם עובדים.</p></div>
+      <Globe /></div>
+  </div></section>
 
-  <World />
-
-  <section class="wrap sec">
-    <div class="sec-head"><h2>למי המערכת מיועדת</h2></div>
-    <ul class="cells c4">{FOR.map(([href, h, p]) => <li><a href={href}><h3>{h}</h3><p>{p}</p><span class="go">לעמוד המלא <Icon name="arrowLeft" /></span></a></li>)}</ul>
-  </section>
-
-  <section class="wrap sec">
-    <div class="sec-head"><h2>מאמרים ומדריכים</h2><p><a class="go" href="/blog/">כל המאמרים <Icon name="arrowLeft" /></a></p></div>
-    <div class="posts">{latest.map(p => <PostCard post={p} />)}</div>
-  </section>
-
-  <div class="wrap sec"><Faq items={faq} /></div>
+  <div class="wrap sec"><Faq items={faq} open={5} /></div>
   <Cta />
+
+  <section class="wrap sec reads">
+    <div class="sec-head"><h2>מאמרים ומדריכים</h2><p><a class="go" href="/blog/">כל המאמרים <Icon name="arrowLeft" /></a></p></div>
+    <ul>{latest.map(p => <li><a href={`/blog/${p.id}/`}><span class="post-cat">{p.data.category}</span><b>{p.data.title}</b><Icon name="arrowLeft" size={17} /></a></li>)}</ul>
+  </section>
 </Base>
 <!-- the host answers an unknown address with this page: send the visitor to the "not found" page in the language of the address -->
 <script is:inline>{const p=location.pathname,m=p.match(/^\/(en|es|pt|ar)\//);if(!/^\/((en|es|pt|ar)\/?)?(index\.html)?$/.test(p))location.replace((m?'/'+m[1]:'')+'/404.html')}</script>

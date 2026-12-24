@@ -37,7 +37,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 const facts = document.querySelectorAll<HTMLElement>('.spec dd')
 if (facts.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach(e => {
-    const el = e.target as HTMLElement, m = el.textContent!.match(/^(\D*)(\d+)(.*)$/); io.unobserve(el); if (!m) return
+    // only a plain count: a figure with a sign, such as the $300M+ of the experience, is never shown as another number
+    const el = e.target as HTMLElement, m = el.textContent!.match(/^()(\d+)()$/); io.unobserve(el); if (!m) return
     const to = +m[2], t0 = performance.now(), step = (t: number) => { const k = Math.min(1, (t - t0) / 900), v = Math.round(to * (1 - (1 - k) ** 3)); el.textContent = m[1] + v + m[3]; if (k < 1) requestAnimationFrame(step) }
     requestAnimationFrame(step)
   }), { threshold: .6 })

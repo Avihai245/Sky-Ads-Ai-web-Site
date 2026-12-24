@@ -4,16 +4,16 @@ import Icon from './Icon.astro'
 import '../styles/screens.css'
 const ROWS = [['הכנסות מפרסום בחודש', '₪5,530', '₪66,360', 'פי 12', 8.3], ['החזר על כל ₪1', '₪0.7', '₪8.4', 'פי 12', 8.3], ['לידים בחודש', '130', '1,000', 'פי 7.7', 13]] as const
 const WHY = [
-  ['clock', 'עובד 24/7', 'גם בלילה, גם בסוף השבוע וגם בחג. הקמפיינים נבדקים בכל יום, ולידים נכנסים ללוח לאורך כל היממה.'],
-  ['target', 'אלגוריתם מדויק, בלי רגש', 'לא מתאהב במודעה ולא נלחץ מיום חלש. כל החלטה נמדדת מול היעד ומול 28 הימים שלפניה.'],
-  ['integrations', 'רואה את כל המקורות יחד', 'Meta, Google Ads, Search Console, Analytics, האתר והלידים. כך מתקבלות החלטות שאדם לא מספיק לקבל בזמן.'],
+  ['clock', 'עובדת 24/7', 'גם בלילה, בסוף השבוע ובחג. הקמפיינים נבדקים בכל יום.'],
+  ['target', 'לפי נתונים, בלי רגש', 'כל החלטה נמדדת מול היעד ומול 28 הימים שלפניה.'],
+  ['integrations', 'רואה את כל המקורות יחד', 'Meta, Google Ads, Search Console, Analytics, האתר והלידים, במקום אחד.'],
 ] as const
 ---
 <section class="wrap sec proof">
-  <div class="proof-say"><h2>קמפיינר AI שלא ישן, לא מנחש ולא מתעייף</h2>
+  <div class="proof-say"><h2>בודקת כל קמפיין בכל יום, ומסבירה כל שינוי</h2>
     <ul>{WHY.map(([i, h, p]) => <li><span class="ico"><Icon name={i} size={20} /></span><div><h3>{h}</h3><p>{p}</p></div></li>)}</ul></div>
   <figure class="proof-fig">
-    <div class="proof-top"><p>אותו תקציב: ₪7,900 בחודש</p><p class="proof-x"><b>פי 12</b><span>יותר הכנסות אחרי חצי שנה</span></p></div>
+    <div class="proof-top"><p>אותו תקציב, ₪7,900 בחודש. דוגמה להמחשה.</p><p class="proof-x"><b>פי 12</b><span>יותר הכנסות אחרי חצי שנה</span></p></div>
     <dl>{ROWS.map(([k, a, b, x, w]) => <div><dt>{k}<em>{x}</em></dt><dd><span class="vh">לפני: </span><i style={`--w:${w}%`}></i><b>{a}</b><small>לפני</small></dd><dd class="on"><span class="vh">אחרי: </span><i style="--w:100%"></i><b>{b}</b><small>אחרי</small></dd></div>)}</dl>
     <figcaption>דוגמה להמחשה, לא תוצאה של לקוח. התוצאות משתנות לפי התחום, התקציב והשוק.</figcaption>
   </figure>
