@@ -1,6 +1,6 @@
 // The field: a sky read as data. A slow cloud noise sampled on a fixed raster, every cell one dot whose size is the
 // density there. One shader on one quad, about 24 frames a second, only while it is on the screen. With reduced motion
-// it is one still frame; without WebGL the dark ground under it stays as it is.
+// it is one still frame, and so it is on a machine without a graphics chip; without WebGL the dark ground under it stays as it is.
 const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
 const FS = `precision highp float;uniform vec2 r;uniform float t,c,seed,l;
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
@@ -15,10 +15,11 @@ float a=smoothstep(R+.7,R-.7,s)*(.1+.9*d);
 vec3 k=mix(mix(vec3(.22,.32,.5),vec3(.36,.6,1.),d),mix(vec3(.6,.7,.86),vec3(.24,.47,.95),d),l);
 gl_FragColor=vec4(k*a,a)*mix(.58,.42,l);}`
 import { isDark, onTheme } from './theme'
+import { soft } from './soft'
 export function field(cv: HTMLCanvasElement) {
   const gl = cv.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' })
   if (!gl) return
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const still = soft() || matchMedia('(prefers-reduced-motion: reduce)').matches
   const sh = (k: number, s: string) => { const o = gl.createShader(k)!; gl.shaderSource(o, s); gl.compileShader(o); return o }
   const pr = gl.createProgram()!; gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr)
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return
@@ -33,11 +34,11 @@ export function field(cv: HTMLCanvasElement) {
     raf = 0; if (!seen || document.hidden || lost) { last = prev = 0; return }
     // a machine that cannot hold about 22 frames a second gets the still picture (30, a phone saving power, is fine)
     if (prev) slow = now - prev > 45 ? slow + 1 : Math.max(0, slow - .5)
-    prev = now; if (slow > 20) return
+    prev = now; if (slow > 8) return
     if (!last || now - last > 40) { clock += last ? Math.min(.1, (now - last) / 1000) : 0; last = now; paint() }
     raf = requestAnimationFrame(loop)
   }
-  const go = () => { if (seen && !raf && !still && slow <= 20) raf = requestAnimationFrame(loop) }
+  const go = () => { if (seen && !raf && !still && slow <= 8) raf = requestAnimationFrame(loop) }
   new ResizeObserver(() => { size(); paint(); cv.classList.add('up') }).observe(cv)
   new IntersectionObserver(e => { seen = e[0].isIntersecting; go() }).observe(cv)
   onTheme(() => { if (!lost) paint() })

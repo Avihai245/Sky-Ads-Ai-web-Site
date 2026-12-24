@@ -1,6 +1,7 @@
 // The app's glass cloud, without React. The motion is worked out here; the glass is drawn by the graphics card, once
 // for every frame of the screen, so it moves without steps. Without a graphics card the same picture is drawn on a
 // small canvas by the processor. Decoration only: it stops while hidden and is one still frame with reduced motion.
+import { soft } from './soft'
 import { isDark, onTheme } from './theme'
 const SPHERES: [number, number, number, number][] = [
   [-.72, .1, 0, .46], [-.1, -.24, 0, .72], [.62, 0, 0, .54], [.08, .16, .34, .46], [-.06, .16, -.34, .46],
@@ -90,7 +91,8 @@ const hand = (cv: HTMLCanvasElement): Painter | null => {
 }
 
 export function skyCloud(cv: HTMLCanvasElement) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  // without a graphics chip the cloud would be drawn dot by dot on the processor, frame after frame: there it stands still
+  const reduce = soft() || matchMedia('(prefers-reduced-motion: reduce)').matches
   let by = card(cv)
   if (!by) { const c = cv.cloneNode() as HTMLCanvasElement; cv.replaceWith(c); cv = c; by = hand(cv) } // a canvas keeps the first kind it was asked for
   if (!by) return

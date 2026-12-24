@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
-import Field from '../components/Field.astro'
 import Console from '../components/Console.astro'
 import Proof from '../components/Proof.astro'
 import Tour from '../components/Tour.astro'
@@ -27,6 +26,7 @@ const faq: QA[] = [
   { q: 'באילו פלטפורמות היא מפרסמת?', a: 'ב-Facebook, ב-Instagram וב-Google. בנוסף היא עובדת על האתר שלכם, כדי שתופיעו בחיפוש ובתשובות של מנועי AI כמו ChatGPT.' },
 ]
 const app = { '@type': 'SoftwareApplication', '@id': new URL('/#app', Astro.site).href, name: SITE.name, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Marketing automation', operatingSystem: 'Web', url: SITE.app, inLanguage: 'he', description: SITE.description, featureList: FEATURES.map(f => f.nav), publisher: { '@id': new URL('/#org', Astro.site).href }, audience: { '@type': 'BusinessAudience', audienceType: 'בעלי עסקים, סוכנויות פרסום, חברות ונותני שירות בישראל, בארה״ב ובאירופה' } }
+const WORKS = ['Meta', 'Instagram', 'Google Ads', 'Search Console', 'Analytics', 'WordPress', 'WhatsApp', 'Claude', 'ChatGPT']
 const FLOW = [
   ['איסוף', 'נתוני הקמפיינים, הלידים והאתר נקראים בכל יום מהחשבונות שלכם.'],
   ['ניתוח', 'כל קמפיין נבדק מול היעד. פעם בשבוע מושווים 28 הימים האחרונים ל-28 שלפניהם.'],
@@ -49,15 +49,21 @@ const FOR = [
 ] as const
 ---
 <Base title="מערכת AI לניהול שיווק מקצה לקצה | Sky Ads Ai" description="קמפיינר AI שעובד 24/7: בונה ומשפר קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO, ומעביר את התקציב למה שמרוויח. אוטומטי מלא, או באישור שלכם." schema={[app, faqSchema(faq)]}>
-  <section class="hero"><Field seed={3} /><div class="wrap">
-    <div class="hero-in">
-      <h1><span>מערכת AI שהופכת</span> <span>תקציב פרסום</span> <span>לרווח</span></h1>
-      <div><p class="lede">קמפיינר AI שעובד 24/7: בונה קמפיינים, דפים ותוכן, בודק מה מכניס כסף ומעביר לשם את התקציב. לפי נתונים, בלי רגש, ותמיד בתוך התקרה שקבעתם.</p>
+  <section class="hero sky">
+    <div class="sky-bg" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+    <div class="wrap">
+      <div class="sky-in">
+        <p class="pill"><i></i>שיווק מקצה לקצה, על טייס אוטומטי</p>
+        <h1><span>מערכת AI שהופכת</span> <span>תקציב פרסום</span> <span>לרווח</span></h1>
+        <p class="lede">קמפיינר AI שעובד 24/7: בונה קמפיינים, דפים ותוכן, בודק מה מכניס כסף ומעביר לשם את התקציב. לפי נתונים, בלי רגש, ותמיד בתוך התקרה שקבעתם.</p>
         <div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a><a class="btn btn-lg" href="/contact/">שיחה עם הצוות</a></div>
-        <p class="hero-note">פתיחת החשבון חינם. תקציב הפרסום משולם ישירות <span class="nb">ל-Meta</span> <span class="nb">ול-Google</span>.</p></div>
+        <p class="hero-note">פתיחת החשבון חינם. תקציב הפרסום משולם ישירות <span class="nb">ל-Meta</span> <span class="nb">ול-Google</span>.</p>
+      </div>
+      <Console />
+      <div class="works"><p>מתחברת לחשבונות ולכלים שלכם</p><ul translate="no" dir="ltr">{WORKS.map(w => <li>{w}</li>)}</ul></div>
     </div>
-    <Console />
-  </div></section>
+  </section>
+  <script>import '../scripts/sky-video'</script>
 
   <section class="spec" aria-label="המערכת במספרים"><dl class="wrap">
     <div><dt>הוצאות שיווק שמאחורי הניסיון שעליו נבנתה המערכת</dt><dd dir="ltr" style="text-align:right">$300M+</dd></div>

@@ -8,7 +8,7 @@ const site = process.env.SITE_URL || 'https://skyadsai.com'
 export default defineConfig({
   site,
   trailingSlash: 'always',
-  build: { format: 'directory', inlineStylesheets: 'auto' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   integrations: [sitemap({ filter: page => !page.includes('/404') }), i18n()],
 })

@@ -134,7 +134,9 @@ export default function i18n() {
         put(`${lang.code}/rss.xml`, move(readFileSync(join(D, 'rss.xml'), 'utf8')).replace(/<(title|description|category)>([^<]+)</g, (m, k, s) => (HE.test(s) ? `<${k}>${en(feed(norm(un(s)), 'text'))}<` : m)).replace('<language>he-IL<', `<language>${lang.tag}<`))
       }
       const alt = p => [...LANGS.map(l => [l.code === 'he' ? l.tag : l.code, inLang(p, l.code)]), ['x-default', inLang(p, 'en')]].map(([t, u]) => `<xhtml:link rel="alternate" hreflang="${t}" href="${site}${u}"/>`).join('')
-      put('sitemap-0.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${LANGS.flatMap(l => paths.map(p => `<url><loc>${site}${inLang(p, l.code)}</loc>${alt(p)}</url>`)).join('')}</urlset>`)
+      // an article says when it was last changed, so a crawler knows what to read again
+      const when = p => { const d = readFileSync(join(D, p, 'index.html'), 'utf8').match(/article:modified_time" content="(\d{4}-\d\d-\d\d)/)?.[1]; return d ? `<lastmod>${d}</lastmod>` : '' }
+      put('sitemap-0.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${LANGS.flatMap(l => paths.map(p => `<url><loc>${site}${inLang(p, l.code)}</loc>${when(p)}${alt(p)}</url>`)).join('')}</urlset>`)
       mkdirSync('.astro', { recursive: true }); writeFileSync('.astro/i18n-missing.json', JSON.stringify(missing, null, 1))
       const n = Object.entries(missing).map(([c, m]) => `${c}: ${Object.values(m).flat().length}`).join(', ')
       logger.info(`${files.length} pages in ${LANGS.length} languages. Missing translations: ${n}`)

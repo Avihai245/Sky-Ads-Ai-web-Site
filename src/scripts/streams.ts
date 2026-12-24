@@ -1,7 +1,8 @@
 // The streams around the glass cloud. One canvas behind the glass: thin lines from every port into the cloud, light
 // that keeps running along them, and one bright request at a time: in from an AI tool, through the cloud, out to what
-// it does. Stops when not seen; with reduced motion it is one still picture.
+// it does. Stops when not seen; with reduced motion, or without a graphics chip, it is one still picture.
 import { isDark, onTheme } from './theme'
+import { soft } from './soft'
 type Curve = [number, number, number, number, number, number, number, number]
 const PLAY = [[0, 0], [1, 2], [2, 1], [3, 3], [0, 4], [1, 1]] // which tool asks, and which action comes out
 const IN = 1100, THINK = 700, OUT = 1000, REST = 700, TAIL = 22
@@ -10,7 +11,7 @@ const ease = (t: number) => t * t * (3 - 2 * t)
 export function streams(box: HTMLElement) {
   const cv = box.querySelector<HTMLCanvasElement>('.streams-c')!, c = cv.getContext('2d')
   if (!c) return
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const still = soft() || matchMedia('(prefers-reduced-motion: reduce)').matches
   const ins = [...box.querySelectorAll<HTMLElement>('.port.in')], outs = [...box.querySelectorAll<HTMLElement>('.port.out')]
   // the light, drawn once and stamped: no blur is computed while it moves
   const glow = document.createElement('canvas'); glow.width = glow.height = 128

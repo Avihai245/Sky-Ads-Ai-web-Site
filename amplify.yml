@@ -10,6 +10,7 @@ frontend:
       commands:
         - npm run build
         - npm run check
+        - if [ "$AWS_BRANCH" = "main" ]; then node scripts/indexnow.mjs --send; else node scripts/indexnow.mjs; fi
   artifacts:
     baseDirectory: dist
     files:

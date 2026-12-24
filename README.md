@@ -18,10 +18,14 @@ npm run og       # תמונות שיתוף, אחרי שינוי כותרת של 
 | עשרת עמודי היכולות | `src/data/features.ts` |
 | מאמרים | `src/content/blog/*.md` |
 | מילון מושגים | `src/data/glossary.ts` |
-| צבעים ועיצוב | `src/styles/site.css` |
+| צבעים ועיצוב | `src/styles/site.css`, והשכבה של האור והעומק ב-`src/styles/wow.css` |
+| סרטון הפתיח | `public/media/`, ואיך מציירים אותו מחדש: `scripts/sky-film/README.md` |
+| גופנים | `src/styles/fonts.css` |
 | שאר העמודים | `src/pages/` |
 
-מפת האתר, `robots.txt`, `llms.txt` ו-`rss.xml` נוצרים לבד בכל בנייה.
+מפת האתר, `robots.txt`, `llms.txt`, `llms-full.txt` (כל המאמרים בקובץ אחד, לכלי AI) ו-`rss.xml` נוצרים לבד בכל בנייה.
+
+אחרי כל בנייה של הענף הראשי, `scripts/indexnow.mjs` מודיע ל-Bing ולמנועים שתומכים ב-IndexNow אילו עמודים חדשים או השתנו. המפתח הוא הקובץ `public/c1d9d85d530762b158d1ffdf8a98651a.txt`, והוא ציבורי בכוונה. ל-Google אין הודעה כזאת: שם מגישים את מפת האתר פעם אחת ב-Search Console.
 
 ## שפות
 
