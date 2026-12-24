@@ -67,6 +67,13 @@ const TABS = [
   document.getElementById('menu-open')?.addEventListener('click', () => menu.showModal())
   document.getElementById('menu-close')?.addEventListener('click', () => menu.close())
   menu?.addEventListener('click', e => { if (e.target === menu) menu.close() })
+  // the bar at the bottom of a phone steps aside while the reader goes down, and is back on the way up, at the top and at the end
+  const bar = document.querySelector<HTMLElement>('.tabs')!, narrow = matchMedia('(max-width: 960px)')
+  let was = 0, wait = 0
+  addEventListener('scroll', () => {
+    if (wait || !narrow.matches) return
+    wait = requestAnimationFrame(() => { wait = 0; const y = scrollY, d = y - was; if (Math.abs(d) < 8) return; was = y; bar.classList.toggle('away', d > 0 && y > 240 && y + innerHeight < document.documentElement.scrollHeight - 60) })
+  }, { passive: true })
   // clear at the top of the page, solid once the page moved or a menu is open
   const top = document.getElementById('top')!, menus = [...top.querySelectorAll<HTMLButtonElement>('button[aria-expanded]')]
   let atTop = true, timer = 0

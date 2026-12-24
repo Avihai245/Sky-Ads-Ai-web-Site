@@ -11,7 +11,7 @@ import { FEATURES, featureHref } from '../data/features'
     <div class="foot-act"><a class="foot-mail" href={`mailto:${SITE.email}`} dir="ltr"><Icon name="mail" size={18} />{SITE.email}</a></div>
   </div>
   <div class="foot-grid">
-    <nav class="foot-wide" aria-label="יכולות"><p class="foot-h">יכולות</p><ul class="foot-two">{FEATURES.map(f => <li><a href={featureHref(f)}>{f.href === '/mcp/' ? 'חיבור MCP' : f.nav}</a></li>)}</ul></nav>
+    <nav class="foot-wide" aria-label="יכולות"><p class="foot-h">יכולות</p><ul class="foot-two">{FEATURES.map(f => <li><a href={featureHref(f)}><Fragment set:html={(f.href === '/mcp/' ? 'חיבור MCP' : f.nav).replace(/(ו-[A-Z]+)/, '<span class="nb">$1</span>')} /></a></li>)}</ul></nav>
     <nav aria-label="למי זה מתאים"><p class="foot-h">למי זה מתאים</p><ul>{WHO.map(w => <li><a href={w.href}>{w.href === '/services/' ? 'ארה״ב ואירופה' : w.label}</a></li>)}</ul></nav>
     <nav aria-label="המערכת"><p class="foot-h">המערכת</p><ul>
       <li><a href="/how-it-works/">איך זה עובד</a></li><li><a href="/integrations/">חיבורים</a></li><li><a href="/pricing/">מחירים</a></li><li><a href="/security/">אבטחה</a></li><li><a href={LOGIN}>התחברות</a></li>

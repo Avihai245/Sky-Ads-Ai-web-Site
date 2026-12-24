@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro'
 import Crumbs from '../components/Crumbs.astro'
 import Globe from '../components/Globe.astro'
 import Icon from '../components/Icon.astro'
+import Guaranteed from '../components/Guaranteed.astro'
 import Steps from '../components/Steps.astro'
 import Faq from '../components/Faq.astro'
 import Cta from '../components/Cta.astro'
@@ -28,6 +29,8 @@ const AD = {
       <div class="btns" style="margin-top:34px"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a></div></div>
     <Globe />
   </div></section>
+
+  <section class="wrap sec"><Guaranteed level={2} /></section>
 
   <section class="wrap sec"><div class="sec-head"><h2>תחומי שירות</h2><p class="lede">המערכת מזהה את התחום מהאתר, ומתאימה אליו את הדף, את המסר ואת סימון ה-SEO.</p></div>
     <ul class="trade-grid">{TRADES.map(t => <li><b>{t.he}</b><span dir="ltr" lang="en" data-only="he">{t.en}</span></li>)}</ul></section>

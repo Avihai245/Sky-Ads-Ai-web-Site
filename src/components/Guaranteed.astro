@@ -1,0 +1,14 @@
+---
+// Service providers abroad: we also run their Google Guaranteed account (Google renamed the badge to Google Verified in October 2025).
+// The listing is a sample of a business we made up, without ratings and without Google's own marks
+import Icon from './Icon.astro'
+interface Props { level?: 2 | 3 }
+const { level = 3 } = Astro.props
+const H = `h${level}` as 'h2'
+---
+<div class="gg">
+  <div class="gg-say"><p class="gg-tag"><Icon name="checkCircle" size={17} />לנותני שירות בארה״ב ובאירופה</p>
+    <H>אנחנו מנהלים גם את חשבון Google Guaranteed שלכם</H>
+    <p>אלה המודעות המקומיות של Google לנותני שירות, עם תג אימות ליד שם העסק. היום התג נקרא Google Verified. זמין במדינות ובתחומים שבהם Google מציעה את השירות, אחרי שהיא מאשרת את העסק.</p></div>
+  <figure class="gg-ad"><div translate="no" dir="ltr" lang="en"><span class="gg-av" aria-hidden="true">H</span><p><b>Harbor Plumbing</b><em><Icon name="checkCircle" size={16} />Google Verified</em><span>Plumber in Queens, NY</span></p><i aria-hidden="true"><Icon name="phone" size={18} /></i></div><figcaption>דוגמה של עסק שהמצאנו.</figcaption></figure>
+</div>
