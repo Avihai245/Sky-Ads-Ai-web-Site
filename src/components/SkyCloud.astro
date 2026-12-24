@@ -1,7 +1,9 @@
 <canvas class="sky-cloud" aria-hidden="true"></canvas>
 <script>
   import { skyCloud } from '../scripts/sky-cloud'
-  const start = () => document.querySelectorAll<HTMLCanvasElement>('canvas.sky-cloud').forEach(skyCloud)
+  // drawn only when it is about to be seen: on a long page the cloud is far below, and its first frame is real work
+  const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); skyCloud(e.target as HTMLCanvasElement) } }), { rootMargin: '500px' })
+  const start = () => document.querySelectorAll<HTMLCanvasElement>('canvas.sky-cloud').forEach(c => near.observe(c))
   // after the page itself is up, so the cloud never delays the text
   if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 300)
 </script>
