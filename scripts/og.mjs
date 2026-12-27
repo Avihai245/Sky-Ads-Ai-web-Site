@@ -6,19 +6,17 @@ import { dictionary } from '../src/i18n/translate.mjs'
 const require = createRequire(import.meta.url)
 let chromium
 try { ({ chromium } = require('playwright')) } catch { console.error('Playwright is needed only for this script: npm i -D playwright'); process.exit(1) }
-const font = f => `data:font/woff2;base64,${readFileSync(`node_modules/@fontsource/ibm-plex-sans-hebrew/files/ibm-plex-sans-hebrew-${f}-600-normal.woff2`).toString('base64')}`
-const mark = 'M17 42A12 12 0 0 1 16.13 18.03A15 15 0 0 1 45.48 16.09A13 13 0 1 1 47 42Z'
-const arabic = `data:font/woff2;base64,${readFileSync('node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2').toString('base64')}`
-const page = (t, c, dir, code) => `<html dir="${dir}"><style>@font-face{font-family:R;src:url(${arabic});unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:R;src:url(${font('hebrew')});unicode-range:U+0590-05FF,U+20AA}@font-face{font-family:R;src:url(${font('latin')})}
-*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;padding:64px 72px;font-family:R;color:#F3F5F8;display:flex;flex-direction:column;justify-content:space-between;background:#0B0E14;position:relative}
-svg.f{position:absolute;inset:0;z-index:-1;${dir === 'ltr' ? 'transform:scaleX(-1)' : ''}}.b{display:flex;gap:16px;align-items:center;font-size:38px;font-weight:600;letter-spacing:-.02em;direction:ltr;align-self:flex-start}.b i{font-style:normal;color:#84AEFF}
-h1{margin:0;font-size:${t.length > 72 ? 54 : t.length > 58 ? 62 : 72}px;font-weight:600;letter-spacing:${code === 'ar' ? '0' : '-.025em'};line-height:${code === 'ar' ? 1.35 : 1.14};max-width:980px;text-wrap:balance}p{margin:0;padding-top:22px;border-top:1px solid #3A4456;font-size:27px;color:#BAC3D1;font-weight:500}</style>
-<svg class="f" width="1200" height="630">${dots}</svg><div class="b"><svg width="60" height="45" viewBox="0 0 64 48"><path d="${mark}" fill="none" stroke="#F3F5F8" stroke-width="4" stroke-linejoin="round"/></svg><span>Sky Ads <i>Ai</i></span></div><h1>${t}</h1><p>${c}</p></html>`
-// the same field as on the site, drawn once
-const wave = (x, y) => Math.sin(x * .011 + Math.sin(y * .012) * 1.7) * Math.cos(y * .014 - x * .004) * .5 + .5
-let dots = ''
-for (let y = 6; y < 630; y += 12) for (let x = 6; x < 1200; x += 12) { const d = Math.max(0, wave(x, y) - .42) * 1.7 * Math.max(0, 1 - x / 760) * Math.max(0, 1 - y / 560); dots += `<circle cx="${x}" cy="${y}" r="${(.6 + 4 * d).toFixed(1)}" fill="#5B93FF" opacity="${(.12 + .5 * d).toFixed(2)}"/>` }
+const file = f => `data:font/woff2;base64,${readFileSync(`node_modules/${f}`).toString('base64')}`
+const heebo = file('@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.woff2'), latin = file('@fontsource-variable/heebo/files/heebo-latin-wght-normal.woff2'), inter = file('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+const arabic = file('@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2')
+// the logo is the one on the site
+const brand = readFileSync('src/components/Brand.astro', 'utf8'), logo = brand.slice(brand.indexOf('<svg'), brand.lastIndexOf('</svg>') + 6)
+const page = (t, c, dir, code) => `<html dir="${dir}"><style>@font-face{font-family:R;font-weight:100 900;src:url(${arabic});unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:R;src:url(${heebo});font-weight:100 900;unicode-range:U+0590-05FF,U+20AA}@font-face{font-family:R;font-weight:100 900;src:url(${code === 'he' ? latin : inter});unicode-range:U+0000-024F,U+2000-206F,U+20AC}
+*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;padding:60px 72px;font-family:R;color:#0A0F1C;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(56% 74% at ${dir === 'rtl' ? '8%' : '92%'} 6%,rgba(150,195,250,.95),transparent 74%),radial-gradient(60% 70% at 60% 110%,#fff,transparent 70%),#ECEFF3}
+.b{display:flex;gap:22px;align-items:center;direction:ltr;align-self:flex-start}.brand-mark{height:52px;overflow:visible}.brand-mark path{fill:#fff;stroke:#0A0F1C;stroke-width:5.5;stroke-linejoin:round;paint-order:stroke}.brand-word{height:54px;overflow:visible;fill:#0A0F1C}.brand-word rect{fill:#1D9BF0}.brand-ai{fill:#fff}
+h1{margin:0;font-size:${t.length > 72 ? 56 : t.length > 58 ? 64 : 76}px;font-weight:500;letter-spacing:${code === 'ar' ? '0' : '-.03em'};line-height:${code === 'ar' ? 1.35 : 1.1};max-width:1000px;text-wrap:balance}p{margin:0;align-self:flex-start;padding:13px 26px;border:1.5px solid #fff;border-radius:99px;background:rgba(255,255,255,.72);box-shadow:0 20px 40px -26px rgba(30,60,110,.6);font-size:26px;color:#374151}</style>
+<div class="b">${logo}</div><h1>${t}</h1><p>${c}</p></html>`
 const jobs = [['default', 'מערכת AI שמנהלת את השיווק מקצה לקצה', 'קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO, לידים ודוחות']]
 for (const f of readdirSync('src/content/blog')) {
   const s = readFileSync(`src/content/blog/${f}`, 'utf8'), g = k => s.match(new RegExp(`^${k}: '(.*)'$`, 'm'))[1]

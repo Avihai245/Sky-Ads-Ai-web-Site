@@ -21,7 +21,7 @@
 /* the closing strip stays dark in both themes */
 .dusk { color: var(--text); background: var(--ground); }
 :root {
-  --display: "IBM Plex Sans Hebrew", "Heebo Variable", system-ui, sans-serif;
+  --display: "Heebo Variable", system-ui, sans-serif;
   --body: "Heebo Variable", system-ui, -apple-system, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease: cubic-bezier(.2,.75,.2,1);

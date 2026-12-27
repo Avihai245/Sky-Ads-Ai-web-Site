@@ -20,7 +20,7 @@ html[lang^="he"] [data-only]:not([data-only~="he"]) { display: none; }
 [dir="ltr"] .tour-all .tour-tabs button::after { rotate: -135deg; }
 
 /* Arabic: its own typeface, joined letters (no tracking) and room for the marks above and below */
-:lang(ar) { --display: "IBM Plex Sans Arabic", "IBM Plex Sans Hebrew", system-ui, sans-serif; --body: "IBM Plex Sans Arabic", "Heebo Variable", system-ui, sans-serif; }
+:lang(ar) { --display: "IBM Plex Sans Arabic", system-ui, sans-serif; --body: "IBM Plex Sans Arabic", "Heebo Variable", system-ui, sans-serif; }
 html:lang(ar) *:not(.brand *) { letter-spacing: 0 !important; }
 html:lang(ar) h1 { line-height: 1.32; } html:lang(ar) h2 { line-height: 1.36; }
 

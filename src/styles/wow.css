@@ -22,8 +22,7 @@
 main { overflow-x: clip; } main > .wrap.sec { position: relative; }
 main > .wrap.sec::before { content: ""; position: absolute; z-index: -1; inset: 4% auto auto -12%; width: min(980px, 76vw); aspect-ratio: 1.5; background: radial-gradient(closest-side, color-mix(in srgb, var(--series) 13%, transparent), transparent); pointer-events: none; }
 main > .wrap.sec:nth-of-type(even)::before { inset-inline: auto -12%; }
-/* the closing strip stands above the same clouds */
-.cta-band { background: linear-gradient(to bottom, var(--bg), rgba(11, 14, 20, .5) 36%, rgba(11, 14, 20, .28) 74%, #0B0E14), #0B0E14 url(/media/sky-night-v2.webp) center 34% / cover no-repeat; }
+/* the closing strip */
 .cta-band h2 { color: #FFFFFF; text-shadow: 0 2px 26px #0B0E14, 0 0 6px rgba(11, 14, 20, .7); } .cta-band p { color: #EEF2F8; text-shadow: 0 1px 14px #0B0E14, 0 0 4px #0B0E14; } .cta-in > div:not(.btns)::before { display: none; }
 .cta-band .btn:not(.btn-primary) { background: rgba(11, 14, 20, .55); }
 /* inner pages: one soft light behind the heading */
