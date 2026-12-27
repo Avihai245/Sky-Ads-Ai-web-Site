@@ -62,8 +62,6 @@ main > .wrap.sec::before, .page-hero::after, .spec::before, .foot::before { disp
 .mega { background: var(--panel); border-radius: 0 0 28px 28px; box-shadow: 0 40px 70px -40px var(--drop); } .top:has([aria-expanded="true"])::before { background: var(--panel); }
 .mega-l a, .lang-m a { border-radius: 14px; } .mega-l .ico { background: none; } .lang-m { border-radius: 20px; border-color: var(--border); }
 .sheet { border-radius: 28px 28px 0 0; border-top-color: var(--edge); background: var(--bg-2); } .sheet::backdrop { background: rgba(10, 15, 28, .4); }
-.tabs { border-color: var(--edge); background: color-mix(in srgb, var(--panel) 82%, transparent); box-shadow: 0 16px 36px -14px rgba(20, 44, 90, .5); }
-.tabs a[aria-current] { color: var(--on-blue); background: var(--blue); }
 
 /* ── glass ── */
 :is(.con, .tour, .proof-fig, .modes, .modes-t table, .lanes, .gg, .panel, .shot-frame) { border-radius: 26px; border-color: var(--edge); background: var(--glass); box-shadow: var(--lift-2); }
@@ -115,6 +113,16 @@ main:has(> .cta-band:last-of-type) + .foot { margin-top: var(--gap); }
 .film-stop { position: absolute; bottom: clamp(20px, 3.6svh, 40px); inset-inline-end: var(--gut); width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .4); border-radius: 50%; background: rgba(10, 15, 28, .45); color: #FFFFFF; cursor: pointer; } .film-stop[hidden] { display: none; } .film-stop[aria-pressed="false"] .i-off, .film-stop[aria-pressed="true"] .i-on { display: none; }
 .top-mark.far { height: 9svh; } .top.dusk { color: #FFFFFF; background: linear-gradient(rgba(10, 15, 28, .66), rgba(10, 15, 28, .4) 60%, transparent); } .top.dusk .top-link, .top.dusk .btn-ghost { color: #FFFFFF; } .top.dusk .brand-mark path { fill: rgba(255, 255, 255, .16); }
 
+/* where the picture ends it breaks into the dots of the globe, and a light passes through them */
+.film-in, .film-stop { z-index: 1; } .film-in { position: relative; }
+.film-net { position: absolute; z-index: 0; inset: 58% 0 0; pointer-events: none; overflow: hidden; background: rgba(124, 196, 250, .2); --dots: radial-gradient(circle, #000 1.1px, transparent 1.7px) 50% 0 / 13px 13px; --fade: linear-gradient(transparent, #000 46%, rgba(0, 0, 0, .35)); -webkit-mask: var(--dots), var(--fade); -webkit-mask-composite: source-in; mask: var(--dots) intersect, var(--fade); }
+.film-net::before { will-change: transform; transform: translateX(-110%); content: ""; position: absolute; inset: -30% auto -30% 0; width: 46%; background: radial-gradient(closest-side, #9BD8FF, rgba(29, 155, 240, .5) 46%, transparent); }
+
+/* ── the menu ── */
+.menu-btn { display: none; } .sheet summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; } .sheet summary::-webkit-details-marker { display: none; } .sheet summary svg { transition: rotate .2s; color: var(--text-3); } .sheet details[open] summary svg { rotate: 180deg; }
+.sheet .sheet-main, .sheet summary { min-height: 58px; font: 500 22px/1.2 var(--display); letter-spacing: -.02em; border-bottom: 1px solid color-mix(in srgb, var(--text) 9%, transparent); } .sheet-main[aria-current] { color: var(--link); }
+.sheet-grid { padding: 8px 0 12px; } .sheet-grid.one { grid-template-columns: 1fr; } .sheet-lang { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; } .sheet-lang a { display: grid; align-items: center; min-height: 44px; font-size: 15px; color: var(--text-2); } .sheet-lang a[aria-current] { color: var(--text); font-weight: 600; }
+
 /* ── what it is: the glass cloud over the globe ── */
 .sky { padding-top: clamp(54px, 7vw, 120px); } .sky-in { display: grid; justify-items: center; position: relative; z-index: 2; text-align: center; }
 .sky h2 { font-size: clamp(34px, 5vw, 96px); line-height: 1.04; letter-spacing: -.032em; } .sky .lede { margin-top: clamp(14px, 2.2svh, 24px); max-width: 58ch; } .sky .hero-note { margin-top: 14px; color: var(--text-2); max-width: 74ch; }
@@ -128,15 +136,30 @@ main:has(> .cta-band:last-of-type) + .foot { margin-top: var(--gap); }
 /* ── the footer ── */
 .foot { border-top-color: color-mix(in srgb, var(--text) 9%, transparent); --border: color-mix(in srgb, var(--text) 9%, transparent); } .foot .foot-lang a { border-color: var(--edge); background: var(--glass); } .foot .foot-lang a[aria-current] { border-color: transparent; background: var(--blue); color: var(--on-blue); }
 
+@media (max-width: 960px) { .menu-btn { display: inline-grid; place-items: center; width: 46px; height: 46px; margin-inline-end: -10px; padding: 0; color: inherit; } .top-end :is(.lang, .theme) { display: none; } .top.dusk .btn-primary { display: none; } }
 @media (max-width: 960px) { .tour-tabs.tour-tabs [aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--ring); } .tour-all .tour-tabs.tour-tabs [aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--ring); } }
 @media (max-width: 640px) {
   :root { --r: 18px; } .steps, .steps.panel, .cells, .posts, .caps, .caps.panel { gap: 10px; } :is(.steps li, .cells > *, .post, .caps li):nth-child(n) { border-radius: 20px; } :is(.steps li, .cells > *, .post):nth-child(n) { padding: 18px; }
   :is(.con, .tour, .proof-fig, .modes-t table, .gg) { border-radius: 22px; } .cta-band { border-radius: 28px; } .con { margin-inline: 0; }
   .spec dl > div:nth-child(n) { padding: 14px 18px; }
-  .film-in { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } .film h1 { font-size: clamp(40px, 12.4vw, 76px); } html:not(:lang(he)) .film h1 { font-size: clamp(36px, 11vw, 68px); } .film h1 span { display: block; } .film .btn-lg { width: 100%; max-width: 420px; } .film-stop { bottom: auto; top: calc(var(--bar) + 10px); }
+  .film-in { padding-bottom: calc(26px + env(safe-area-inset-bottom)); } .film h1 { font-size: clamp(40px, 12.4vw, 76px); } html:not(:lang(he)) .film h1 { font-size: clamp(30px, 9.3vw, 64px); line-height: 1.1; } html:lang(ar) .film h1:nth-child(n) { line-height: 1.34; } .film h1 span { display: block; } .film .btn-lg { width: 100%; max-width: 420px; }
   .reach { height: 340px; margin-top: 4px; } .reach .sky-cloud { top: 10px; } .place { min-height: 30px; padding: 0 11px; font-size: 12.5px; } .place:nth-of-type(1) { right: 4%; top: 56%; } .place:nth-of-type(2) { left: 4%; top: 62%; } .place:nth-of-type(3) { right: 12%; top: 76%; } .place:nth-of-type(4) { left: 14%; top: 80%; }
 }
+/* a phone held upright: the whole scene in the upper part, wide and sharp, and the words on ink under it */
+@media (max-aspect-ratio: 4/5) {
+  .film { --fh: min(72svh, 118vw); } .film :is(picture, img, video) { inset: 0 0 auto; height: var(--fh); }
+  .film::after { background: linear-gradient(rgba(10, 15, 28, .34), transparent 130px), linear-gradient(transparent calc(var(--fh) * .5), rgba(10, 15, 28, .62) calc(var(--fh) * .78), #0A0F1C calc(var(--fh) - 2px)); }
+  .film-net { inset: calc(var(--fh) * .72) 0 0; } .film-stop { bottom: auto; top: calc(var(--fh) * .66); }
+}
+/* a phone page: one thing at a time, with air around it. Rows of cards are swiped, not stacked */
+@media (max-width: 640px) {
+  :root { --gut: 22px; --gap: 92px; } h2 { font-size: 32px; } .sky h2 { font-size: 38px; }
+  .sky .hero-note, .con-log, .con-spend, .con-chart .key, .proof-say p, .flow span, .mode-both, #control .lede, .abroad .globe ul, .s-camp:nth-child(n+2) { display: none; }
+  :is(.tiles, .aud) { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; gap: 12px; margin-inline: calc(-1 * var(--gut)); padding: 4px var(--gut) 30px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; } :is(.tiles, .aud)::-webkit-scrollbar { display: none; } :is(.tiles, .aud) > li { scroll-snap-align: start; } .aud a { padding: 24px; } .aud h3 { font-size: 21px; } .aud p { font-size: 16px; } .tiles li { padding: 22px; }
+  .flow { display: grid; grid-template-columns: 1fr 1fr; } .flow li:nth-child(n) { padding: 14px 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .film.on .film-net::before { animation: pass 7s cubic-bezier(.45, 0, .55, 1) infinite; } .film:not(.live) .film-net::before { animation-play-state: paused !important; } @keyframes pass { from { transform: translateX(-110%); } to { transform: translateX(330%); } }
   /* the three parts of the sentence arrive one after the other */
   .film h1 span { animation: word .9s var(--ease) both; } .film h1 span:nth-child(2) { animation-delay: .45s; } .film h1 span:nth-child(3) { animation-delay: .9s; } .film-in .btn { animation: word .9s var(--ease) 1.25s both; }
   @keyframes word { from { opacity: 0; transform: translateY(.35em); } }

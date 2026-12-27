@@ -5,8 +5,9 @@ import Icon from './Icon.astro'
 import { SIGNUP } from '../data/site'
 ---
 <section class="film dusk">
-  <picture><source media="(max-aspect-ratio: 4/5)" srcset="/media/brand-p-v1.webp" width="540" height="900" /><img src="/media/brand-v1.webp" alt="ענן לבן מרחף מעל הגגות של פריז" width="1280" height="720" fetchpriority="high" /></picture>
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="/media/brand-p-v2.webp" width="1020" height="1080" /><img src="/media/brand-v1.webp" alt="ענן לבן מרחף מעל הגגות של פריז" width="1280" height="720" fetchpriority="high" /></picture>
   <video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
+  <i class="film-net" aria-hidden="true"></i>
   <div class="film-in">
     <h1><span>מפרסמים כל דבר.</span> <span>בכל מקום.</span> <span>בכמה קליקים.</span></h1>
     <a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a>
@@ -19,11 +20,12 @@ import { SIGNUP } from '../data/site'
     const v = box.querySelector('video')!, stop = box.querySelector<HTMLButtonElement>('.film-stop')!, tall = matchMedia('(max-aspect-ratio: 4/5)')
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
     const av1 = v.canPlayType('video/mp4; codecs="av01.0.05M.10"') === 'probably'
+    const hevc = v.canPlayType('video/mp4; codecs="hvc1.1.6.L120.B0"') === 'probably'
     let seen = true, held = !!calm
-    const source = () => { v.src = `/media/brand${tall.matches ? '-p' : ''}-v1${av1 ? '.av1' : ''}.mp4` }
+    const source = () => { v.src = tall.matches ? `/media/brand-p-v2${av1 ? '.av1' : hevc ? '.hevc' : ''}.mp4` : `/media/brand-v1${av1 ? '.av1' : ''}.mp4` }
     const run = () => { if (seen && !held && !document.hidden) { if (!v.src) source(); v.play().catch(() => {}) } else v.pause() }
     const mark = () => { stop.ariaPressed = String(held) }
-    v.addEventListener('playing', () => { box.classList.add('on') })
+    v.addEventListener('playing', () => { box.classList.add('on', 'live') }); v.addEventListener('pause', () => box.classList.remove('live'))
     stop.addEventListener('click', () => { held = !held; mark(); run() })
     // a turned phone or a resized window gets the cut that fits it
     tall.addEventListener('change', () => { if (v.src) { box.classList.remove('on'); source(); run() } })
