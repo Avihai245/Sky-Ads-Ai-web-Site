@@ -9,7 +9,7 @@ export function globe(root: HTMLElement) {
   const btn = [...root.querySelectorAll<HTMLButtonElement>('[data-lat]')]
   const city = btn.map(b => { const la = Number(b.dataset.lat) * R, lo = Number(b.dataset.lon) * R; return { la, lo, x: Math.cos(la) * Math.sin(lo), y: Math.sin(la), z: Math.cos(la) * Math.cos(lo) } })
   let on = 0, lon = city[0].lo - (still ? 0 : 1.1), lat = .5, seen = false, raf = 0, last = 0, held = 0, wide = cv.clientWidth
-  const NIGHT = { ball: ['#1A2438', '#121927', '#0C1018'], halo: '120,165,255', land: '#8FA6CC', ring: '#84AEFF', here: '#5B93FF', city: '#FFFFFF' }, DAY = { ball: ['#FFFFFF', '#EDF2FB', '#D6E1F4'], halo: '70,120,230', land: '#4F6A9C', ring: '#1A5FEB', here: '#1A5FEB', city: '#0B0E14' }
+  const NIGHT = { ball: ['#1A2438', '#121927', '#0C1018'], halo: '90,175,250', land: '#8FA6CC', ring: '#7CC4FA', here: '#1D9BF0', city: '#FFFFFF' }, DAY = { ball: ['#FFFFFF', '#F3F7FC', '#D5E4F6'], halo: '29,155,240', land: '#60708C', ring: '#1D9BF0', here: '#1D9BF0', city: '#0A0F1C' }
   let ink = NIGHT
   const draw = (t: number) => {
     ink = isDark(root) ? NIGHT : DAY

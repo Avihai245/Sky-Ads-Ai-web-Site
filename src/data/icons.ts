@@ -19,6 +19,7 @@ export const ICONS = {
   "chevronDown": "M6 9l6 6 6-6",
   "chevronLeft": "M15 18l-6-6 6-6",
   "x": "M18 6L6 18M6 6l12 12",
+  "pause": "M7 4v16M17 4v16",
   "play": "M5 3l14 9-14 9z",
   "external": "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3",
   "arrowLeft": "M19 12H5M12 19l-7-7 7-7",

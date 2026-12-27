@@ -6,6 +6,8 @@ import { NAV, WHO, LOGIN, SIGNUP } from '../data/site'
 import { FEATURES, featureHref } from '../data/features'
 const path = Astro.url.pathname
 const on = (href: string) => path === href || (href !== '/' && path.startsWith(href))
+// the home page opens with the film: there the header is light text on it, until the page has moved on
+const film = path === '/'
 const TABS = [
   { label: 'בית', href: '/', icon: 'dashboard' },
   { label: 'יכולות', href: '/features/', icon: 'sparkles' },
@@ -14,8 +16,8 @@ const TABS = [
 ] as const
 ---
 <a class="skip" href="#main">דילוג לתוכן</a>
-<i class="top-mark" aria-hidden="true"></i>
-<header class="top clear" id="top">
+<i class:list={['top-mark', film && 'far']} aria-hidden="true"></i>
+<header class:list={['top', 'clear', film && 'dusk']} data-film={film || undefined} id="top">
   <div class="top-in">
     <a href="/" aria-label="Sky Ads Ai, דף הבית"><Brand size={25} /></a>
     <nav class="top-nav" aria-label="ראשי"><ul>
@@ -76,11 +78,9 @@ const TABS = [
   }, { passive: true })
   // clear at the top of the page, solid once the page moved or a menu is open
   const top = document.getElementById('top')!, menus = [...top.querySelectorAll<HTMLButtonElement>('button[aria-expanded]')]
+  const film = 'film' in top.dataset
   let atTop = true, timer = 0
-  const under = new Set<Element>() // the dark parts of the page that are right behind the header
-  const paint = () => { const menu = menus.some(m => m.ariaExpanded === 'true'); top.classList.toggle('clear', atTop && !menu); top.classList.toggle('dusk', under.size > 0 && !menu) }
-  const dark = new IntersectionObserver(es => { es.forEach(e => under[e.isIntersecting ? 'add' : 'delete'](e.target)); paint() }, { rootMargin: '-38px 0px -92% 0px' })
-  document.querySelectorAll('main > .dusk').forEach(x => dark.observe(x))
+  const paint = () => { const menu = menus.some(m => m.ariaExpanded === 'true'); top.classList.toggle('clear', atTop && !menu); if (film) top.classList.toggle('dusk', atTop && !menu) }
   new IntersectionObserver(e => { atTop = e[0].isIntersecting; paint() }).observe(document.querySelector('.top-mark')!)
   const open = (which: HTMLButtonElement | null, now = false) => { clearTimeout(timer); top.toggleAttribute('data-now', now || (!!which && menus.some(m => m !== which && m.ariaExpanded === 'true'))); menus.forEach(m => { m.ariaExpanded = String(m === which); (m.nextElementSibling as HTMLElement).inert = m !== which }); paint() }
   open(null)
@@ -98,7 +98,7 @@ const TABS = [
   document.querySelectorAll('.theme').forEach(b => b.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#0B0E14' : '#F3F6FB')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#0A0F1C' : '#ECEFF3')
     try { localStorage.setItem('sky-site-theme', next) } catch {}
   }))
 </script>

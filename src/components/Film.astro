@@ -1,0 +1,33 @@
+---
+// The opening: the brand film fills the screen by itself, silent and in a loop, and one sentence stands on it.
+// The first frame is a picture, so the page is complete before the film arrives; the film is fetched after the page has loaded.
+import Icon from './Icon.astro'
+import { SIGNUP } from '../data/site'
+---
+<section class="film dusk">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="/media/brand-p-v1.webp" width="540" height="900" /><img src="/media/brand-v1.webp" alt="ענן לבן מרחף מעל הגגות של פריז" width="1280" height="720" fetchpriority="high" /></picture>
+  <video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="film-in">
+    <h1><span>מפרסמים כל דבר.</span> <span>בכל מקום.</span> <span>בכמה קליקים.</span></h1>
+    <a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a>
+  </div>
+  <button type="button" class="film-stop" aria-pressed="false" aria-label="עצירת הסרטון ברקע" hidden><Icon name="pause" size={17} class="i-on" /><Icon name="play" size={17} class="i-off" /></button>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>('.film')
+  if (box) {
+    const v = box.querySelector('video')!, stop = box.querySelector<HTMLButtonElement>('.film-stop')!, tall = matchMedia('(max-aspect-ratio: 4/5)')
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
+    const av1 = v.canPlayType('video/mp4; codecs="av01.0.05M.10"') === 'probably'
+    let seen = true, held = !!calm
+    const source = () => { v.src = `/media/brand${tall.matches ? '-p' : ''}-v1${av1 ? '.av1' : ''}.mp4` }
+    const run = () => { if (seen && !held && !document.hidden) { if (!v.src) source(); v.play().catch(() => {}) } else v.pause() }
+    const mark = () => { stop.ariaPressed = String(held) }
+    v.addEventListener('playing', () => { box.classList.add('on') })
+    stop.addEventListener('click', () => { held = !held; mark(); run() })
+    // a turned phone or a resized window gets the cut that fits it
+    tall.addEventListener('change', () => { if (v.src) { box.classList.remove('on'); source(); run() } })
+    const start = () => { stop.hidden = false; mark(); new IntersectionObserver(e => { seen = e[0].isIntersecting; run() }).observe(box); document.addEventListener('visibilitychange', run) }
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true })
+  }
+</script>

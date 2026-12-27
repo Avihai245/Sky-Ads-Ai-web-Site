@@ -5,9 +5,9 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-600.css'
 import '../styles/site.css'
 import '../styles/lang.css'
 import '../styles/wow.css'
-import plex from '@fontsource/ibm-plex-sans-hebrew/files/ibm-plex-sans-hebrew-hebrew-600-normal.woff2?url'
+import '../styles/brand.css'
 import heebo from '@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.woff2?url'
-import latin from '@fontsource/ibm-plex-sans-hebrew/files/ibm-plex-sans-hebrew-latin-600-normal.woff2?url'
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import heeboLatin from '@fontsource-variable/heebo/files/heebo-latin-wght-normal.woff2?url'
 import arab from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url'
 import arabText from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url'
@@ -41,7 +41,7 @@ graph.push(...schema)
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
 ---
 <!doctype html>
-<html lang="he-IL" dir="rtl" data-theme="dark">
+<html lang="he-IL" dir="rtl" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -51,7 +51,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     {!noindex && <link rel="canonical" href={url} />}
     {!noindex && LANGS.map(l => <link rel="alternate" hreflang={l.code === 'he' ? l.tag : l.code} href={abs(inLang(Astro.url.pathname, l.code))} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={abs(inLang(Astro.url.pathname, 'en'))} />}
-    <meta name="theme-color" content="#0B0E14" />
+    <meta name="theme-color" content="#ECEFF3" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content="he_IL" />
     <meta property="og:type" content={type} />
@@ -70,9 +70,9 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}, מאמרים`} href="/rss.xml" />
-    <link rel="preload" href={plex} data-latin={latin} data-ar={arab} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={heebo} data-latin={heeboLatin} data-ar={arabText} as="font" type="font/woff2" crossorigin />
-    <script is:inline>try{if(localStorage.getItem('sky-site-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#F3F6FB'}}catch(e){}</script>
+    <link rel="preload" href={heebo} data-latin={inter} data-ar={arab} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={heeboLatin} data-latin="" data-ar={arabText} as="font" type="font/woff2" crossorigin />
+    <script is:inline>try{if(localStorage.getItem('sky-site-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#0A0F1C'}}catch(e){}</script>
     <noscript><style is:inline>.top.clear::before{opacity:1}</style></noscript>
     <script is:inline type="application/ld+json" set:html={ld} />
   </head>

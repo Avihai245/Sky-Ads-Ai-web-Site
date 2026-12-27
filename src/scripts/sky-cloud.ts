@@ -20,12 +20,12 @@ vec4 glass(vec2 p,float k){float E=0.,c=0.;vec3 n=vec3(0.);
 for(int i=0;i<${N};i++){vec4 b=s[i];float R=b.w*k;vec2 d=p-b.xy;float q=length(d);if(q>R+.75)continue;c=max(c,clamp(R+.5-q,0.,1.));float z=sqrt(max(R*R-q*q,0.)),w=exp(${SHARP}.*(b.z+z/u));E+=w;n+=w*vec3(d,z)/R;}
 return E>0.?vec4(normalize(n/E+vec3(0.,0.,1e-4)),c):vec4(0.);}
 void main(){vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y);vec4 o=vec4(0.),g=glass(p,.8);
-if(g.w>0.){float f=pow(1.-max(0.,g.z),2.6),sp=pow(max(0.,dot(g.xyz,H)),64.)*.9;float a=min(1.,.03+.34*f+sp*.55*(1.-day))*g.w;o=vec4(mix(vec3(.745,.847,1.),vec3(.29,.494,.886),day)*a,a);}
+if(g.w>0.){float f=pow(1.-max(0.,g.z),2.6),sp=pow(max(0.,dot(g.xyz,H)),64.)*.9;float a=min(1.,.03+.34*f+sp*.55)*g.w;o=vec4(mix(vec3(.745,.847,1.),vec3(.925,.957,1.),day)*a,a);}
 g=glass(p,1.);
 if(g.w>0.){vec3 n=g.xyz;float dif=max(0.,dot(n,L)),up=.5-.5*n.y,f=pow(1.-max(0.,n.z),2.6),sh=max(0.,dot(n,H)),sp=pow(sh,64.)*.9,so=pow(sh,12.)*.22;
 float ca=pow(max(0.,-dot(n.xy,L.xy))*(1.-n.z*.4),5.)*.5,e=exp(-(n.z-.3)*(n.z-.3)/.014)*.18,t=clamp(.3+.34*up+.45*dif+so,0.,1.);t=t*t*(3.-2.*t);
 float hi=min(1.,sp+ca+f*up*.45),m=(1.-e)*(1.-hi),a=min(1.,.06+.52*f+hi*.82+e*.42)*g.w;
-vec3 k=(mix(vec3(118.,164.,246.),vec3(44.,98.,214.),day)+vec3(96.,66.,9.)*t)/255.*m+hi;o=vec4(min(k,1.)*a,a)+o*(1.-a);}
+vec3 k=(mix(vec3(118.,164.,246.),vec3(168.,203.,247.),day)+mix(vec3(96.,66.,9.),vec3(87.,52.,8.),day)*t)/255.*m+hi;o=vec4(min(k,1.)*a,a)+o*(1.-a);}
 gl_FragColor=o;}`
 
 const card = (cv: HTMLCanvasElement): Painter | null => {
@@ -74,12 +74,12 @@ const hand = (cv: HTMLCanvasElement): Painter | null => {
           let nx = X[k] / e, ny = Y[k] / e, nz = Z[k] / e
           const l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l
           const fres = Math.pow(1 - Math.max(0, nz), 2.6), sh = Math.max(0, nx * hx + ny * hy + nz * hz), spec = Math.pow(sh, 64) * .9
-          if (inner) { d[o] = day ? 74 : 190; d[o + 1] = day ? 126 : 216; d[o + 2] = day ? 226 : 255; d[o + 3] = 255 * Math.min(1, .03 + .34 * fres + (day ? 0 : spec * .55)) * C[k]; continue }
+          if (inner) { d[o] = day ? 236 : 190; d[o + 1] = day ? 244 : 216; d[o + 2] = 255; d[o + 3] = 255 * Math.min(1, .03 + .34 * fres + spec * .55) * C[k]; continue }
           const dif = Math.max(0, nx * lx + ny * ly + nz * lz), up = .5 - .5 * ny, soft = Math.pow(sh, 12) * .22
           const cau = Math.pow(Math.max(0, -(nx * lx + ny * ly)) * (1 - nz * .4), 5) * .5, edge = Math.exp(-(nz - .3) * (nz - .3) / .014) * .18
           let lt = Math.max(0, Math.min(1, .3 + .34 * up + .45 * dif + soft)); lt = lt * lt * (3 - 2 * lt)
           const hi = Math.min(1, spec + cau + fres * up * .45), m = (1 - edge) * (1 - hi), a = Math.min(1, .06 + .52 * fres + hi * .82 + edge * .42) * C[k]
-          const R = ((day ? 44 : 118) + 96 * lt) * m + 255 * hi, G = ((day ? 98 : 164) + 66 * lt) * m + 255 * hi, B = ((day ? 214 : 246) + 9 * lt) * m + 255 * hi
+          const R = ((day ? 168 : 118) + (day ? 87 : 96) * lt) * m + 255 * hi, G = ((day ? 203 : 164) + (day ? 52 : 66) * lt) * m + 255 * hi, B = ((day ? 214 : 246) + 9 * lt) * m + 255 * hi
           const da = d[o + 3] / 255, oa = a + da * (1 - a)
           if (oa > 0) { d[o] = (R * a + d[o] * da * (1 - a)) / oa; d[o + 1] = (G * a + d[o + 1] * da * (1 - a)) / oa; d[o + 2] = (B * a + d[o + 2] * da * (1 - a)) / oa }
           d[o + 3] = 255 * oa

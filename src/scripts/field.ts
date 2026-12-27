@@ -12,7 +12,7 @@ d=smoothstep(.4,.82,d);
 vec2 v=q/r;d*=smoothstep(1.02,.12,v.x)*smoothstep(-.05,.45,v.y);
 float s=length(gl_FragCoord.xy-q),R=c*(.07+.36*d);
 float a=smoothstep(R+.7,R-.7,s)*(.1+.9*d);
-vec3 k=mix(mix(vec3(.22,.32,.5),vec3(.36,.6,1.),d),mix(vec3(.6,.7,.86),vec3(.24,.47,.95),d),l);
+vec3 k=mix(mix(vec3(.22,.32,.5),vec3(.3,.66,.98),d),mix(vec3(.6,.7,.84),vec3(.2,.62,.94),d),l);
 gl_FragColor=vec4(k*a,a)*mix(.58,.42,l);}`
 import { isDark, onTheme } from './theme'
 import { soft } from './soft'

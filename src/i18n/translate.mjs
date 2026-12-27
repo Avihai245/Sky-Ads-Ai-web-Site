@@ -100,7 +100,7 @@ export function translatePage(html, { lang, find: look, site, path }) {
   all(doc, n => {
     if (n.tagName === 'html') { attr(n, 'lang').value = lang.tag; attr(n, 'dir').value = lang.dir }
     if (get(n, 'property') === 'og:locale') attr(n, 'content').value = lang.og
-    if (get(n, 'rel') === 'preload' && get(n, 'as') === 'font') attr(n, 'href').value = attr(n, `data-${lang.code === 'ar' ? 'ar' : 'latin'}`).value
+    if (get(n, 'rel') === 'preload' && get(n, 'as') === 'font') { const own = get(n, `data-${lang.code === 'ar' ? 'ar' : 'latin'}`); if (own) attr(n, 'href').value = own; else n.attrs = n.attrs.filter(a => a.name !== 'rel') }
     if (attr(n, 'data-lang')) { n.attrs = n.attrs.filter(a => a.name !== 'aria-current'); if (get(n, 'data-lang') === lang.code) n.attrs.push({ name: 'aria-current', value: 'true' }) }
     if (attr(n, 'data-code')) n.childNodes = [{ nodeName: '#text', value: lang.code.toUpperCase(), parentNode: n }]
   })

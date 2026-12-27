@@ -18,7 +18,7 @@ export function streams(box: HTMLElement) {
   let day = false
   const gc = glow.getContext('2d')!
   const dress = () => {
-    day = !isDark(box); const s = day ? ['26,95,235,1', '46,112,240,.6', '80,140,250,.14', '80,140,250,0'] : ['225,241,255,1', '160,208,255,.62', '96,160,255,.16', '96,160,255,0'], gg = gc.createRadialGradient(64, 64, 0, 64, 64, 64)
+    day = !isDark(box); const s = day ? ['16,130,220,1', '29,155,240,.6', '80,175,245,.14', '80,175,245,0'] : ['225,241,255,1', '160,208,255,.62', '96,160,255,.16', '96,160,255,0'], gg = gc.createRadialGradient(64, 64, 0, 64, 64, 64)
     ;[0, .18, .5, 1].forEach((p, i) => gg.addColorStop(p, `rgba(${s[i]})`)); gc.clearRect(0, 0, 128, 128); gc.fillStyle = gg; gc.fillRect(0, 0, 128, 128)
   }
   dress()
@@ -36,7 +36,7 @@ export function streams(box: HTMLElement) {
     B = outs.map(e => { const x = mid(e), y = e.offsetTop - 5, sx = cx + (x - cx) * .24, sy = cy + u * .08; return [sx, sy, sx + (x - sx) * .12, sy + (y - sy) * .5, x, y - (y - sy) * .55, x, y] })
     // clear outside, fading where they are inside the glass
     const line = (q: Curve, rgb: string, a: number, inwards: boolean) => { const g = c.createLinearGradient(0, q[1], 0, q[7]); g.addColorStop(inwards ? 0 : 1, `rgba(${rgb},${a})`); g.addColorStop(.5, `rgba(${rgb},${a * .8})`); g.addColorStop(inwards ? 1 : 0, `rgba(${rgb},0)`); return g }
-    const calm = day ? '70,110,190' : '150,196,255', hot = day ? '26,95,235' : '150,212,255'
+    const calm = day ? '80,130,190' : '150,196,255', hot = day ? '29,155,240' : '150,212,255'
     ink = [A.map(q => line(q, calm, .5, true)), B.map(q => line(q, calm, .5, false)), A.map(q => line(q, hot, 1, true)), B.map(q => line(q, hot, 1, false))]
   }
   const on = (q: Curve, t: number): [number, number] => { const p = 1 - t, a = p * p * p, b = 3 * p * p * t, d = 3 * p * t * t, e = t * t * t; return [a * q[0] + b * q[2] + d * q[4] + e * q[6], a * q[1] + b * q[3] + d * q[5] + e * q[7]] }

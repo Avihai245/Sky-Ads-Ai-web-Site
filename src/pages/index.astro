@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import Console from '../components/Console.astro'
+import Reach from '../components/Reach.astro'
+import Film from '../components/Film.astro'
 import Proof from '../components/Proof.astro'
 import Tour from '../components/Tour.astro'
 import Streams from '../components/Streams.astro'
@@ -52,21 +54,22 @@ const FOR = [
 ] as const
 ---
 <Base title="מערכת AI לניהול שיווק מקצה לקצה | Sky Ads Ai" description="קמפיינר AI שעובד 24/7: בונה ומשפר קמפיינים, דפי נחיתה, תוכן, SEO ו-GEO, ומעביר את התקציב למה שמרוויח. אוטומטי מלא, או באישור שלכם." schema={[app, faqSchema(faq)]}>
-  <section class="hero sky">
-    <div class="sky-bg" aria-hidden="true"><video muted autoplay loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-    <div class="wrap">
-      <div class="sky-in">
-        <p class="pill"><i></i>שיווק מקצה לקצה, על טייס אוטומטי</p>
-        <h1><span>מערכת AI שהופכת</span> <span>תקציב פרסום</span> <span>לרווח</span></h1>
-        <p class="lede">קמפיינר AI שעובד 24/7: בונה קמפיינים, דפים ותוכן, בודק מה מכניס כסף ומעביר לשם את התקציב. לפי נתונים, בלי רגש, ותמיד בתוך התקרה שקבעתם.</p>
-        <div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP}>פתיחת חשבון</a></div>
-        <p class="hero-note">פתיחת החשבון חינם. 14 ימי הניסיון נספרים רק מהמודעה הראשונה באוויר. תקציב הפרסום משולם ישירות <span class="nb">ל-Meta</span> <span class="nb">ול-Google</span>.</p>
-      </div>
-      <Console />
-      <div class="works"><p>מתחברת לחשבונות ולכלים שלכם</p><ul translate="no" dir="ltr">{WORKS.map(w => <li>{w}</li>)}</ul></div>
+  <Film />
+
+  <section class="sky">
+    <div class="wrap sky-in">
+      <p class="pill"><i></i>שיווק מקצה לקצה, על טייס אוטומטי</p>
+      <h2>מערכת AI שהופכת<br />תקציב פרסום לרווח</h2>
+      <p class="lede">קמפיינר AI שעובד 24/7: בונה קמפיינים, דפים ותוכן, בודק מה מכניס כסף ומעביר לשם את התקציב. לפי נתונים, בלי רגש, ותמיד בתוך התקרה שקבעתם.</p>
+      <p class="hero-note">פתיחת החשבון חינם. 14 ימי הניסיון נספרים רק מהמודעה הראשונה באוויר. תקציב הפרסום משולם ישירות <span class="nb">ל-Meta</span> <span class="nb">ול-Google</span>.</p>
     </div>
+    <Reach />
   </section>
-  <script>import '../scripts/sky-video'</script>
+
+  <section class="wrap sec room">
+    <Console />
+    <div class="works"><p>מתחברת לחשבונות ולכלים שלכם</p><ul translate="no" dir="ltr">{WORKS.map(w => <li>{w}</li>)}</ul></div>
+  </section>
 
   <section class="spec" aria-label="המערכת במספרים"><dl class="wrap">
     <div><dt>הוצאות שיווק שמאחורי הניסיון שעליו נבנתה המערכת</dt><dd dir="ltr" style="text-align:right">$300M+</dd></div>
