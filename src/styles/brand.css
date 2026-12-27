@@ -96,6 +96,15 @@ main > .wrap.sec::before, .page-hero::after, .spec::before, .foot::before { disp
   :is(.cells > *, .post, .caps li, .cans > li)::after { border-radius: inherit; }
 }
 
+/* ── the lines of business above the control room ── */
+.trades.trades { display: block; margin: 0 0 16px; padding: 0; border: 0; min-width: 0; } .trades legend { width: 100%; padding: 0; margin-bottom: 14px; text-align: center; font: 500 clamp(19px, 1.5vw, 26px)/1.3 var(--display); letter-spacing: -.015em; }
+.trades > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; } .trades label { position: relative; cursor: pointer; } .trades input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.trades span { display: flex; align-items: center; justify-content: center; gap: 11px; height: 100%; min-height: 64px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: 20px; background: var(--glass); box-shadow: var(--lift); font-weight: 500; font-size: 17px; line-height: 1.2; transition: background-color .2s, color .2s; } .trades svg { flex: none; color: var(--link); }
+.trades input:checked + span { background: var(--blue); color: var(--on-blue); border-color: transparent; box-shadow: 0 18px 34px -18px rgba(10, 15, 28, .6); } .trades input:checked + span svg { color: inherit; } .trades input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 3px; } .trades + .con { margin-top: 0; }
+@media (hover: hover) and (pointer: fine) { .trades label:hover input:not(:checked) + span { background: var(--glass-2); } }
+
+.con-spend b { white-space: nowrap; } @media (min-width: 641px) { .con-spend li { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) 122px; } }
+
 /* ── the last call: an ink panel with a blue light in it ── */
 .cta-band { width: min(2080px, 100% - 2 * var(--gut)); margin-inline: auto; border-radius: 36px; background: radial-gradient(46% 110% at 14% 0, rgba(29, 155, 240, .34), transparent 74%), linear-gradient(180deg, #1B2233, #0A0F1C); box-shadow: 0 60px 120px -60px rgba(10, 15, 28, .8); }
 .cta-band :is(h2, p) { text-shadow: none; } .cta-band p { color: #C3CBD8; } .cta-band .wrap { width: 100%; padding-inline: clamp(20px, 4vw, 80px); } .cta-band .btn:not(.btn-primary) { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .2); }
@@ -165,8 +174,10 @@ html:not([data-theme="dark"]) .sky { background: linear-gradient(#FFFFFF, transp
 /* a phone page: one thing at a time, with air around it. Rows of cards are swiped, not stacked */
 @media (max-width: 640px) {
   :root { --gut: 22px; --gap: 92px; } h2 { font-size: 32px; } .sky h2 { font-size: 38px; }
-  .sky .hero-note, .con-log, .con-spend, .con-chart .key, .proof-say p, .flow span, .mode-both, #control .lede, .abroad .globe ul, .s-camp:nth-child(n+2) { display: none; }
+  .sky .hero-note, .con-log, .con-chart .key, .con-spend .meter, .proof-say p, .flow span, .mode-both, #control .lede, .abroad .globe ul, .s-camp:nth-child(n+2) { display: none; }
   :is(.tiles, .aud) { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; gap: 12px; margin-inline: calc(-1 * var(--gut)); padding: 4px var(--gut) 30px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; } :is(.tiles, .aud)::-webkit-scrollbar { display: none; } :is(.tiles, .aud) > li { scroll-snap-align: start; } .aud a { padding: 24px; } .aud h3 { font-size: 21px; } .aud p { font-size: 16px; } .tiles li { padding: 22px; }
+  .con-spend.con-spend { display: block; } .con-spend li { padding: 10px 0; } .con-chart.con-chart { border-bottom: 1px solid var(--border); }
+  .trades > div { display: flex; gap: 8px; margin-inline: calc(-1 * var(--gut)); padding: 4px var(--gut) 18px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--gut); } .trades > div::-webkit-scrollbar { display: none; } .trades.trades { margin-bottom: 0; } .trades label { flex: none; } .trades span { min-height: 48px; padding: 6px 17px; border-radius: 99px; font-size: 16px; gap: 8px; }
   .flow { display: grid; grid-template-columns: 1fr 1fr; } .flow li:nth-child(n) { padding: 14px 0; }
 }
 @media (prefers-reduced-motion: no-preference) {

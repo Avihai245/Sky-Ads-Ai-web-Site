@@ -4,34 +4,32 @@ import Icon from './Icon.astro'
 import Up from './screens/Up.astro'
 import '../styles/screens.css'
 import { CAMPAIGNS, DEMO, REV, SPEND, path } from '../data/demo'
+import { TRADES } from '../data/trades'
 const HI = 72, ACTS: Record<number, string> = { 3: 'הושהתה מודעה בלי פניות', 9: 'התקציב עבר לקמפיין המוביל', 16: 'הורחבה המודעה המנצחת', 22: 'עלה דף נחיתה חדש' }
 const X = (i: number) => (i / (REV.length - 1)) * 100, Y = (v: number) => 100 - (v / HI) * 100, line = path(REV, 0, HI)
 const KPI = [['הכנסות מפרסום', '₪66,360', 'פי 12', 'מאז ההתחלה'], ['החזר על כל ₪1', '₪8.4', 'פי 12', 'מאז ההתחלה'], ['לידים החודש', '1,000', '25%', 'מהחודש הקודם'], ['עלות לליד', '₪7.9', 'שיפור 87%', 'מאז ההתחלה']] as const
 // with approval every change waits for a press: in the sample the result is 3% lower than fully automatic (value, and the small figure under it where it changes)
-const ASK = [[64430], [8.2], [970, 21], [8.1]]
-const DO = [
-  { icon: 'campaign', t: 'עוד ₪27 ליום לקמפיין ההשתלות', why: 'כל שקל שם מחזיר ₪9.2, יותר מכל קמפיין אחר' },
-  { icon: 'optimization', t: 'הרחבת המודעה המובילה ל-3 גרסאות', why: 'היא נלחצת פי 2 מהמודעות האחרות' },
-  { icon: 'search', t: 'כותרות חדשות ב-3 עמודים באתר', why: 'הכניסות מגוגל עלו ב-28% בחודשיים' },
-  { icon: 'calendar', t: 'ברכת חנוכה עלתה לאינסטגרם ולפייסבוק', why: 'נוצרה לבד, עם הלוגו והצבעים של העסק' },
-  { icon: 'globe', t: 'גרסה חדשה לדף הנחיתה', why: 'ממירה 9.4% מהכניסות, במקום 6.1%' },
-] as const
-const T = { sum: '₪{v} הכנסות', ago: 'לפני {n} שבועות', one: 'לפני שבוע', two: 'לפני שבועיים', now: 'היום', done: 'בוצע', ok: 'אישור', check: 'בבדיקה', auto: 'שינויים עולים מיד, בלי לחכות לאישור', ask: 'כל שינוי מחכה ללחיצה שלכם. בהדמיה: 3% פחות מאוטומטי מלא' }
+const ICONS_OF = ['campaign', 'optimization', 'search', 'calendar', 'globe'] as const, DO = TRADES[0].acts.map(([t, why], i) => ({ icon: ICONS_OF[i], t, why }))
+const ALT = 'ההכנסות מפרסום עלו מ-{a} ל-{b} שקל בחודש בתוך חצי שנה, וההוצאה נשארה {c} שקל. נתונים להמחשה'
+const T = { alt: ALT, sum: '₪{v} הכנסות', ago: 'לפני {n} שבועות', one: 'לפני שבוע', two: 'לפני שבועיים', now: 'היום', done: 'בוצע', ok: 'אישור', check: 'בבדיקה', auto: 'שינויים עולים מיד, בלי לחכות לאישור', ask: 'כל שינוי מחכה ללחיצה שלכם. בהדמיה: 3% פחות מאוטומטי מלא' }
 const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני 3 שעות', 'אתמול']
 ---
-<div class="con" data-rev={REV.join()} data-acts={JSON.stringify(ACTS)} data-t={JSON.stringify(T)} role="group" aria-label="הדגמה של המערכת בעבודה">
+<fieldset class="trades"><legend>בוחרים תחום ורואים דוגמה</legend>
+  <div>{TRADES.map((t, i) => <label><input type="radio" name="con-trade" value={i} checked={i === 0} autocomplete="off" /><span><Icon name={t.icon} size={22} />{t.tab}</span></label>)}</div>
+</fieldset>
+<div class="con" data-trades={JSON.stringify(TRADES.map(({ tab, icon, ...t }) => t))} data-acts={JSON.stringify(ACTS)} data-t={JSON.stringify(T)} role="group" aria-label="הדגמה של המערכת בעבודה">
   <div class="con-top">
     <p><b>מרפאת שיניים סמייל</b><span>{DEMO}</span><span class="con-why" aria-live="polite">{T.auto}</span></p>
     <fieldset class="seg"><legend class="vh">מצב עבודה בהדגמה</legend><label><input type="radio" name="con-mode" value="auto" checked /><span>אוטומטי מלא</span></label><label><input type="radio" name="con-mode" value="ask" /><span>עם אישור שלי</span></label></fieldset>
   </div>
   <div class="con-in">
     <div class="con-data">
-      <dl class="con-kpi">{KPI.map(([k, v, up, note], i) => <div data-ask={ASK[i].join()}><dt>{k}</dt><dd>{v}</dd><dd class="sub"><Up note={note}>{up}</Up></dd></div>)}</dl>
+      <dl class="con-kpi">{KPI.map(([k, v, up, note]) => <div><dt>{k}</dt><dd>{v}</dd><dd class="sub"><Up note={note}>{up}</Up></dd></div>)}</dl>
       <figure class="con-chart">
         <figcaption>הכנסות מפרסום, חצי שנה<span class="key"><i class="k-rev"></i>הכנסות <i class="k-sp"></i>הוצאה <i></i>שיפור של המערכת</span></figcaption>
         <div class="plot" dir="ltr">
           {[60, 40, 20].map(v => <span class="grid" style={`top:${Y(v)}%`}><small>₪{v},000</small></span>)}
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="ההכנסות מפרסום עלו מ-5,500 ל-66,400 שקל בחודש בתוך חצי שנה, וההוצאה נשארה 7,900 שקל. נתונים להמחשה"><path class="area" d={`${line} L100 100 L0 100Z`} /><path class="line" d={line} /><path class="spend" d={`M0 ${Y(SPEND)}H100`} /></svg>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={ALT.replace('{a}', '5,500').replace('{b}', '66,400').replace('{c}', '7,900')}><path class="area" d={`${line} L100 100 L0 100Z`} /><path class="line" d={line} /><path class="spend" d={`M0 ${Y(SPEND)}H100`} /></svg>
           {Object.keys(ACTS).map(k => <i class="pt" style={`left:${X(+k)}%;top:${Y(REV[+k])}%`}></i>)}
           <i class="cross" hidden></i><div class="tip" dir="rtl" hidden></div>
         </div>
@@ -49,7 +47,9 @@ const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני
   const el = document.querySelector<HTMLElement>('.con')
   if (el) {
     // the line answers to the pointer
-    const rev = el.dataset.rev!.split(',').map(Number), acts = JSON.parse(el.dataset.acts!), T = JSON.parse(el.dataset.t!) as Record<string, string>, plot = el.querySelector<HTMLElement>('.plot')!, tip = plot.querySelector<HTMLElement>('.tip')!, cross = plot.querySelector<HTMLElement>('.cross')!
+    type Trade = { name: string; rev: number[]; spend: number; step: number; kpi: number[][]; camp: [string, number][]; acts: [string, string][] }
+    const trades = JSON.parse(el.dataset.trades!) as Trade[]; let trade = trades[0], rev = trade.rev
+    const acts = JSON.parse(el.dataset.acts!), T = JSON.parse(el.dataset.t!) as Record<string, string>, plot = el.querySelector<HTMLElement>('.plot')!, tip = plot.querySelector<HTMLElement>('.tip')!, cross = plot.querySelector<HTMLElement>('.cross')!
     plot.addEventListener('pointermove', e => {
       const b = plot.getBoundingClientRect(), i = Math.max(0, Math.min(rev.length - 1, Math.round((e.clientX - b.left) / b.width * (rev.length - 1)))), x = i / (rev.length - 1)
       const ago = rev.length - 1 - i; cross.hidden = tip.hidden = false; cross.style.left = `${x * 100}%`
@@ -78,15 +78,36 @@ const WHEN = ['עכשיו', 'לפני 14 דקות', 'לפני שעה', 'לפני
     const next = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(() => { if (seen && !document.hidden) step(); else next(1200) }, ms) }
     // the four figures follow the mode: the digits are swapped inside the text the page already has, so the sign and the language stay
     const lang = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US', say = (v: number) => v.toLocaleString(lang, { maximumFractionDigits: 1 }), num = (t: string) => Number(t.replace(lang === 'pt-BR' ? /\./g : /,/g, '').replace(',', '.'))
-    const kpi = [...el.querySelectorAll<HTMLElement>('.con-kpi > div')].map(d => { const v = d.querySelector('dd')!, s = d.querySelector('.sub b')!, [a, b] = d.dataset.ask!.split(',').map(Number); return { v, s, auto: num(v.textContent!.match(/[\d.,]+/)![0]), ask: a, sub: [s.textContent!.match(/\d+/)![0], b ? String(b) : ''] } })
-    const figures = () => kpi.forEach(k => {
-      const from = num(k.v.textContent!.match(/[\d.,]+/)![0]), to = ask ? k.ask : k.auto, t0 = performance.now()
-      const step = (t: number) => { const f = still ? 1 : Math.min(1, (t - t0) / 450), x = from + (to - from) * (1 - (1 - f) ** 3); k.v.textContent = k.v.textContent!.replace(/[\d.,]+/, say(to % 1 ? Math.round(x * 10) / 10 : Math.round(x))); if (f < 1) requestAnimationFrame(step) }
-      requestAnimationFrame(step); if (k.sub[1]) k.s.textContent = k.s.textContent!.replace(/\d+/, ask ? k.sub[1] : k.sub[0])
-    })
+    const kpi = [...el.querySelectorAll<HTMLElement>('.con-kpi > div')].map(d => ({ v: d.querySelector('dd')!, s: d.querySelector('.sub b')! })), swap = (n: Element, v: number, re = /[\d.,]*\d/) => { n.textContent = n.textContent!.replace(re, say(v)) }
+    let run = 0
+    // runs a change over half a second; a newer one takes its place
+    const ease = (draw: (f: number) => void) => { const me = ++run, t0 = performance.now(), tick = (t: number) => { if (me !== run) return; const f = still ? 1 : Math.max(0, Math.min(1, (t - t0) / 500)); draw(1 - (1 - f) ** 3); if (f < 1) requestAnimationFrame(tick) }; requestAnimationFrame(tick) }
+    const figures = (also?: (f: number) => void) => {
+      const from = kpi.map(k => num(k.v.textContent!.match(/[\d.,]*\d/)![0]))
+      kpi.forEach((k, i) => { const [, , up, upAsk] = trade.kpi[i]; swap(k.s, ask && upAsk ? upAsk : up) })
+      ease(f => { kpi.forEach((k, i) => { const to = trade.kpi[i][ask ? 1 : 0], x = from[i] + (to - from[i]) * f; swap(k.v, to < 100 ? Math.round(x * 10) / 10 : Math.round(x)) }); also?.(f) })
+    }
+    // another line of business: the same screen, with its own figures, line, campaigns and actions
+    const svg = plot.querySelector('svg')!, [area, line, spend] = svg.querySelectorAll('path'), pts = [...plot.querySelectorAll<HTMLElement>('.pt')], at = Object.keys(acts).map(Number), camps = [...el.querySelectorAll('.con-spend li')]
+    let shown = rev.map(v => v / (trade.step * 3.6)), cost = trade.spend / (trade.step * 3.6)
+    const draw = (v: number[], c: number) => {
+      const d = v.map((y, i) => `${i ? 'L' : 'M'}${(i / (v.length - 1) * 100).toFixed(2)} ${(100 - y * 100).toFixed(2)}`).join(' ')
+      line.setAttribute('d', d); area.setAttribute('d', `${d} L100 100 L0 100Z`); spend.setAttribute('d', `M0 ${100 - c * 100}H100`); pts.forEach((p, i) => { p.style.top = `${100 - v[at[i]] * 100}%` }); shown = v; cost = c
+    }
+    const turn = (t: Trade) => {
+      trade = t; rev = t.rev; cross.hidden = tip.hidden = true
+      el.querySelector('.con-top b')!.textContent = t.name
+      plot.querySelectorAll('.grid small').forEach((g, i) => { swap(g, t.step * (3 - i) * 1000) })
+      const top = Math.max(10, t.camp[0][1] * 1.08); camps.forEach((li, i) => { const [name, back] = t.camp[i]; li.querySelector('span')!.textContent = name; swap(li.querySelector('b')!, back); li.querySelector<HTMLElement>('.meter i')!.style.width = `${back / top * 100}%` })
+      list.querySelectorAll<HTMLElement>('li').forEach(li => { const [a, why] = t.acts[+li.dataset.i!]; li.querySelector('b')!.textContent = a; li.querySelector('p')!.textContent = why })
+      svg.setAttribute('aria-label', T.alt.replace('{a}', say(Math.round(rev[0] * 1000))).replace('{b}', say(Math.round(rev.at(-1)! * 1000))).replace('{c}', say(t.spend * 1000)))
+      const from = shown, was = cost, to = rev.map(v => v / (t.step * 3.6)), will = t.spend / (t.step * 3.6)
+      figures(f => draw(from.map((v, i) => v + (to[i] - v) * f), was + (will - was) * f))
+    }
+    document.querySelectorAll<HTMLInputElement>('[name=con-trade]').forEach(r => r.addEventListener('change', () => { if (r.checked) { turn(trades[+r.value]); r.parentElement!.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth' }) } }))
     el.querySelectorAll<HTMLInputElement>('[name=con-mode]').forEach(r => r.addEventListener('change', () => {
       if (!r.checked) return
-      ask = r.value === 'ask'; clearTimeout(timer); figures(); el.querySelector('.con-why')!.textContent = ask ? T.ask : T.auto
+      ask = r.value === 'ask'; clearTimeout(timer); turn(trade); el.querySelector('.con-why')!.textContent = ask ? T.ask : T.auto
       const now = list.querySelector<HTMLElement>('.now'); if (now) done(now)
       clearTimeout(timer); if (ask || !still) next(250)
     }))
