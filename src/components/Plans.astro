@@ -1,0 +1,38 @@
+---
+import Ticks from './Ticks.astro'
+import { AUTOPILOT, num, rowsOf, type Plan } from '../data/plans'
+interface Props { id: string; title: string; text: string; plans: Plan[]; agency?: boolean; href: string; label: string }
+const { id, title, text, plans, agency = false, href, label } = Astro.props
+const rows = rowsOf(plans, agency)
+const ticks = (p: Plan) => [
+  agency ? `עד ${p.clients} לקוחות` : 'עסק אחד',
+  `${num(p.credits)} קרדיטים בכל חודש`,
+  `טייס אוטומטי: ${AUTOPILOT[p.autopilot]}`,
+  ...(p.whiteLabel ? ['White Label: הדומיין, הלוגו והמייל שלכם'] : []),
+]
+---
+<section class="sec" aria-labelledby={id}>
+  <div class="sec-head"><h2 id={id}>{title}</h2><p class="lede">{text}</p></div>
+  <div class="plans">{plans.map(p => (
+    <div class="panel pad plan">
+      <h3>{p.name}</h3>
+      <p class="plan-sum"><b dir="ltr" translate="no">${p.price}</b> <span>לחודש</span></p>
+      <Ticks items={ticks(p)} />
+      <a class="btn btn-primary" href={href}>{label}</a>
+    </div>))}
+  </div>
+  <div class="panel table-x plan-all" tabindex="0" role="region" aria-labelledby={`${id}-all`}><table class="table">
+    <caption id={`${id}-all`}>מה כלול בכל תוכנית, לחודש</caption>
+    <thead><tr><th scope="col">שירות</th>{plans.map(p => <th scope="col">{p.name}</th>)}</tr></thead>
+    <tbody>{rows.map(([h, v]) => <tr><th scope="row">{h}</th>{v.map(x => <td class:list={{ off: x === 'לא כלול' }}>{x}</td>)}</tr>)}</tbody>
+  </table></div>
+</section>
+<style>
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .plan { display: flex; flex-direction: column; } .plan h3 { font-size: clamp(20px, 1.5vw, 28px); }
+  .plan-sum { margin: 10px 0 18px; color: var(--text-2); } .plan-sum b { font-size: clamp(40px, 3.4vw, 64px); font-weight: 600; letter-spacing: -.03em; line-height: 1; color: var(--text); }
+  .plan .btn { margin-top: auto; } .plan :global(.ticks) { margin-bottom: 24px; }
+  .plan-all { margin-top: 16px; } .plan-all table { min-width: 620px; } .plan-all caption { padding: 16px clamp(14px, 1.5vw, 30px); text-align: start; font-weight: 600; }
+  .plan-all .off { color: var(--text-3); }
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+</style>
