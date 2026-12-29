@@ -1,4 +1,4 @@
-// The plans and their prices, as approved on Dec 29 2026. The source is the product's own list (Sky-Ads-AI, supabase/functions/_shared/plans.ts):
+// The plans and their prices, as approved on Dec 29 2026 (the first business plan went from 67 to 37 later that day). The source is the product's own list (Sky-Ads-AI, supabase/functions/_shared/plans.ts):
 // a number that changes there changes here too. USD a month, before VAT. null: no number of its own, as much as the credits allow.
 export type Autopilot = 'recommend' | 'approve' | 'full'
 export type Plan = {
@@ -13,7 +13,7 @@ export const AGENCY_PLANS: Plan[] = [
   { name: 'תוכנית צמיחה', price: 497, clients: 50, credits: 15000, whiteLabel: true, pictures: 40, videos: 5, ads: null, landing: null, texts: null, articles: null, links: null, sites: null, answers: true, autopilot: 'full', insta: null, team: null, mcp: 'act' },
 ]
 export const BUSINESS_PLANS: Plan[] = [
-  { name: 'תוכנית בסיסית', price: 67, clients: 1, credits: 1000, whiteLabel: false, pictures: 10, videos: 1, ads: 5, landing: 1, texts: 10, articles: 0, links: 0, answers: false, autopilot: 'recommend', insta: 0, mcp: 'none' },
+  { name: 'תוכנית בסיסית', price: 37, clients: 1, credits: 500, whiteLabel: false, pictures: 10, videos: 0, ads: 5, landing: 1, texts: 10, articles: 0, links: 0, answers: false, autopilot: 'recommend', insta: 0, mcp: 'none' },
   { name: 'תוכנית מקצועית', price: 97, clients: 1, credits: 2100, whiteLabel: false, pictures: 20, videos: 3, ads: 12, landing: 2, texts: 10, articles: 2, links: 10, answers: false, autopilot: 'approve', insta: 0, mcp: 'read' },
   { name: 'תוכנית צמיחה', price: 247, clients: 1, credits: 7200, whiteLabel: false, pictures: 40, videos: 5, ads: null, landing: null, texts: null, articles: null, links: null, answers: true, autopilot: 'full', insta: null, mcp: 'act' },
 ]
