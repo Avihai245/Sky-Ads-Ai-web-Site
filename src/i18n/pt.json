@@ -4359,7 +4359,6 @@
 "יש לי יותר מ-50 לקוחות. מה עושים?": "Tenho mais de 50 clientes. O que faço?",
 "כותבים לנו כמה לקוחות יש לכם, ונחזור עם הצעה מתאימה.": "Escreva para nós dizendo quantos clientes você tem, e voltamos com uma proposta adequada.",
 "מחיר חודשי קבוע, לפי הגודל שלכם": "Um preço mensal fixo, conforme o seu tamanho",
-"שלוש תוכניות לבעלי עסק ושלוש לסוכנויות. המחירים בדולרים, לחודש, לפני מע״מ.": "Três planos para negócios e três para agências. Preços em dólares americanos, por mês, sem impostos.",
 "תוכנית בסיסית": "Plano Básico",
 "תוכנית מקצועית": "Plano Profissional",
 "תוכנית צמיחה": "Plano Crescimento",
@@ -4410,5 +4409,10 @@
 "15,000 קרדיטים בכל חודש": "15,000 créditos por mês",
 "מספר לקוחות": "Número de clientes",
 "איך נכנסים למערכת?": "Como faço para entrar?",
-"עם קוד שנשלח למייל, או בלחיצה על הכפתור של Google. אין סיסמה.": "Com um código enviado por e-mail ou pelo botão do Google. Não há senha."
+"עם קוד שנשלח למייל, או בלחיצה על הכפתור של Google. אין סיסמה.": "Com um código enviado por e-mail ou pelo botão do Google. Não há senha.",
+"שלוש תוכניות לבעלי עסק ושלוש לסוכנויות. בוחרים למי, ורואים את המחירים. הם בדולרים, לחודש, לפני מע״מ.": "Três planos para negócios e três para agências. Escolha para quem é e veja os preços, em dólares americanos, por mês, sem impostos.",
+"למי התוכנית?": "Para quem é o plano?",
+"בעלי עסק": "Negócios",
+"סוכנויות וחברות": "Agências e empresas",
+"החל מ-": "A partir de"
 }
