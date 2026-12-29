@@ -15,7 +15,7 @@ const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).hre
       <h2 >פנייה ישירה</h2>
       <p class="muted">כתבו אל <a class="link" href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></p>
       <p class="muted" style="margin-top:14px">כבר יש לכם חשבון? <a class="link" href={LOGIN}>התחברו</a>, ותוכלו לשאול את העוזר שבתוך המערכת.</p>
-      <p class="muted" style="margin-top:14px">רוצים להתחיל לבד? <a class="link" href={SIGNUP}>פתחו חשבון חינם</a>.</p>
+      <p class="muted" style="margin-top:14px">רוצים להתחיל לבד? <a class="link" href={SIGNUP}>פתחו חשבון</a>.</p>
       <p class="muted" style="margin-top:14px">תשובות מהירות נמצאות ב<a class="link" href="/faq/">שאלות הנפוצות</a>.</p>
     </div>
     <form class="panel pad form" id="contact" data-endpoint={endpoint} data-mail={SITE.email} data-t={JSON.stringify(T)}>

@@ -1,35 +1,33 @@
 ---
 import Base from '../layouts/Base.astro'
 import PageHero from '../components/PageHero.astro'
-import Ticks from '../components/Ticks.astro'
+import Plans from '../components/Plans.astro'
 import Faq from '../components/Faq.astro'
 import Cta from '../components/Cta.astro'
 import { SIGNUP_AGENCY, SIGNUP_BUSINESS } from '../data/site'
+import { AGENCY_PLANS, BUSINESS_PLANS, TOPUP_FROM, num } from '../data/plans'
 import { faqSchema } from '../data/schema'
 const crumbs = [{ name: 'מחירים', href: '/pricing/' }]
 const faq = [
-  { q: 'מתי מתחילים 14 ימי הניסיון?', a: 'מהרגע שהמודעה הראשונה שלכם באמת באוויר, ולא מיום ההרשמה. עד אז אפשר לבנות, לבדוק ולהכין בלי לחץ של זמן.' },
+  { q: 'מה זה קרדיטים?', a: 'הקרדיטים משמשים ליצירה עם AI במערכת: תמונות, סרטונים, מודעות וטקסטים. כל תוכנית כוללת כמות חודשית, והמחיר בקרדיטים מוצג לפני כל יצירה.' },
+  { q: 'מה קורה כשהקרדיטים נגמרים?', a: `אפשר להוסיף חבילת קרדיטים, החל מ-$${TOPUP_FROM.price} עבור ${num(TOPUP_FROM.credits)} קרדיטים, או לעבור לתוכנית גדולה יותר. קרדיטים חודשיים שלא נוצלו לא עוברים לחודש הבא.` },
   { q: 'תקציב הפרסום כלול במחיר?', a: 'לא. את תקציב הפרסום משלמים ישירות ל-Meta ול-Google, מאמצעי התשלום שבחשבון המודעות שלכם. הכסף לא עובר דרכנו.' },
-  { q: 'למה אין כאן מחירון?', a: 'המחיר תלוי במספר הלקוחות או העסקים ובהיקף השימוש. כותבים לנו כמה מילים ומקבלים הצעה ברורה לפני שמתחייבים.' },
-  { q: 'יצירה של תמונות וסרטונים עולה בנפרד?', a: 'ליצירה עם AI יש עלות שתלויה בסוג ובאורך. המחיר מוצג לפני שלוחצים, כך שאין הפתעות.' },
-  { q: 'צריך כרטיס אשראי כדי לפתוח חשבון?', a: 'פתיחת החשבון חינם. לפרסום עצמו צריך אמצעי תשלום בחשבון המודעות ב-Meta או ב-Google.' },
+  { q: 'המחירים כוללים מע״מ?', a: 'לא. המחירים הם בדולרים, לחודש, לפני מע״מ.' },
+  { q: 'יש לי יותר מ-50 לקוחות. מה עושים?', a: 'כותבים לנו כמה לקוחות יש לכם, ונחזור עם הצעה מתאימה.' },
 ]
 ---
-<Base title="מחירים: כמה עולה Sky Ads Ai" description="פתיחת חשבון חינם. 14 ימי ניסיון שנספרים רק מהמודעה הראשונה באוויר. תקציב הפרסום משולם ישירות ל-Meta ול-Google. כך עובד התשלום." crumbs={crumbs} schema={[faqSchema(faq)]}>
-  <PageHero h1="פתיחה חינם, ותשלום לפי היקף העבודה" lede="אפשר לפתוח חשבון, לבנות קמפיין ולהכין מודעות בלי לשלם. 14 ימי הניסיון נספרים רק מהמודעה הראשונה שבאמת עלתה." crumbs={crumbs} />
+<Base title="מחירים: כמה עולה Sky Ads Ai" description="שלוש תוכניות לבעלי עסק, החל מ-$67 לחודש, ושלוש לסוכנויות, החל מ-$97 לחודש. מה כלול בכל תוכנית, כמה קרדיטים יש בה ועל מה משלמים בנפרד." crumbs={crumbs} schema={[faqSchema(faq)]}>
+  <PageHero h1="מחיר חודשי קבוע, לפי הגודל שלכם" lede="שלוש תוכניות לבעלי עסק ושלוש לסוכנויות. המחירים בדולרים, לחודש, לפני מע״מ." crumbs={crumbs} />
   <div class="wrap">
-    <div class="two">
-      <div class="panel pad who"><h2>לבעלי עסק</h2><p class="muted" style="margin-top:8px">עסק אחד, בניהול עצמי.</p><Ticks items={['קמפיינים אוטומטיים ב-Meta וב-Google', 'מודעות, דפי נחיתה ופוסטים', 'לוח לידים עם WhatsApp', 'אוטומטי מלא, או באישור שלכם', 'SEO ו-GEO לאתר']} /><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP_BUSINESS}>פתיחת חשבון לעסק</a></div></div>
-      <div class="panel pad who"><h2>לסוכנויות ולחברות</h2><p class="muted" style="margin-top:8px">כמה לקוחות, צוות והרשאות.</p><Ticks items={['כל מה שיש לעסק, לכל לקוח', 'אזור אישי ואישורים ללקוח', 'תפקידים והרשאות לצוות', 'מבט על, חוזים וחידושים', 'סריקת אתרים של לקוחות פוטנציאליים']} /><div class="btns"><a class="btn btn-primary btn-lg" href={SIGNUP_AGENCY}>פתיחת חשבון לסוכנות</a><a class="btn btn-lg" href="/contact/">קבלת הצעת מחיר</a></div></div>
-    </div>
+    <Plans id="business" title="לבעלי עסק" text="עסק אחד, בניהול עצמי." plans={BUSINESS_PLANS} href={SIGNUP_BUSINESS} label="פתיחת חשבון לעסק" />
+    <Plans id="agency" title="לסוכנויות ולחברות" text="כמה לקוחות, צוות והרשאות." plans={AGENCY_PLANS} agency href={SIGNUP_AGENCY} label="פתיחת חשבון לסוכנות" />
     <section class="sec"><div class="sec-head"><h2>על מה משלמים, ולמי</h2></div>
       <div class="panel table-x"><table class="table"><thead><tr><th scope="col">מה</th><th scope="col">למי משלמים</th><th scope="col">מתי</th></tr></thead><tbody>
-        <tr><th scope="row">פתיחת חשבון ובנייה</th><td>חינם</td><td>אין תשלום</td></tr>
-        <tr><th scope="row">שימוש במערכת</th><td>Sky Ads Ai</td><td>אחרי 14 ימי ניסיון, לפי הצעה שאישרתם</td></tr>
+        <tr><th scope="row">שימוש במערכת</th><td>Sky Ads Ai</td><td>מחיר קבוע בכל חודש, לפי התוכנית</td></tr>
+        <tr><th scope="row">יצירה עם AI</th><td>כלול בתוכנית</td><td>יורד מהקרדיטים של החודש</td></tr>
         <tr><th scope="row">תקציב פרסום</th><td>Meta ו-Google, ישירות</td><td>רק כשקמפיין פעיל</td></tr>
-        <tr><th scope="row">יצירת תמונות וסרטונים ב-AI</th><td>Sky Ads Ai</td><td>המחיר מוצג לפני כל יצירה</td></tr>
       </tbody></table></div></section>
     <div class="sec"><div class="narrow"><Faq items={faq} title="שאלות על תשלום" /></div></div>
   </div>
-  <Cta title="קבלת הצעת מחיר" text="כתבו כמה עסקים או לקוחות יש לכם, ונחזור עם הצעה מסודרת." href="/contact/" label="קבלת הצעת מחיר" />
+  <Cta title="לא בטוחים איזו תוכנית מתאימה?" text="כתבו כמה עסקים או לקוחות יש לכם, ונעזור לבחור." href="/contact/" label="יצירת קשר" />
 </Base>
