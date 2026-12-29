@@ -8,6 +8,7 @@ import { SIGNUP_AGENCY, SIGNUP_BUSINESS } from '../data/site'
 import { AGENCY_PLANS, BUSINESS_PLANS, TOPUP_FROM, num } from '../data/plans'
 import { faqSchema } from '../data/schema'
 const crumbs = [{ name: 'מחירים', href: '/pricing/' }]
+const FAMILY = [['business', 'בעלי עסק', BUSINESS_PLANS[0].price], ['agency', 'סוכנויות וחברות', AGENCY_PLANS[0].price]] as const
 const faq = [
   { q: 'מה זה קרדיטים?', a: 'הקרדיטים משמשים ליצירה עם AI במערכת: תמונות, סרטונים, מודעות וטקסטים. כל תוכנית כוללת כמות חודשית, והמחיר בקרדיטים מוצג לפני כל יצירה.' },
   { q: 'מה קורה כשהקרדיטים נגמרים?', a: `אפשר להוסיף חבילת קרדיטים, החל מ-$${TOPUP_FROM.price} עבור ${num(TOPUP_FROM.credits)} קרדיטים, או לעבור לתוכנית גדולה יותר. קרדיטים חודשיים שלא נוצלו לא עוברים לחודש הבא.` },
@@ -17,10 +18,14 @@ const faq = [
 ]
 ---
 <Base title="מחירים: כמה עולה Sky Ads Ai" description="שלוש תוכניות לבעלי עסק, החל מ-$67 לחודש, ושלוש לסוכנויות, החל מ-$97 לחודש. מה כלול בכל תוכנית, כמה קרדיטים יש בה ועל מה משלמים בנפרד." crumbs={crumbs} schema={[faqSchema(faq)]}>
-  <PageHero h1="מחיר חודשי קבוע, לפי הגודל שלכם" lede="שלוש תוכניות לבעלי עסק ושלוש לסוכנויות. המחירים בדולרים, לחודש, לפני מע״מ." crumbs={crumbs} />
-  <div class="wrap">
-    <Plans id="business" title="לבעלי עסק" text="עסק אחד, בניהול עצמי." plans={BUSINESS_PLANS} href={SIGNUP_BUSINESS} label="פתיחת חשבון לעסק" />
-    <Plans id="agency" title="לסוכנויות ולחברות" text="כמה לקוחות, צוות והרשאות." plans={AGENCY_PLANS} agency href={SIGNUP_AGENCY} label="פתיחת חשבון לסוכנות" />
+  <PageHero h1="מחיר חודשי קבוע, לפי הגודל שלכם" lede="שלוש תוכניות לבעלי עסק ושלוש לסוכנויות. בוחרים למי, ורואים את המחירים. הם בדולרים, לחודש, לפני מע״מ." crumbs={crumbs} />
+  <div class="wrap fam">
+    <fieldset class="fam-pick"><legend>למי התוכנית?</legend>
+      <div class="seg">{FAMILY.map(([v, name, from], i) => (
+        <label><input type="radio" name="family" value={v} checked={i === 0} /><span><b>{name}</b><small><i>החל מ-</i><i dir="ltr" translate="no">${from}</i></small></span></label>))}</div>
+    </fieldset>
+    <div class="fam-business"><Plans id="business" title="לבעלי עסק" text="עסק אחד, בניהול עצמי." plans={BUSINESS_PLANS} href={SIGNUP_BUSINESS} label="פתיחת חשבון לעסק" /></div>
+    <div class="fam-agency"><Plans id="agency" title="לסוכנויות ולחברות" text="כמה לקוחות, צוות והרשאות." plans={AGENCY_PLANS} agency href={SIGNUP_AGENCY} label="פתיחת חשבון לסוכנות" /></div>
     <section class="sec"><div class="sec-head"><h2>על מה משלמים, ולמי</h2></div>
       <div class="panel table-x"><table class="table"><thead><tr><th scope="col">מה</th><th scope="col">למי משלמים</th><th scope="col">מתי</th></tr></thead><tbody>
         <tr><th scope="row">שימוש במערכת</th><td>Sky Ads Ai</td><td>מחיר קבוע בכל חודש, לפי התוכנית</td></tr>
@@ -31,3 +36,21 @@ const faq = [
   </div>
   <Cta title="לא בטוחים איזו תוכנית מתאימה?" text="כתבו כמה עסקים או לקוחות יש לכם, ונעזור לבחור." href="/contact/" label="יצירת קשר" />
 </Base>
+<script>
+  // /pricing/#agency opens on the agency plans, and the choice stays in the address for whoever it is sent to.
+  const radios = [...document.querySelectorAll<HTMLInputElement>('.fam-pick input')]
+  const fromHash = () => { const r = radios.find(x => '#' + x.value === location.hash); if (r) r.checked = true }
+  fromHash(); addEventListener('hashchange', fromHash)
+  radios.forEach(r => r.addEventListener('change', () => history.replaceState(null, '', '#' + r.value)))
+</script>
+<style>
+  /* one family at a time; a browser without :has shows both, one under the other */
+  .fam:has(input[value="business"]:checked) .fam-agency, .fam:has(input[value="agency"]:checked) .fam-business { display: none; }
+  .fam { margin-top: clamp(-88px, -6vw, -44px); } :global(html:lang(he)) .fam-pick small { gap: 0; }
+  .fam-pick { display: grid; justify-items: center; gap: 14px; margin: 0; padding: clamp(8px, 2vw, 24px) 0 0; border: 0; min-width: 0; }
+  .fam-pick legend { float: left; width: 100%; padding: 0; text-align: center; font-size: clamp(20px, 1.5vw, 26px); font-weight: 600; }
+  .fam-pick .seg { width: min(560px, 100%); display: flex; flex-wrap: nowrap; padding: 5px; } .fam-pick label { flex: 1; display: grid; min-width: 0; }
+  .fam-pick span { flex-direction: column; gap: 2px; min-height: 68px; padding: 8px 12px; text-align: center; line-height: 1.25; }
+  .fam-pick b { font-size: clamp(16px, 1.3vw, 20px); font-weight: 600; } .fam-pick small { display: flex; gap: 4px; font-size: 14px; font-weight: 400; } .fam-pick i { font-style: normal; }
+  .fam > div > :global(.sec) { padding-top: clamp(28px, 3vw, 48px); }
+</style>
