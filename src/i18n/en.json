@@ -1404,7 +1404,7 @@
 "כל אחד בצוות מתחבר לבד?": "Does each team member connect separately?",
 "כן. כל אחד מחבר את הכלי שלו בהרשאות שלו. בעלים ומנהלים רואים את כל החיבורים ויכולים לנתק.": "Yes. Each person connects their own tool with their own permissions. Owners and managers see all the connections and can disconnect them.",
 "איך מנתקים?": "How do I disconnect?",
-"במסך \"חיבור כלי AI\" בהגדרות לוחצים \"לנתק\", והכלי מפסיק מיד. החלפה של סיסמה קיימת מנתקת את כל הכלים. פעם בחצי שנה מאשרים את החיבור מחדש.": "On the \"Connect AI tools\" screen in settings, click \"Disconnect\", and the tool stops right away. Changing an existing password disconnects all tools. Every six months you approve the connection again.",
+"במסך \"חיבור כלי AI\" בהגדרות לוחצים \"לנתק\", והכלי מפסיק מיד. פעם בחצי שנה מאשרים את החיבור מחדש.": "On the \"Connect AI tools\" screen in settings, click \"Disconnect\", and the tool stops right away. Every six months you approve the connection again.",
 "השיווק שלכם, מתוך Claude ו-ChatGPT": "Your marketing, from inside Claude and ChatGPT",
 "מחברים פעם אחת, ומבקשים במילים שלכם. המערכת מבצעת, ומה שחשוב מחכה לאישור שלכם.": "Connect once, then ask in your own words. The system does the work, and what matters waits for your approval.",
 "הכתובת לחיבור": "The connection address",
@@ -4408,5 +4408,7 @@
 "1,500 קרדיטים בכל חודש": "1,500 credits every month",
 "4,500 קרדיטים בכל חודש": "4,500 credits every month",
 "15,000 קרדיטים בכל חודש": "15,000 credits every month",
-"מספר לקוחות": "Number of clients"
+"מספר לקוחות": "Number of clients",
+"איך נכנסים למערכת?": "How do I sign in?",
+"עם קוד שנשלח למייל, או בלחיצה על הכפתור של Google. אין סיסמה.": "With a code sent to your email, or with the Google button. There is no password."
 }

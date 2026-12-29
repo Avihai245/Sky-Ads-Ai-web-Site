@@ -1404,7 +1404,7 @@
 "כל אחד בצוות מתחבר לבד?": "¿Cada persona del equipo se conecta por su cuenta?",
 "כן. כל אחד מחבר את הכלי שלו בהרשאות שלו. בעלים ומנהלים רואים את כל החיבורים ויכולים לנתק.": "Sí. Cada uno conecta su herramienta con sus propios permisos. Los propietarios y administradores ven todas las conexiones y pueden desconectarlas.",
 "איך מנתקים?": "¿Cómo se desconecta?",
-"במסך \"חיבור כלי AI\" בהגדרות לוחצים \"לנתק\", והכלי מפסיק מיד. החלפה של סיסמה קיימת מנתקת את כל הכלים. פעם בחצי שנה מאשרים את החיבור מחדש.": "En la pantalla \"Conectar herramientas de IA\", en la configuración, haga clic en \"Desconectar\" y la herramienta se detiene de inmediato. Cambiar una contraseña existente desconecta todas las herramientas. Cada seis meses se vuelve a aprobar la conexión.",
+"במסך \"חיבור כלי AI\" בהגדרות לוחצים \"לנתק\", והכלי מפסיק מיד. פעם בחצי שנה מאשרים את החיבור מחדש.": "En la pantalla \"Conectar herramientas de IA\", en la configuración, haga clic en \"Desconectar\" y la herramienta se detiene de inmediato. Cada seis meses se vuelve a aprobar la conexión.",
 "השיווק שלכם, מתוך Claude ו-ChatGPT": "Su marketing, desde Claude y ChatGPT",
 "מחברים פעם אחת, ומבקשים במילים שלכם. המערכת מבצעת, ומה שחשוב מחכה לאישור שלכם.": "Se conecta una vez y pide con sus propias palabras. El sistema lo hace, y lo importante espera su aprobación.",
 "הכתובת לחיבור": "Dirección de conexión",
@@ -4408,5 +4408,7 @@
 "1,500 קרדיטים בכל חודש": "1,500 créditos cada mes",
 "4,500 קרדיטים בכל חודש": "4,500 créditos cada mes",
 "15,000 קרדיטים בכל חודש": "15,000 créditos cada mes",
-"מספר לקוחות": "Cantidad de clientes"
+"מספר לקוחות": "Cantidad de clientes",
+"איך נכנסים למערכת?": "¿Cómo se inicia sesión?",
+"עם קוד שנשלח למייל, או בלחיצה על הכפתור של Google. אין סיסמה.": "Con un código que se envía por correo electrónico o con el botón de Google. No hay contraseña."
 }
