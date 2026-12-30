@@ -4350,5 +4350,15 @@
 "ממיר 8.2% מהכניסות, במקום 5.3%": "Converts 8.2% of visits, up from 5.3%",
 "ממיר 5.8% מהכניסות, במקום 3.4%": "Converts 5.8% of visits, up from 3.4%",
 "ממיר 11.2% מהכניסות, במקום 7.5%": "Converts 11.2% of visits, up from 7.5%",
-"ממיר 7.6% מהכניסות, במקום 4.1%": "Converts 7.6% of visits, up from 4.1%"
+"ממיר 7.6% מהכניסות, במקום 4.1%": "Converts 7.6% of visits, up from 4.1%",
+"עוגיות ומדידה": "Cookies and measurement",
+"נשמח למדוד אילו פרסומות שלנו עובדות, בעזרת Google ו-Meta. זה קורה רק אם תאשרו, ואפשר לשנות בכל רגע. <1>פרטים</1>": "We would like to measure which of our ads work, with Google and Meta. It happens only if you agree, and you can change it at any time. <1>Details</1>",
+"לא תודה": "No thanks",
+"הגדרות עוגיות": "Cookie settings",
+"העדפת התצוגה, בהיר או כהה, נשמרת בדפדפן שלכם בלבד. שרתי האירוח עשויים לרשום נתונים טכניים כמו כתובת IP ושעת הגישה, לצורך אבטחה ותפעול.": "Your display preference, light or dark, is saved only in your browser. The hosting servers may record technical data such as IP address and time of access, for security and operations.",
+"מדידה ופרסום, לפי בחירה": "Measurement and advertising, by choice",
+"רק אם אישרתם, נטענים Google Tag Manager, Google Analytics והפיקסל של Meta. הם שומרים עוגיות ומקבלים את כתובת העמוד, כתובת ה-IP, סוג הדפדפן והפרסומת שהביאה אתכם, כדי שנדע אילו פרסומות עובדות ונציג פרסומות שלנו למי שביקר כאן. שם, אימייל, טלפון ותוכן של פנייה לא נשלחים אליהם.": "Only if you agreed, Google Tag Manager, Google Analytics and the Meta Pixel are loaded. They keep cookies and receive the page address, IP address, browser type and the ad that brought you, so that we know which ads work and can show our ads to people who visited. Name, email, phone and the content of a message are not sent to them.",
+"הבחירה נשמרת 180 יום בעוגייה sky-consent, ומשותפת ל-skyadsai.com, ל-app.skyadsai.com ול-analytics.skyadsai.com. בלי אישור לא נטען כלי מדידה ולא נשמרת עוגיית מדידה. משנים את הבחירה ב\"הגדרות עוגיות\" שבתחתית כל עמוד.": "Your choice is kept for 180 days in the sky-consent cookie, shared by skyadsai.com, app.skyadsai.com and analytics.skyadsai.com. Without your agreement no measurement tool is loaded and no measurement cookie is kept. Change your choice in \"Cookie settings\" at the bottom of every page.",
+"עודכן ב-31 בדצמבר 2026. <1>למדיניות הפרטיות של המערכת</1>": "Updated on December 31, 2026. <1>The system's privacy policy</1>. This is a translation for convenience, and the Hebrew version is the original.",
+"לאשר מדידה": "Allow measuring"
 }

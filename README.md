@@ -46,6 +46,8 @@ npm run og       # תמונות שיתוף, אחרי שינוי כותרת של 
 - `SITE_URL`: הדומיין שבו האתר עולה. ברירת המחדל `https://skyadsai.com`.
 - `PUBLIC_LEAD_ENDPOINT`: כתובת שמקבלת את טופס יצירת הקשר ב-POST כ-JSON (name, email, phone, kind, message, source, lang). בלי זה הטופס פותח הודעת מייל מוכנה.
 
+- `PUBLIC_GTM_ID`: הקונטיינר האחד של Google Tag Manager לכל מוצרי Sky (`GTM-XXXXXXX`). בלי זה אין מדידה, אין שאלה על עוגיות, ומדיניות הפרטיות אומרת שאין מדידה. עם זה, `src/scripts/measure.ts` שואל קודם, ורק אחרי אישור טוען את הקונטיינר ומדווח `sky_page`, `sky_signup_click`, `sky_contact` ו-`sky_lead` עם `sky_product: ads`.
+
 ## העלאה לאוויר
 
 `amplify.yml` ו-`customHttp.yml` מוכנים ל-AWS Amplify. בכל אירוח סטטי אחר: מריצים `npm run build` ומעלים את `dist`.

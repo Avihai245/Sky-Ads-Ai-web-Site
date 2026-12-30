@@ -10,6 +10,8 @@ export const SITE = {
 /** Posts go out by themselves in full automatic mode. Set to false to show SOCIAL_NOTE instead if publishing is switched off in the product. */
 export const SOCIAL_LIVE: boolean = true
 export const SOCIAL_NOTE = 'ההעלאה האוטומטית של הפוסטים לעמודים נפתחת בהדרגה. עד שהיא נפתחת אצלכם, הפוסטים מחכים מוכנים ביומן.'
+/** The one Google Tag Manager container of all Sky products (GTM-XXXXXXX). Empty: nothing is measured, no question is asked, and the privacy page says so. */
+export const GTM_ID: string = import.meta.env.PUBLIC_GTM_ID || ''
 export const SIGNUP = `${SITE.app}/signup`
 export const SIGNUP_AGENCY = `${SITE.app}/signup?kind=agency`
 export const SIGNUP_BUSINESS = `${SITE.app}/signup?kind=business`

@@ -43,13 +43,14 @@ const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).hre
       const body = `${T.name}: ${d.name}\n${T.email}: ${d.email}\n${T.phone}: ${d.phone || T.none}\n${T.kind}: ${d.kind}\n\n${d.message}`
       location.href = `mailto:${mail}?subject=${encodeURIComponent(`${T.subject}: ${d.kind}`)}&body=${encodeURIComponent(body)}`
       state.textContent = T.opened.replace('{mail}', mail)
+      document.dispatchEvent(new Event('sky:contact'))
       return
     }
     const b = form.querySelector('button')!; b.disabled = true; state.textContent = T.sending
     try {
       const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, source: 'website', lang }) })
       if (!r.ok) throw new Error(String(r.status))
-      form.reset(); state.textContent = T.sent
+      form.reset(); state.textContent = T.sent; document.dispatchEvent(new Event('sky:lead'))
     } catch { state.textContent = T.failed.replace('{mail}', mail) } finally { b.disabled = false }
   })
 </script>

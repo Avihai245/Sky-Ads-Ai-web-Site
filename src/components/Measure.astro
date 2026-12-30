@@ -1,0 +1,8 @@
+---
+import { GTM_ID } from '../data/site'
+---
+{GTM_ID && <aside class="measure panel" id="measure" data-gtm={GTM_ID} aria-label="עוגיות ומדידה" hidden>
+  <p>נשמח למדוד אילו פרסומות שלנו עובדות, בעזרת Google ו-Meta. זה קורה רק אם תאשרו, ואפשר לשנות בכל רגע. <a class="link" href="/privacy/">פרטים</a></p>
+  <div><button class="btn" type="button" data-answer="no">לא תודה</button><button class="btn" type="button" data-answer="yes">לאשר מדידה</button></div>
+</aside>}
+{GTM_ID && <script>import '../scripts/measure'</script>}

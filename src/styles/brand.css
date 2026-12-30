@@ -191,3 +191,9 @@ html:not([data-theme="dark"]) .sky { background: linear-gradient(#FFFFFF, transp
   .place { animation: hover 5s ease-in-out infinite alternate; } .place:nth-of-type(2) { animation-delay: -2s; } .place:nth-of-type(3) { animation-delay: -3.4s; } .place:nth-of-type(4) { animation-delay: -1.1s; } @keyframes hover { from { transform: translateY(5px); } to { transform: translateY(-5px); } }
 }
 @media print { .reach, .film video { display: none; } }
+
+/* the question about measuring: over the page's foot, never over its middle; yes and no look the same */
+.measure { position: fixed; z-index: 60; inset-inline: 12px; bottom: 12px; max-width: 720px; margin-inline: auto; padding: 16px 20px; display: flex; align-items: center; gap: 12px 20px; background: var(--surface); } .measure[hidden] { display: none; }
+.measure p { flex: 1; margin: 0; font-size: 15px; line-height: 1.5; } .measure div { display: flex; gap: 8px; } .measure .btn { min-height: 44px; white-space: nowrap; }
+.foot-legal button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .foot-legal button:hover { color: var(--text); }
+@media (max-width: 600px) { .measure { flex-direction: column; align-items: stretch; } .measure .btn { flex: 1; } }
