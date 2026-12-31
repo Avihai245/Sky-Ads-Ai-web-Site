@@ -6,6 +6,8 @@ const w = window as unknown as { dataLayer?: unknown[] }
 const COOKIE = 'sky-consent', VERSION = 'v1', HALF_YEAR = 15552000
 const box = document.getElementById('measure')!, id = box.dataset.gtm!
 const shared = /(^|\.)skyadsai\.com$/.test(location.hostname) ? '; domain=.skyadsai.com' : ''
+/** The real container only at the real address; a container set for a test works anywhere. */
+const live = id !== 'GTM-5FKQ6BKG' || /^(www\.)?skyadsai\.com$/.test(location.hostname)
 const answer = () => document.cookie.match(new RegExp(`(?:^|; )${COOKIE}=${VERSION}\\.(yes|no)`))?.[1]
 /** The page's address with nothing but what tells which ad brought the visit. */
 const address = () => {
@@ -30,7 +32,7 @@ function choose(a: 'yes' | 'no') {
   const before = answer()
   document.cookie = `${COOKIE}=${VERSION}.${a}; path=/; max-age=${HALF_YEAR}; samesite=lax${shared}${location.protocol === 'https:' ? '; secure' : ''}`
   box.hidden = true
-  if (a === 'yes') return start()
+  if (a === 'yes') return live ? start() : undefined
   if (before !== 'yes') return
   // a yes taken back: what the tools kept goes too, and the page opens again without them
   for (const c of document.cookie.split('; ').map(c => c.split('=')[0])) if (/^(_ga|_gid|_gcl|_fbp|_fbc)/.test(c)) for (const d of ['', shared]) document.cookie = `${c}=; path=/; max-age=0${d}`
@@ -46,4 +48,4 @@ document.addEventListener('click', e => {
 document.addEventListener('sky:lead', () => tell('sky_lead', { sky_kind: 'form' }))
 // without a lead endpoint the form only opens an e-mail, which may never be sent: a contact, not a lead
 document.addEventListener('sky:contact', () => tell('sky_contact', { sky_kind: 'form_email' }))
-if (answer() === 'yes') start(); else if (!answer()) box.hidden = false
+if (live) { if (answer() === 'yes') start(); else if (!answer()) box.hidden = false }
