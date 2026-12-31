@@ -32,6 +32,7 @@ const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).hre
   </div>
 </Base>
 <script>
+  import { conversion } from '../scripts/sky-tags'
   const form = document.getElementById('contact') as HTMLFormElement, state = document.getElementById('contact-state')!
   form.addEventListener('submit', async e => {
     e.preventDefault()
@@ -42,14 +43,14 @@ const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).hre
     if (!endpoint) {
       const body = `${T.name}: ${d.name}\n${T.email}: ${d.email}\n${T.phone}: ${d.phone || T.none}\n${T.kind}: ${d.kind}\n\n${d.message}`
       location.href = `mailto:${mail}?subject=${encodeURIComponent(`${T.subject}: ${d.kind}`)}&body=${encodeURIComponent(body)}`
-      state.textContent = T.opened.replace('{mail}', mail)
+      state.textContent = T.opened.replace('{mail}', mail); conversion('site', 'contact')
       return
     }
     const b = form.querySelector('button')!; b.disabled = true; state.textContent = T.sending
     try {
       const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, source: 'website', lang }) })
       if (!r.ok) throw new Error(String(r.status))
-      form.reset(); state.textContent = T.sent
+      form.reset(); state.textContent = T.sent; conversion('site', 'lead')
     } catch { state.textContent = T.failed.replace('{mail}', mail) } finally { b.disabled = false }
   })
 </script>
