@@ -191,3 +191,8 @@ html:not([data-theme="dark"]) .sky { background: linear-gradient(#FFFFFF, transp
   .place { animation: hover 5s ease-in-out infinite alternate; } .place:nth-of-type(2) { animation-delay: -2s; } .place:nth-of-type(3) { animation-delay: -3.4s; } .place:nth-of-type(4) { animation-delay: -1.1s; } @keyframes hover { from { transform: translateY(5px); } to { transform: translateY(-5px); } }
 }
 @media print { .reach, .film video { display: none; } }
+
+/* The question about our own ads' tags: two equal answers, and the page stays usable */
+.consent { position: fixed; inset-inline: 16px; bottom: 16px; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; max-width: 860px; margin-inline: auto; padding: 18px 22px; background: var(--surface); font-size: 15px; line-height: 1.55; } .consent[hidden] { display: none; }
+.consent p { flex: 1 1 360px; margin: 0; } .consent a { text-decoration: underline; text-underline-offset: 3px; } .consent-do { display: flex; gap: 10px; } .consent-do .btn { flex: 1; min-width: 116px; }
+.foot-legal button { min-height: 34px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .foot-legal button[hidden] { display: none; }
