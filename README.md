@@ -44,7 +44,7 @@ npm run og       # תמונות שיתוף, אחרי שינוי כותרת של 
 ## משתני סביבה (לא חובה)
 
 - `SITE_URL`: הדומיין שבו האתר עולה. ברירת המחדל `https://skyadsai.com`.
-- `PUBLIC_LEAD_ENDPOINT`: כתובת שמקבלת את טופס יצירת הקשר ב-POST כ-JSON (name, email, phone, kind, message, source, lang). בלי זה הטופס פותח הודעת מייל מוכנה.
+- `PUBLIC_LEAD_ENDPOINT`: כתובת שמקבלת את טופס יצירת הקשר ב-POST כ-JSON (name, email, phone, kind, message, source, lang). בלי זה הוא נשלח לפונקציה `site-contact` של המערכת, ששולחת אלינו מייל.
 
 ## העלאה לאוויר
 

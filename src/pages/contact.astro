@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro'
 import PageHero from '../components/PageHero.astro'
 import { SITE, SIGNUP, LOGIN } from '../data/site'
 const crumbs = [{ name: 'יצירת קשר', href: '/contact/' }]
-// Set PUBLIC_LEAD_ENDPOINT to post the form as JSON. Without it the form opens a ready e-mail.
-const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || ''
+// The form posts here as JSON (the app's function site-contact, which mails us). PUBLIC_LEAD_ENDPOINT points it elsewhere.
+const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || 'https://zlvffcetmeppqzbtsphh.supabase.co/functions/v1/site-contact'
 const T = { name: 'שם', email: 'אימייל', phone: 'טלפון', none: 'לא נמסר', kind: 'מי אנחנו', subject: 'פנייה מהאתר', opened: 'פתחנו הודעה מוכנה בתוכנת המייל שלכם. נשאר ללחוץ על שליחה. לא נפתח? כתבו אל {mail}', sending: 'שולח...', sent: 'ההודעה נשלחה. נחזור אליכם.', failed: 'ההודעה לא נשלחה. נסו שוב, או כתבו אל {mail}' }
 const page = { '@type': 'ContactPage', url: new URL('/contact/', Astro.site).href, about: { '@id': new URL('/#org', Astro.site).href } }
 ---
