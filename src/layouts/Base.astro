@@ -83,5 +83,11 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <Footer />
     <Consent />
     <script>import '../scripts/motion'</script>
-  </body>
+  <script>
+  // A strip or a table that is wider than the screen can be scrolled with the keyboard too
+  const reach = () => document.querySelectorAll<HTMLElement>('.works ul, .tiles, .aud, .strip, .trades > div, .prose table, .table-x, .codebox pre')
+    .forEach(el => { if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; else el.removeAttribute('tabindex') })
+  reach(); addEventListener('load', reach); addEventListener('resize', reach)
+</script>
+</body>
 </html>
